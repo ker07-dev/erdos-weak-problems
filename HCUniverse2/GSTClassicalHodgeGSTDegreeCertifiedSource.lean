@@ -44,6 +44,11 @@ open GSTClassicalHodgeGSTSourceProgramCompiler
 open GSTClassicalHodgeGlobalSheetSaturation
 open GSTClassicalHodgeGSTDefectExtinction
 open GSTClassicalHodgeSingleSheetCrown
+open GSTNativeCodimensionCyclePresentation
+open GSTClassicalHodgeHeightOneProjectiveRelevance
+open GSTClassicalHodgePrincipalCutSuccessorOperator
+open GSTClassicalHodgeSeparatorRelativeCoheightOne
+open GSTClassicalHodgeRankFreeArsenalIrreducibility
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
@@ -121,7 +126,7 @@ noncomputable def degreeCertifiedAddress
       Order.coheight
         (ambientSuccessorPoint V x.1
           (relativeHeightOneSeparatorSuccessor V x.1 hlive)) = p + 1) :
-    GSTClassicalHodgeFiberedTransferCompletion.FiberedHodgeAddress V H :=
+    GSTClassicalHodgeFiberedCosmology.FiberedHodgeAddress V H :=
   GSTClassicalHodgeFiberedCosmology.fiberedWeightCoordinates V H (p + 1)
     (degreeCertifiedSuccessorSeed G D p x hlive hExact).hodge
 
@@ -137,7 +142,7 @@ noncomputable def degreeCertifiedSourceSheet
       Order.coheight
         (ambientSuccessorPoint V x.1
           (relativeHeightOneSeparatorSuccessor V x.1 hlive)) = p + 1) :
-    GSTClassicalHodgeFiberedTransferCompletion.FiberedHodgeIndex V H :=
+    GSTClassicalHodgeFiberedCosmology.FiberedHodgeIndex V H :=
   ⟨p + 1, (degreeCertifiedSuccessorSeed G D p x hlive hExact).sourceIndex⟩
 
 /-- Projective-degree nonvanishing becomes a nonzero global GST Poincare-style

@@ -1,5 +1,6 @@
 import HCUniverse2.GSTClassicalHodgeOmniversalSeparatorGhostCrown
 import HCUniverse2.GSTClassicalHodgeGradedSeparatorBackpropagation
+import HCUniverse2.GSTClassicalHodgeAtomicDefectDuality
 
 /-!
 # GST CLASSICAL HODGE — MINIMAL PRIMITIVE SEPARATOR GHOST
@@ -24,6 +25,7 @@ set_option maxRecDepth 1000000
 noncomputable section
 
 open AlgebraicGeometry
+open Classical
 
 namespace GSTClassicalHodgeMinimalPrimitiveSeparatorGhost
 
@@ -38,6 +40,7 @@ open GSTClassicalHodgeGradedGeometricProgramOrbit
 open GSTClassicalHodgeGradedSeparatorBackpropagation
 open GSTClassicalHodgeOmniversalSeparatorGhostCrown
 open GSTClassicalHodgeLimitlessSeparatorGhost
+open GSTClassicalHodgeAtomicDefectDuality
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}

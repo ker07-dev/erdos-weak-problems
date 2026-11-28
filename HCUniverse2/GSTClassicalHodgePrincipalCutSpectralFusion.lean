@@ -47,6 +47,7 @@ open GSTClassicalHodgeCanonicalSpectralObservable
 open GSTClassicalHodgeClosedCorrespondenceSpectralAmplifier
 open GSTClassicalHodgeRealizedClosedCorrespondenceAlgebra
 open GSTClassicalHodgeCycleOperatorNaturality
+open GSTClassicalHodgeCyclicSpectralGeneration
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
@@ -165,7 +166,7 @@ theorem target_mem_cycleClass_range_of_supported_basis_algebraic
   let b := classicalHodgeBasis V H p
   let A := LinearMap.range (H.cycleClass p)
   have hreconstruct :
-      (∑ j in (b.repr alpha).support,
+      (∑ j ∈ (b.repr alpha).support,
           (b.repr alpha j) • (b j).1) = alpha.1 := by
     have h := b.sum_repr alpha
     exact congrArg Subtype.val h

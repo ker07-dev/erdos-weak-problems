@@ -2,6 +2,8 @@ import HCUniverse2.GSTClassicalHodgeOmniversalSeparatorGhostCrown
 import HCUniverse2.GSTClassicalHodgeGradedGeometricOrbitAlgebra
 import HCUniverse2.GSTClassicalHodgeExactClayStatement
 import HCUniverse2.GSTClassicalHodgeNativeExecutablePlane
+import HCUniverse2.GSTClassicalHodgeCodimensionZeroFundamentalCycle
+import HCUniverse2.GSTClassicalHodgeLocalCyclicCriterion
 
 /-!
 # GST CLASSICAL HODGE — OMNIVERSAL NATIVE-ORBIT SEPARATION
@@ -48,6 +50,7 @@ open GSTClassicalHodgeGeometricCycleClassSpine
 open GSTClassicalHodgeRankFreeArsenalIrreducibility
 open GSTClassicalHodgeGradedGeometricProgramOrbit
 open GSTClassicalHodgeGradedGeometricOrbitAlgebra
+open GSTClassicalHodgeLocalCyclicCriterion
 open GSTClassicalHodgeOmniversalSeparatorGhostCrown
 
 variable {V : SmoothProjectiveComplexScheme}
@@ -89,16 +92,13 @@ theorem orbitCyclic_of_geometricPlane
     GradedGeometricOrbitModuleCyclic G := by
   intro q alpha halpha
   let alphaH : ClassicalHodgeFiber V H q := ⟨alpha, halpha⟩
-  rw [show alpha =
-      ∑ j ∈ ((classicalHodgeBasis V H q).repr alphaH).support,
-        ((classicalHodgeBasis V H q).repr alphaH j) •
-          (classicalHodgeBasis V H q j).1 by
-    exact congrArg Subtype.val ((classicalHodgeBasis V H q).sum_repr alphaH)]
+  rw [show alpha = alphaH.1 by rfl]
+  rw [hodgeClass_eq_support_sum alphaH]
   apply Submodule.sum_mem
-  intro j hj
+  intro i hi
   exact (geometricProgramOrbitModule G q).smul_mem
-    ((classicalHodgeBasis V H q).repr alphaH j)
-    (basis_mem_orbit_of_geometricPlane G hplane q j)
+    ((classicalHodgeBasis V H q).repr alphaH i.1)
+    (basis_mem_orbit_of_geometricPlane G hplane q i.1)
 
 /-- Conversely, orbit cyclicity gives one ACTUAL program for every basis sheet,
 because the program orbit is already a submodule rather than merely a span. -/
