@@ -1,6 +1,7 @@
 import HCUniverse2.GSTClassicalHodgeCrossCarrierGSTProgramFusion
 import HCUniverse2.GSTClassicalHodgeNativeExecutablePlane
 import HCUniverse2.GSTClassicalHodgeExactClayStatement
+import HCUniverse2.GSTGeometricRealizationStage2F
 
 /-!
 # Inter-variety surface-period certificates for rational Hodge basis sheets
@@ -39,6 +40,7 @@ open scoped BigOperators
 open AlgebraicGeometry
 open GSTProjectiveOverC
 open GSTGeometricRealizationStage2D
+open GSTGeometricRealizationStage2F
 open GSTGeometricRealizationStage2G
 open GSTClassicalHodgeFiberedCosmology
 open GSTClassicalHodgeExactClayStatement

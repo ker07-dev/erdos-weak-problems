@@ -1,6 +1,7 @@
 import HCUniverse2.GSTClassicalHodgeOmniversalSeparatorGhostCrown
 import HCUniverse2.GSTClassicalHodgeGradedSeparatorBackpropagation
 import HCUniverse2.GSTClassicalHodgeAtomicDefectDuality
+import HCUniverse2.GSTClassicalHodgeLocalCyclicCriterion
 
 /-!
 # GST CLASSICAL HODGE — MINIMAL PRIMITIVE SEPARATOR GHOST
@@ -41,6 +42,7 @@ open GSTClassicalHodgeGradedSeparatorBackpropagation
 open GSTClassicalHodgeOmniversalSeparatorGhostCrown
 open GSTClassicalHodgeLimitlessSeparatorGhost
 open GSTClassicalHodgeAtomicDefectDuality
+open GSTClassicalHodgeLocalCyclicCriterion
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
@@ -74,7 +76,7 @@ theorem no_separator_below_minimal
     (hnot : ¬ BigradedBettiHodgeStatement V H)
     {q : Nat} (hq : q < minimalSeparatorWeight hnot) :
     ¬ HasBasisSeparator (V := V) (H := H) q := by
-  exact Nat.find_min' (exists_separator_weight (V := V) (H := H) hnot) q hq
+  exact Nat.find_min (exists_separator_weight (V := V) (H := H) hnot) hq
 
 /-- Choose one exact separator at the minimal bad weight. -/
 noncomputable def minimalSeparatorSheet
@@ -106,11 +108,7 @@ theorem minimalSeparator_kills_lower_basis_programs
   by_contra hne
   have hback :
       Nonempty (BasisAtomicSeparator V H q i) :=
-    exists_backpropagated_separator_of_basis_transport
-      G P i (minimalSeparator hnot) 1 one_ne_zero (by
-        simpa using
-          (show P.cohomologyEval G (classicalHodgeBasis V H q i).1 =
-              1 • P.cohomologyEval G (classicalHodgeBasis V H q i).1 by simp))
+    ⟨backpropagatedBasisSeparator G P i (minimalSeparator hnot) hne⟩
   exact no_separator_below_minimal (V := V) (H := H) hnot hq ⟨i,hback⟩
 
 /-- Direct formulation avoiding the scalar transport wrapper: a nonzero pullback
@@ -139,15 +137,11 @@ theorem minimalSeparator_pullback_zero_on_hodge
     (alpha : ClassicalHodgeFiber V H q) :
     pullbackDetector G P (minimalSeparator hnot).detector alpha.1 = 0 := by
   classical
-  rw [show alpha =
-      ∑ i ∈ ((classicalHodgeBasis V H q).repr alpha).support,
-        ((classicalHodgeBasis V H q).repr alpha i) •
-          classicalHodgeBasis V H q i by
-    exact (classicalHodgeBasis V H q).sum_repr alpha]
+  rw [hodgeClass_eq_support_sum alpha]
   simp only [map_sum, LinearMap.map_smul]
   apply Finset.sum_eq_zero
-  intro i hi
-  simp [minimalSeparator_pullback_basis_zero G hnot hq P i]
+  intro i _
+  simp [minimalSeparator_pullback_basis_zero G hnot hq P i.1]
 
 /-- A minimal failure therefore yields an omniversal separator ghost with the
 extra primitive law against every lower-weight geometric program. -/

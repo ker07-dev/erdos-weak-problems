@@ -1,5 +1,7 @@
 import HCUniverse2.GSTClassicalHodgePrincipalCutNonzeroForcesExactSuccessor
 import HCUniverse2.GSTClassicalHodgeClosedCorrespondenceSpectralAmplifier
+import HCUniverse2.GSTNativeCodimensionCyclePresentation
+import HCUniverse2.GSTClassicalHodgeLocalCyclicCriterion
 
 /-!
 # GST CLASSICAL HODGE — PRINCIPAL-CUT / SPECTRAL FUSION
@@ -48,6 +50,8 @@ open GSTClassicalHodgeClosedCorrespondenceSpectralAmplifier
 open GSTClassicalHodgeRealizedClosedCorrespondenceAlgebra
 open GSTClassicalHodgeCycleOperatorNaturality
 open GSTClassicalHodgeCyclicSpectralGeneration
+open GSTNativeCodimensionCyclePresentation
+open GSTClassicalHodgeLocalCyclicCriterion
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
@@ -167,9 +171,13 @@ theorem target_mem_cycleClass_range_of_supported_basis_algebraic
   let A := LinearMap.range (H.cycleClass p)
   have hreconstruct :
       (∑ j ∈ (b.repr alpha).support,
-          (b.repr alpha j) • (b j).1) = alpha.1 := by
-    have h := b.sum_repr alpha
-    exact congrArg Subtype.val h
+          (b.repr alpha j) • (b j).1) = alpha.1 :=
+    (Finset.sum_coe_sort
+      (s := ((classicalHodgeBasis V H p).repr alpha).support)
+      (f := fun j => ((classicalHodgeBasis V H p).repr alpha j) •
+        (classicalHodgeBasis V H p j).1)).symm.trans
+      (hodgeClass_eq_support_sum
+        (V := V) (H := H) (p := p) alpha).symm
   rw [← hreconstruct]
   apply Submodule.sum_mem
   intro j hj

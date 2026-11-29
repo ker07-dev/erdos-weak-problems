@@ -142,8 +142,7 @@ theorem nativeProgramFiberedAddress_eq_basis
       (⟨P.cohomologyEval G (geometricOriginClass V H), by
           unfold geometricOriginClass
           exact P.cohomologyEval_mem_hodge G
-            (GSTClassicalHodgeCodimensionZeroFundamentalCycle
-              .codimensionZeroFundamentalCycle V)⟩ :
+            (GSTClassicalHodgeCodimensionZeroFundamentalCycle.codimensionZeroFundamentalCycle V)⟩ :
         ClassicalHodgeFiber V H q) =
       classicalHodgeBasis V H q j by
     apply Subtype.ext
@@ -233,8 +232,12 @@ theorem gradedOrbitCyclic_of_nativeOrbitPairingTotal
     fiberedPairing_separatorProbe
       (V := V) (H := H) q ell alphaH
   have hz : ell alpha = 0 := by
-    rw [hg] at hp
-    simpa [g, alphaH, fiberedPairing] using hp
+    have hg' : separatorFiberedProbe (V := V) (H := H) q ell = 0 := hg
+    rw [hg'] at hp
+    have hzero : fiberedPairing (fiberedWeightCoordinates V H q alphaH) 0 = 0 := by
+      simp [fiberedPairing]
+    rw [hzero] at hp
+    exact (hp.symm : ell (alphaH : ClassicalHodgeFiber V H q).1 = 0)
   exact hdetect hz
 
 /-- **SECOND EXACT IDENTIFICATION.**
@@ -289,7 +292,7 @@ theorem nativeCycle_of_geometricGSTPlaneCompleteness
     (alpha : RationalSingularCohomology H.analytification (2 * q))
     (halpha : alpha ∈ rationalHodgeSubspace (H.hodgeBigrading q)) :
     ∃ Z : codimensionCycles V.X q, H.cycleClass q Z = alpha :=
-  hodge_of_geometricGSTPlaneCompleteness G hplane q alpha halpha
+  hodge_of_geometricGSTPlaneCompleteness G hplane q ⟨alpha, halpha⟩
 
 #check GeometricGSTPlaneCompleteness
 #check basis_mem_orbit_of_geometricPlane
@@ -332,11 +335,11 @@ theorem basisCycleSupply_of_geometricGSTPlaneCompleteness
   intro q j
   obtain ⟨P, hP⟩ := hplane q j
   let Z : codimensionCycles V.X q := P.cycleEval G
-    GSTClassicalHodgeCodimensionZeroFundamentalCycle.codimensionZeroFundamentalCycle V
+    (GSTClassicalHodgeCodimensionZeroFundamentalCycle.codimensionZeroFundamentalCycle V)
   refine ⟨Z, ?_⟩
   have hnat :=
     P.cycleClass_cycleEval G
-      GSTClassicalHodgeCodimensionZeroFundamentalCycle.codimensionZeroFundamentalCycle V
+      (GSTClassicalHodgeCodimensionZeroFundamentalCycle.codimensionZeroFundamentalCycle V)
   simpa [Z, geometricOriginClass] using hnat.trans hP
 
 /-- **COMPLETION HIERARCHY RECEIPT.**

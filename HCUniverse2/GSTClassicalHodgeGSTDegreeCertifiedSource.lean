@@ -2,6 +2,7 @@ import HCUniverse2.GSTClassicalHodgeProjectiveDegreeTrace
 import HCUniverse2.GSTClassicalHodgeGlobalSheetCosmos
 import HCUniverse2.GSTClassicalHodgeGSTSourceProgramCompiler
 import HCUniverse2.GSTClassicalHodgeGSTDefectExtinction
+import HCUniverse2.GSTClassicalHodgeLocalCyclicCriterion
 
 /-!
 # GST CLASSICAL HODGE — PROJECTIVE-DEGREE CERTIFIED GST SOURCE
@@ -49,6 +50,7 @@ open GSTClassicalHodgeHeightOneProjectiveRelevance
 open GSTClassicalHodgePrincipalCutSuccessorOperator
 open GSTClassicalHodgeSeparatorRelativeCoheightOne
 open GSTClassicalHodgeRankFreeArsenalIrreducibility
+open GSTClassicalHodgeLocalCyclicCriterion
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
@@ -160,8 +162,12 @@ theorem degreeCertifiedSourceProbe_ne_zero
           (relativeHeightOneSeparatorSuccessor V x.1 hlive)) = p + 1) :
     sheetProbe (degreeCertifiedSourceSheet G D p x hlive hExact)
       (degreeCertifiedAddress G D p x hlive hExact) ≠ 0 := by
-  simpa [degreeCertifiedSourceSheet, degreeCertifiedAddress,
-    sheetProbe_fiberedWeightCoordinates, hodgeCoordinate] using
+  have h1 := sheetProbe_fiberedWeightCoordinates (p + 1)
+    (degreeCertifiedSuccessorSeed G D p x hlive hExact).sourceIndex
+    (degreeCertifiedSuccessorSeed G D p x hlive hExact).hodge
+  unfold degreeCertifiedSourceSheet degreeCertifiedAddress
+  rw [h1]
+  simpa [hodgeCoordinate] using
     (degreeCertifiedSuccessorSeed G D p x hlive hExact).sourceCoefficient_ne_zero
 
 /-- Source-specific genuine geometry program from the degree-certified source
@@ -245,16 +251,12 @@ theorem hodge_weight_of_degreeCertifiedPrograms
         LinearMap.range (H.cycleClass (p + 1)) := by
     intro j
     exact (R j).target_mem_cycleClass_range
-  rw [show alphaH =
-      ∑ j ∈ ((classicalHodgeBasis V H (p + 1)).repr alphaH).support,
-        ((classicalHodgeBasis V H (p + 1)).repr alphaH j) •
-          classicalHodgeBasis V H (p + 1) j by
-    exact (classicalHodgeBasis V H (p + 1)).sum_repr alphaH]
-  simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]
+  rw [show alpha = alphaH.1 by rfl]
+  rw [hodgeClass_eq_support_sum alphaH]
   apply Submodule.sum_mem
-  intro j hj
+  intro i hi
   exact (LinearMap.range (H.cycleClass (p + 1))).smul_mem
-    ((classicalHodgeBasis V H (p + 1)).repr alphaH j) (hbasis j)
+    ((classicalHodgeBasis V H (p + 1)).repr alphaH i.1) (hbasis i.1)
 
 #check degreeCertifiedSuccessorSeed
 #check degreeCertifiedAddress
