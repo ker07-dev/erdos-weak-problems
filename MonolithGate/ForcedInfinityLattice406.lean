@@ -59,7 +59,7 @@ theorem fi_mod_kernel (a M u w : Nat) (haM : a < M) :
     (a + M * u + M * 3 * w) % (M * 3) = a + M * (u % 3) := by
   have hzero : (M * 3 * w) % (M * 3) = 0 :=
     Nat.mod_eq_zero_of_dvd (dvd_mul_right _ _)
-  have hu3 : u % 3 < 3 := Nat.mod_lt u 3
+  have hu3 : u % 3 < 3 := Nat.mod_lt u (by norm_num)
   have hbound : M * (u % 3) ≤ M * 2 := Nat.mul_le_mul_left _ (by omega)
   have ha3M : a % (M * 3) = a := Nat.mod_eq_of_lt (by omega)
   have hfinal : a + M * (u % 3) < M * 3 := by omega
@@ -135,7 +135,7 @@ theorem fi_lift_digit (B r s : Nat) :
       = ((4^r / 3^(B+1)) + s) % 3 := by
     have hsL : (s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3 = s % 3 := by
       rw [Nat.mul_mod, h41, Nat.mul_one, Nat.mul_mod, hL3, Nat.mul_one]
-      exact Nat.mod_mod_of_dvd s (Nat.dvd_refl _)
+      omega
     rw [Nat.add_mod, hsL]
     omega
   rw [hu]
