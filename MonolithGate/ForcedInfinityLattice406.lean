@@ -58,7 +58,7 @@ theorem fi_lift_stable (B r s p : Nat) (hpB : p ≤ B) :
 theorem fi_mod_kernel (a M u w : Nat) (haM : a < M) :
     (a + M * u + M * 3 * w) % (M * 3) = a + M * (u % 3) := by
   have hzero : (M * 3 * w) % (M * 3) = 0 :=
-    Nat.mod_eq_zero_of_dvd (dvd_mul_left _ _)
+    Nat.mod_eq_zero_of_dvd (dvd_mul_right _ _)
   have hu3 : u % 3 < 3 := Nat.mod_lt u 3
   have hbound : M * (u % 3) ≤ M * 2 := Nat.mul_le_mul_left _ (by omega)
   have ha3M : a % (M * 3) = a := Nat.mod_eq_of_lt (by omega)
@@ -117,7 +117,7 @@ theorem fi_lift_digit (B r s : Nat) :
     rw [hX, ht, hlast]
     linear_combination hq
   -- the mod-3^(B+2) reduction, via the clean kernel
-  have hM3 : 3^(B+2) = 3^(B+1) * 3 := by rw [Nat.pow_succ]; ring
+  have hM3 : 3^(B+2) = 3^(B+1) * 3 := by rw [Nat.pow_succ]
   have hmod : (4:Nat)^(r + 3^B * s) % 3^(B+2)
       = (4^r % 3^(B+1))
         + 3^(B+1) * (((4^r / 3^(B+1))
@@ -133,8 +133,11 @@ theorem fi_lift_digit (B r s : Nat) :
   -- the final affine reduction
   have hu : (((4^r / 3^(B+1)) + s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3)
       = ((4^r / 3^(B+1)) + s) % 3 := by
-    rw [Nat.add_mod, Nat.mul_mod, h41, Nat.mul_one, Nat.mul_mod, hL3,
-      Nat.mul_one, ← Nat.add_mod]
+    have hsL : (s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3 = s % 3 := by
+      rw [Nat.mul_mod, h41, Nat.mul_one, Nat.mul_mod, hL3, Nat.mul_one]
+      exact Nat.mod_mod_of_dvd s (Nat.dvd_refl _)
+    rw [Nat.add_mod, hsL]
+    omega
   rw [hu]
 
 /-! ## §3 THE PERFECT-BINARY LAW — the structure of the infinity -/
