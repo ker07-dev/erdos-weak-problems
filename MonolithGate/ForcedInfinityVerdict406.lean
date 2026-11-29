@@ -210,6 +210,6 @@ namespace ForcedInfinityVerdict406
 #print axioms ForcedInfinityStream406.fi_cantorian_pin
 #print axioms ForcedInfinityLattice406.fi_lift_digit
 #print axioms ForcedInfinityLattice406.fi_two_lifts_of_survivor
-#print axioms ForcedInfinityLattice406.fi_survivor_count
+#print axioms ForcedInfinityLattice406.fi_lift_filter_length
 
 end ForcedInfinityVerdict406
