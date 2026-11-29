@@ -479,7 +479,7 @@ jobs:
         grep -E "fi_cantorian_pin' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
         grep -E "fi_lift_digit' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
         grep -E "fi_two_lifts_of_survivor' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
-        grep -E "fi_survivor_count' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
+        grep -E "fi_lift_filter_length' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
         grep -E "forced_infinity_cover' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
         grep -E "forced_infinity_verdict' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
         grep -E "forced_infinity_no_cantorian_iff' (does not depend on any axioms|depends on axioms)" forcedinfinity406.log
