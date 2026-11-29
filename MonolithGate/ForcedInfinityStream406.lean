@@ -36,6 +36,7 @@ Receipts at the bottom print the actual calculations in the CI log.
 namespace ForcedInfinityStream406
 
 open GSTClimbInfiniteFamily
+open GSTCanonicalSevenAxisBridge (digit3)
 
 /-! ## §1 The digit stream — the calculation, made computable -/
 
@@ -57,19 +58,21 @@ theorem fi_period (K p : Nat) : fiDigit (K % 3^p) p = fiDigit K p := by
   have hone : (1:Nat) % 3^(p+1) = 1 := by
     apply Nat.mod_eq_of_lt
     have h0 : 0 < 3^p := by positivity
-    have hs : 3^(p+1) = 3 * 3^p := by rw [Nat.pow_succ]
+    have hs : 3^(p+1) = 3 * 3^p := by
+      rw [Nat.pow_succ]
+      ring
     omega
   -- 4^(3^p) ≡ 1 mod 3^(p+1), by BOSS's own LTE law
   have hdvdL : 3^(p+1) ∣ 3^(p+1) * GSTCanonicalTailLTE.lteCoeff p :=
     dvd_mul_right _ _
   have h0mod : 3^(p+1) * GSTCanonicalTailLTE.lteCoeff p % 3^(p+1) = 0 :=
-    Nat.mod_eq_zero_of_dvd _ hdvdL
+    Nat.mod_eq_zero_of_dvd hdvdL
   have hAA : (1 % 3^(p+1)) % 3^(p+1) = 1 := by
     rw [Nat.mod_mod_of_dvd 1 (Nat.dvd_refl _)]
     exact hone
   have hA : ((4:Nat)^(3^p)) % 3^(p+1) = 1 := by
     rw [GSTCanonicalTailLTE.pow4_three_power_lte_exact p,
-      Nat.add_mod, h0mod, Nat.zero_add, hAA]
+      Nat.add_mod, h0mod, Nat.add_zero, hAA]
   have hpow : (((4:Nat)^(3^p))^(K / 3^p)) % 3^(p+1) = 1 % 3^(p+1) := by
     rw [Nat.pow_mod, hA, Nat.one_pow]
   have hKeq : (4:Nat)^K = 4^(K % 3^p) * ((4:Nat)^(3^p))^(K / 3^p) := by
@@ -128,7 +131,9 @@ theorem fiFirstFire_some (K : Nat) : ∀ B p, fiFirstFire K B = some p →
         refine ⟨by omega, by omega, hc.1, ?_⟩
         intro q hq1 hqLT
         exact fiFirstFire_none K B hc.2 q hq1 (by omega)
-      · exact ih p h
+      · rename_i hc
+        obtain ⟨h1, h2, h3, h4⟩ := ih p h
+        exact ⟨h1, by omega, h3, h4⟩
 
 /-- Totality: any fire within the bound is found. -/
 theorem fiFirstFire_total (K B p : Nat) (h1 : 1 ≤ p) (hB : p ≤ B)
@@ -175,10 +180,10 @@ theorem fi_pin (K B : Nat)
     K % 3^B ∈ fiSurvivors B := by
   refine (fi_mem_survivors _ _).mpr ⟨Nat.mod_lt _ (by positivity), ?_⟩
   intro p hp1 hpB
-  rw [← fi_period K p]
+  rw [← fi_period (K % 3^B) p]
   have hmod : (K % 3^B) % 3^p = K % 3^p :=
-    Nat.mod_mod_of_dvd K (Nat.pow_dvd_pow (by omega))
-  rw [hmod]
+    Nat.mod_mod_of_dvd K (Nat.pow_dvd_pow 3 (by omega))
+  rw [hmod, fi_period K p]
   exact h p hp1 hpB
 
 /-- **THE CANTORIAN PIN — the forced expansion.**  A Cantorian
@@ -207,16 +212,16 @@ end ForcedInfinityStream406
 
 namespace ForcedInfinityStream406
 
-/-- The fire table: every exponent from 8 to 40, its first firing row
+/- The fire table: every exponent from 8 to 40, its first firing row
 within depth 14. -/
 #eval (List.range 33).map (fun i =>
   (8 + i, (fiFirstFire (8 + i) 14).getD 0))
 
-/-- The survivor lattice cardinalities, depths 1..6: the doubling is
+/- The survivor lattice cardinalities, depths 1..6: the doubling is
 visible — 2, 4, 8, 16, 32, 64. -/
 #eval (List.range 6).map (fun i => (fiSurvivors (i+1)).length)
 
-/-- The depth-5 survivor residues themselves — the lattice, printed. -/
+/- The depth-5 survivor residues themselves — the lattice, printed. -/
 #eval fiSurvivors 5
 
 end ForcedInfinityStream406

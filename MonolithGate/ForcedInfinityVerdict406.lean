@@ -32,6 +32,7 @@ The composition layer of the Forced Infinity method.
 namespace ForcedInfinityVerdict406
 
 open GSTClimbInfiniteFamily
+open GSTCanonicalSevenAxisBridge (digit3)
 open ForcedInfinityStream406
 open ForcedInfinityLattice406
 
