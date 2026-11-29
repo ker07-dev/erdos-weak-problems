@@ -135,7 +135,7 @@ theorem cantorian_is_dust (K : Nat) (hK : 8 ≤ K)
   refine ⟨v, u, hKu, hu1, ?_⟩
   intro j hjv h2
   have hwin := diagonal_window_law v u j hjv
-  rw [hKu] at hwin
+  rw [← hKu] at hwin
   rw [h2] at hwin
   exact hC (v+1+j) (by omega) hwin
 
@@ -146,8 +146,10 @@ def erdos_406_the_last_hypothesis : Prop :=
   ¬ ∃ K : Nat, 8 ≤ K ∧ CantorianPower K
 
 theorem the_last_hypothesis_iff_the_act :
-    erdos_406_the_last_hypothesis ↔ GSTTheAct.the_act :=
-  GSTClimbInfiniteFamily.the_act_iff_no_cantorian
+    erdos_406_the_last_hypothesis ↔ GSTTheAct.the_act := by
+  constructor
+  · exact fun h => GSTClimbInfiniteFamily.the_act_iff_no_cantorian.mpr h
+  · exact fun h => GSTClimbInfiniteFamily.the_act_iff_no_cantorian.mp h
 
 /-- **THE SOCKET COMPARISON.** -/
 theorem no_cantorian_of_dust_empty
