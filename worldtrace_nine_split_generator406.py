@@ -21,6 +21,20 @@ VERIFICATION LAW (this script refuses to emit anything unless ALL pass):
   - per branch: 1 fire at 2187, 2 at 6561, 4 at 19683, 8 goal survivors
   - every one of the 224 fire blocks appears BYTE-IDENTICAL in the output
   - the 256-alternative statement appears BYTE-IDENTICAL in the output
+
+POST-GENERATION SURGICAL REPAIRS (run 46288665305 receipts, 2 errors only,
+both at LAST positions of Or-families — the S099i raw-hypothesis law: the
+LAST alternative of a nested Or-family takes the RAW hypothesis, no inner
+Or.inl):
+  - hf9127 (residue 18967, position 127 of 128 in dust_fire_row_nine's
+    hypothesis): the original monolith's own block was written with an inner
+    `Or.inl h` — a pre-existing bug that never surfaced because the monolith
+    never elaborated to completion. Repaired: `(Or.inl h)` -> `h`.
+  - branch31's q8 leaf (residue 19612, position 255 of 256 in the goal):
+    same law; the generator's positional emitter was repaired the same way:
+    `(Or.inl q8)` -> `q8`.
+Everything else in the file elaborated clean in run 46288665305 — all 32
+branch chambers' omega calls and 254 of 256 assembly leaves included.
 """
 import re
 import sys
