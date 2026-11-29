@@ -363,8 +363,15 @@ jobs:
   # The #eval receipts print the actual calculations in the CI log (the
   # fire table for exponents 8..40, the survivor lattice with its
   # doubling cardinalities) — the numbers a paper proof hides.
+  # The import-closure law (S099): ONLY FinalAssembly406 imports
+  # WorldtraceLevelNine406 — the Forced Infinity closure
+  # (GSTClimbInfiniteFamily + GSTInfiniteFourPowerNavigation +
+  # GSTTailFProof/ErdosTernary2) never touches the Nine, so this job is
+  # STANDALONE: its own chamber ladder builds exactly the modules it
+  # needs, then the three Forced Infinity chambers. The engine job's
+  # 406C reaper wall (one 745-line theorem, >2h elaboration, exits 143
+  # at ~100-117 min with zero Lean errors) cannot starve this chain.
   forced-infinity-406:
-    needs: final-406-assembly
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
@@ -408,7 +415,7 @@ jobs:
         free -h
         swapon --show || true
       shell: bash
-    - name: Restore lake oleans (chain cache - the final assembly's banked closure warms this job)
+    - name: Restore lake oleans (chain cache - the final/engine banks warm this job)
       uses: actions/cache/restore@v4
       with:
         path: .lake/build
@@ -440,7 +447,7 @@ jobs:
             done
           done ) &
         GUARD=$!
-        ( for m in ForcedInfinityStream406 ForcedInfinityLattice406 ForcedInfinityVerdict406; do
+        ( for m in GSTClimbTruthValue GSTTheAct GSTDiagonalRead GSTClimbInfiniteFamily GSTInfiniteFourPowerNavigation GSTTailFProof ForcedInfinityStream406 ForcedInfinityLattice406 ForcedInfinityVerdict406; do
             echo "FORCEDINFINITY406_CHAMBER_BEGIN file=$m"
             stdbuf -oL -eL lake build MonolithGate.$m 2>&1 | tee -a forcedinfinity406.log
             RC=${PIPESTATUS[0]}
