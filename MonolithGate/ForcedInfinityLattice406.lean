@@ -53,6 +53,22 @@ theorem fi_lift_stable (B r s p : Nat) (hpB : p ≤ B) :
 
 /-! ## §2 THE LIFT-AFFINE LAW — the law of the next row -/
 
+/-- The mod-arithmetic kernel, stated on clean variables: reducing
+`a + M*u + 3*M*w` modulo `3*M` freezes `a` and wraps `u` mod 3. -/
+theorem fi_mod_kernel (a M u w : Nat) (haM : a < M) :
+    (a + M * u + M * 3 * w) % (M * 3) = a + M * (u % 3) := by
+  have hzero : (M * 3 * w) % (M * 3) = 0 :=
+    Nat.mod_eq_zero_of_dvd (dvd_mul_left _ _)
+  have hu3 : u % 3 < 3 := Nat.mod_lt u 3
+  have hbound : M * (u % 3) ≤ M * 2 := Nat.mul_le_mul_left _ (by omega)
+  have ha3M : a % (M * 3) = a := Nat.mod_eq_of_lt (by omega)
+  have hfinal : a + M * (u % 3) < M * 3 := by omega
+  have hinner : (a + M * u) % (M * 3) = a + M * (u % 3) := by
+    rw [Nat.add_mod, Nat.mul_mod_mul_left, ha3M]
+    exact Nat.mod_eq_of_lt hfinal
+  rw [Nat.add_mod, hzero, Nat.add_zero, hinner]
+  exact Nat.mod_eq_of_lt hfinal
+
 /-- **THE LIFT-AFFINE LAW.**  The digit of the lifted exponent
 `r + 3^B * s` at row `B+1` is `(4^r / 3^(B+1) + s) % 3` — affine in the
 lift step `s` with unit slope.  Among the three lifts `s = 0, 1, 2`
@@ -100,24 +116,14 @@ theorem fi_lift_digit (B r s : Nat) :
             * GSTCanonicalTailLTE.lteCoeff B * t) := by
     rw [hX, ht, hlast]
     linear_combination hq
-  -- the mod-3^(B+2) reduction
-  have hdvd2 : 3^(B+2) ∣ 3^(B+2) * (3^B * 4^r * GSTCanonicalTailLTE.lteCoeff B
-      * GSTCanonicalTailLTE.lteCoeff B * t) := dvd_mul_right _ _
+  -- the mod-3^(B+2) reduction, via the clean kernel
+  have hM3 : 3^(B+2) = 3^(B+1) * 3 := by rw [Nat.pow_succ]; ring
   have hmod : (4:Nat)^(r + 3^B * s) % 3^(B+2)
       = (4^r % 3^(B+1))
         + 3^(B+1) * (((4^r / 3^(B+1))
             + s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3) := by
-    rw [hXexp, GSTDiagonalRead.add_mod_of_dvd _ _ _ hdvd2, hM2,
-      Nat.add_mod, Nat.mul_mod_mul_left]
-    have hlt3M : 4^r % 3^(B+1) < 3 * 3^(B+1) := by omega
-    rw [Nat.mod_eq_of_lt hlt3M]
-    have hu3 : (((4^r / 3^(B+1))
-        + s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3) < 3 :=
-      Nat.mod_lt _ (by norm_num)
-    have hmbound : 3^(B+1) * (((4^r / 3^(B+1))
-        + s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3)
-        ≤ 3^(B+1) * 2 := Nat.mul_le_mul_left _ (by omega)
-    exact Nat.mod_eq_of_lt (by omega)
+    rw [hXexp, hM3]
+    exact fi_mod_kernel _ _ _ _ hltM
   -- the digit extraction
   have hpB2 : (B+1)+1 = B+2 := by omega
   unfold fiDigit
@@ -125,9 +131,11 @@ theorem fi_lift_digit (B r s : Nat) :
   have hdiv0 : (4^r % 3^(B+1)) / 3^(B+1) = 0 := Nat.div_eq_of_lt hltM
   rw [Nat.add_mul_div_left _ _ hMpos, hdiv0, Nat.zero_add]
   -- the final affine reduction
-  have hsL : (s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3 = s % 3 := by
-    rw [Nat.mul_mod, h41, Nat.mul_one, Nat.mul_mod, hL3, Nat.mul_one]
-  rw [Nat.add_mod, hsL, ← Nat.add_mod]
+  have hu : (((4^r / 3^(B+1)) + s * GSTCanonicalTailLTE.lteCoeff B * 4^r) % 3)
+      = ((4^r / 3^(B+1)) + s) % 3 := by
+    rw [Nat.add_mod, Nat.mul_mod, h41, Nat.mul_one, Nat.mul_mod, hL3,
+      Nat.mul_one, ← Nat.add_mod]
+  rw [hu]
 
 /-! ## §3 THE PERFECT-BINARY LAW — the structure of the infinity -/
 
@@ -231,6 +239,8 @@ end ForcedInfinityLattice406
 /-! ## §5 THE RECEIPT — the doubling, printed by the kernel -/
 
 namespace ForcedInfinityLattice406
+
+open ForcedInfinityStream406 (fiSurvivors)
 
 /- The survivor lattice cardinalities, depths 1..7: the perfect binary
 tree, visible — 2, 4, 8, 16, 32, 64, 128. -/
