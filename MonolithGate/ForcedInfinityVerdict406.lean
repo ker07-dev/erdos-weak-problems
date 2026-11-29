@@ -72,7 +72,7 @@ theorem noTernaryTwo_eq_false_of_fire (K p : Nat) (hp1 : 1 ≤ p)
   have h : noTernaryTwo (4^K) = true := by
     cases hb : noTernaryTwo (4^K) with
     | false => exact absurd hb hne
-    | true => exact hb
+    | true => rfl
   have hall := forall_digit_of_noTernaryTwo (4^K) h
   have hraw : (4:Nat)^K / 3^p % 3 = 2 := hfire
   have := hall p
@@ -119,13 +119,13 @@ theorem forced_infinity_cover (K : Nat)
   · exact ⟨2, by omega, dust_fire_row_two K h9⟩
   · exact ⟨3, by omega, dust_fire_row_three K (Or.inl h27)⟩
   · exact ⟨3, by omega, dust_fire_row_three K (Or.inr (Or.inl h27))⟩
-  · exact ⟨3, by omega, dust_fire_row_three K (Or.inr (Or.inr (Or.inl h27)))⟩
+  · exact ⟨3, by omega, dust_fire_row_three K (Or.inr (Or.inr h27))⟩
   · exact ⟨4, by omega, dust_fire_row_four K (Or.inl h81)⟩
   · exact ⟨4, by omega, dust_fire_row_four K (Or.inr (Or.inl h81))⟩
   · exact ⟨4, by omega, dust_fire_row_four K (Or.inr (Or.inr (Or.inl h81)))⟩
   · exact ⟨4, by omega, dust_fire_row_four K (Or.inr (Or.inr (Or.inr (Or.inl h81))))⟩
   · exact ⟨4, by omega, dust_fire_row_four K (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h81)))))⟩
-  · exact ⟨4, by omega, dust_fire_row_four K (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h81))))))⟩
+  · exact ⟨4, by omega, dust_fire_row_four K (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h81)))))⟩
 
 /-- The covered-class verdict, unconditional: every covered exponent
 `K ≥ 8` fails `noTernaryTwo` — the act holds on the whole union. -/
