@@ -269,6 +269,11 @@ for i, v in enumerate(surv9):
         p = pos_in_goal[x]
         if p == 0:
             term = f'Or.inl q{k}'
+        elif p == len(goal_survivors) - 1:
+            # THE FINAL LEAF IS BARE: at the last position only the Or.inr
+            # prefix remains; any Or.inl here is one Or level too many
+            # (run 46534833398: 4718:4099 application type mismatch).
+            term = 'Or.inr (' * p + f'q{k}' + ')' * p
         else:
             term = 'Or.inr (' * p + f'Or.inl q{k}' + ')' * p
         out.append(f'    · exact {term}')
@@ -292,6 +297,12 @@ maxdepth = max(l.count('Or.inr') for l in leaf_lines)
 assert maxdepth == 511, f'max nesting {maxdepth}'
 # first leaf is Or.inl only
 assert any(l.strip() == '· exact Or.inl q1' for l in leaf_lines)
+# THE BARE-FINAL LAW (hardened after run 46534833398): every leaf except
+# the last carries exactly one Or.inl; the last leaf carries NONE — the
+# final disjunct is bare.
+inl_counts = [s.count('Or.inl') for s in leaf_lines]
+assert all(c == 1 for c in inl_counts[:-1]), 'non-final leaf missing Or.inl'
+assert inl_counts[-1] == 0, 'final leaf must be bare (no Or.inl)'
 # every leaf at position p has exactly p Or.inr — recompute independently
 pos_check = 0
 for l in new.split('\n'):
