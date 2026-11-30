@@ -143,8 +143,7 @@ theorem branchLinearRule_algebraic
     AlgebraicBranchNode (V := V) (H := H) (p := p)
       ⟨r.sector, r.outputState⟩ := by
   unfold AlgebraicBranchNode BranchLinearRule.outputState
-  change (∑ i : Fin r.rank, r.coeff i • (r.input i).state.1) ∈
-    LinearMap.range (H.cycleClass p)
+  simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]
   apply Submodule.sum_mem
   intro i hi
   exact (LinearMap.range (H.cycleClass p)).smul_mem (r.coeff i) (h i)
@@ -194,7 +193,7 @@ theorem pi_omniverse_branch_packet
       fiberedWeightCoordinates V H p (classicalHodgeBasis V H p i) =
         GSTClassicalHodgeFiberedTransferCompletion.fiberedSheetGenerator
           V H ⟨p, i⟩ ∧
-      GSTClassicalHodgeFiberedTransferCompletion.forgetMultiplicityToGST
+      GSTClassicalHodgeFiberedCosmology.forgetMultiplicityToGST
         (GSTClassicalHodgeFiberedTransferCompletion.fiberedSheetGenerator
           V H ⟨p, i⟩) = cosmicTransferSeed p)
     ∧ (∀ s : Sector, ∀ j : ClassicalHodgeBasisIndex V H p,

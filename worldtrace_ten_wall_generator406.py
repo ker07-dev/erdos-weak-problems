@@ -159,7 +159,7 @@ out.append('open GSTClimbInfiniteFamily (CantorianPower no22_of_digit_two)')
 out.append('open GSTTheActConstruction (feedback_fire_of_class)')
 out.append('open GSTFourPowerDirectResidue (digit3_eq_of_mod_next)')
 out.append('')
-out.append('/-! ## §1 The quintic blade at 3^11 —/')
+out.append('/-! ## §1 The quintic blade at 3^11 — -/')
 out.append('')
 out.append('/-- **THE QUINTIC BLADE AT 177147.**  The six-term ladder\'s R-term')
 out.append('carries 4*63^6 = 250094008836 = 12*7^6*3^11, dead at mod 3^11, so')
@@ -189,7 +189,7 @@ out.append('    ring')
 out.append('  have hz : 250094008836*R % 177147 = 0 := Nat.mod_eq_zero_of_dvd hd')
 out.append('  omega')
 out.append('')
-out.append('/-! ## §2 The row-ten read —/')
+out.append('/-! ## §2 The row-ten read — -/')
 out.append('')
 out.append('/-- **ROW TEN IS THE QUINTIC AT 3^11.** -/')
 out.append('theorem wt_row_ten_read (m : Nat) :')
@@ -201,7 +201,7 @@ out.append('  have h := wt_quintic_mod177147 m')
 out.append('  rw [← h177147] at h')
 out.append('  exact digit3_eq_of_mod_next _ _ _ h')
 out.append('')
-out.append('/-! ## §3 The uniform kill, level ten —/')
+out.append('/-! ## §3 The uniform kill, level ten — -/')
 out.append('')
 out.append('/-- **THE UNIFORM KILL, LEVEL 10.**  The generic ladder wrapper one')
 out.append('level up: the lift r + 19683*t whose noise digit is two fires.')
@@ -220,7 +220,7 @@ out.append('    rw [show (3:Nat)^9 = 19683 from by decide]')
 out.append('    exact hr')
 out.append('  exact feedback_fire_of_class 9 r t K hr2 ht hnoise hK')
 out.append('')
-out.append('/-! ## §4 The 256 micro-chambers — one fire per depth-9 survivor —/')
+out.append('/-! ## §4 The 256 micro-chambers — one fire per depth-9 survivor — -/')
 
 chamber_lines = []
 for i, v in enumerate(surv9):
@@ -250,7 +250,7 @@ for v in surv9:
 assert len(goal_survivors) == 512
 pos_in_goal = {x: i for i, x in enumerate(goal_survivors)}
 
-out.append('/-! ## §5 The assembly — the 512-survivor map —/')
+out.append('/-! ## §5 The assembly — the 512-survivor map — -/')
 out.append('')
 out.append('/-- **THE CANTORIAN PIN, LEVEL TEN.**  The kernel-proven 256-survivor')
 out.append('map lifts one level: a Cantorian exponent congruent to one mod')
@@ -275,7 +275,7 @@ for i, v in enumerate(surv9):
 
 # ------------------------------------------------ §6 receipts
 out.append('')
-out.append('/-! ## §6 The receipts —/')
+out.append('/-! ## §6 The receipts — -/')
 out.append('')
 out.append('#print axioms wt_quintic_mod177147')
 out.append('#print axioms wt_row_ten_read')
