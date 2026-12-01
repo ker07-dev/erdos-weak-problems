@@ -77,7 +77,7 @@ theorem normalizedProgram_source_action
   change R.sourceScalar⁻¹ • R.program.cohomologyEval G S.hodge.1 =
     (classicalHodgeBasis V H p j).1
   rw [R.source_action]
-  simp [GSTSourceTargetProgram.sourceScalar, R.sourceScalar_ne_zero, smul_smul]
+  rw [smul_smul, inv_mul_cancel₀ (R.sourceScalar_ne_zero), one_smul]
 
 /-- **GST -> GENERAL SPACE COMPILER.**
 Every source-specific GST/geometric synchronization certificate becomes an

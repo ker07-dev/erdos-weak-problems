@@ -185,6 +185,13 @@ jobs:
         grep -E "wt_quintic_mod177147' (does not depend on any axioms|depends on axioms)" engine406.log
         grep -E "fire_of_mod59049' (does not depend on any axioms|depends on axioms)" engine406.log
         grep -E "cantorian_dust_mod_59049' (does not depend on any axioms|depends on axioms)" engine406.log
+        grep -E "tower_lane_step' (does not depend on any axioms|depends on axioms)" engine406.log
+        grep -E "tower_res_mod_6561' (does not depend on any axioms|depends on axioms)" engine406.log
+        grep -E "tower_res_mod_19683' (does not depend on any axioms|depends on axioms)" engine406.log
+        grep -E "tower_res_mod_59049' (does not depend on any axioms|depends on axioms)" engine406.log
+        grep -E "rider_six_family_pin_depth_8' (does not depend on any axioms|depends on axioms)" engine406.log
+        grep -E "rider_six_family_pin_depth_9' (does not depend on any axioms|depends on axioms)" engine406.log
+        grep -E "rider_six_family_pin_depth_10' (does not depend on any axioms|depends on axioms)" engine406.log
         echo ERDOS_406_ENGINE_GREEN=1
       shell: bash
     - name: Save lake oleans (ALWAYS - banks progress even on failed jobs)
