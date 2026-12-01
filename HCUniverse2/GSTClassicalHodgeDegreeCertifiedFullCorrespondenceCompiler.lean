@@ -1,5 +1,6 @@
 import HCUniverse2.GSTClassicalHodgeGSTDegreeCertifiedSource
 import HCUniverse2.GSTClassicalHodgeGradedCorrespondenceProgramOrbit
+import HCUniverse2.GSTNativeCodimensionCyclePresentation
 
 /-!
 # GST CLASSICAL HODGE — DEGREE-CERTIFIED FULL-CORRESPONDENCE COMPILER
@@ -52,6 +53,7 @@ open GSTClassicalHodgePrincipalCutSuccessorOperator
 open GSTClassicalHodgeSeparatorRelativeCoheightOne
 open GSTClassicalHodgeProjectiveDegreeTrace
 open GSTClassicalHodgePointClosureRelativeCut
+open GSTNativeCodimensionCyclePresentation
 open GSTClassicalHodgeSingleExactSuccessorSurvival
 
 variable {V : SmoothProjectiveComplexScheme}

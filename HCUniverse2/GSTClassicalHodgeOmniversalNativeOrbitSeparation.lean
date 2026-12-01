@@ -292,7 +292,10 @@ theorem nativeCycle_of_geometricGSTPlaneCompleteness
     (alpha : RationalSingularCohomology H.analytification (2 * q))
     (halpha : alpha ∈ rationalHodgeSubspace (H.hodgeBigrading q)) :
     ∃ Z : codimensionCycles V.X q, H.cycleClass q Z = alpha :=
-  hodge_of_geometricGSTPlaneCompleteness G hplane q ⟨alpha, halpha⟩
+  have hle := hodge_of_geometricGSTPlaneCompleteness G hplane q
+  obtain ⟨Z, hZ⟩ := LinearMap.mem_range.mp
+    ((Submodule.le_def.mp hle) halpha)
+  exact ⟨Z, hZ⟩
 
 #check GeometricGSTPlaneCompleteness
 #check basis_mem_orbit_of_geometricPlane

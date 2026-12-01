@@ -1,4 +1,5 @@
 import HCUniverse2.GSTClassicalHodgeGeneralSpaceDefectExtinction
+import HCUniverse2.GSTClassicalHodgeLocalCyclicCriterion
 import HCUniverse2.GSTClassicalHodgeGSTSourceProgramCompiler
 import HCUniverse2.GSTClassicalHodgeGSTDegreeCertifiedSource
 
@@ -8,6 +9,7 @@ set_option maxRecDepth 1000000
 noncomputable section
 
 open AlgebraicGeometry
+open GSTClassicalHodgeLocalCyclicCriterion
 
 namespace GSTClassicalHodgeGeneralSpaceGSTCompiler
 

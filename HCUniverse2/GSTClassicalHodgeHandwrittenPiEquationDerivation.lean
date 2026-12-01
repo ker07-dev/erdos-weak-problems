@@ -68,6 +68,7 @@ open GSTClassicalHodgeGradedGeometricOrbitAlgebra
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
 variable {p : Nat}
+variable [Fintype (ClassicalHodgeBasisIndex V H p)]
 
 /-! ## Equation 1: GST matrix unit = localized normalized L^2 -/
 
@@ -119,12 +120,11 @@ theorem branch_collapse_localizedL2_at
           ((classicalHodgeBasis V H p).repr alpha j) •
             classicalHodgeBasis V H p j :=
     (classicalHodgeBasis V H p).sum_repr alpha
-  rw [hsum]
-  apply Finset.sum_congr rfl
+  refine hsum.trans (Finset.sum_congr rfl ?_)
   intro j hj
   rw [localizedNormalizedL2_apply, hodgeMatrixUnit_apply]
   simp only [smul_smul]
-  simp [hi, mul_assoc, hodgeCoordinate]
+  rw [mul_inv_cancel_left₀ hi]
 
 /-- Existential live-source form, matching the handwritten omniverse packet:
 every nonzero Hodge state admits one nonzero source coordinate for which the

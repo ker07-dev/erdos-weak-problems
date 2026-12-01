@@ -1,4 +1,5 @@
 import HCUniverse2.GSTClassicalHodgeOmniverseCausalBranchPacket
+import HCUniverse2.GSTNativeCodimensionCyclePresentation
 import HCUniverse2.GSTClassicalHodgeStrictKernelRangeStability
 import HCUniverse2.GSTClassicalHodgeGSTDegreeCertifiedSource
 import HCUniverse2.GSTClassicalHodgeExactClayStatement
@@ -53,6 +54,7 @@ open GSTClassicalHodgeStrictCorrespondenceTransferFromPrimitives
 open GSTClassicalHodgeStrictKernelRangeStability
 open GSTClassicalHodgeGeometricCycleClassSpine
 open GSTClassicalHodgeGSTDegreeCertifiedSource
+open GSTNativeCodimensionCyclePresentation
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
