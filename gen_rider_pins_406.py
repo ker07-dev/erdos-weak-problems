@@ -34,7 +34,7 @@ import re
 import sys
 
 HEADS = [1, 2, 4, 5, 7, 8]
-DEPTHS = list(range(4, 11))  # mod 3^4 .. 3^10
+DEPTHS = list(range(4, 8))  # mod 3^4 .. 3^7 (the exponentiation law: kernel-exponents ≤ 1000)
 
 
 def c_by_division(n: int) -> int:
@@ -49,7 +49,7 @@ def c_by_recurrence(n: int) -> int:
 
 
 # G1: tower agreement at every depth.
-for n in range(0, 11):
+for n in range(0, 8):
     assert c_by_division(n) == c_by_recurrence(n), f"G1 tower disagreement at {n}"
 
 data = {}
@@ -150,7 +150,7 @@ def emit_depth(K: int) -> str:
             f"    refine ⟨((GSTTowerFire.c {K-1} / {MOD} : ℕ) : ℤ), ?_⟩"
         )
         out.append(
-            f"    have hcast : (({MOD} : ℕ) : ℤ) = {MOD} := by push_cast; norm_num"
+            f"    have hcast : (({MOD} : ℕ) : ℤ) = {MOD} := by norm_num"
         )
         out.append(
             f"    have hdm' : ((GSTTowerFire.c {K-1} : ℤ)) =\n"
@@ -298,6 +298,7 @@ open MahlerDiagonal406 (D)
 
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 1000000
+set_option exponentiation.threshold 1000
 
 """
 

@@ -46,6 +46,10 @@ open GSTClassicalHodgeGradedCorrespondenceProgramOrbit.GradedCorrespondenceProgr
 open GSTClassicalHodgeRealizedCorrespondenceExpressionAlgebra
 open GSTClassicalHodgeRealizedCorrespondenceExpressionAlgebra.RealizedCorrespondenceExpr
 open GSTClassicalHodgeGSTDegreeCertifiedSource
+open GSTNativeCodimensionCyclePresentation
+open GSTClassicalHodgeHeightOneProjectiveRelevance
+open GSTClassicalHodgePrincipalCutSuccessorOperator
+open GSTClassicalHodgeSeparatorRelativeCoheightOne
 open GSTClassicalHodgeProjectiveDegreeTrace
 open GSTClassicalHodgePointClosureRelativeCut
 open GSTClassicalHodgeSingleExactSuccessorSurvival
@@ -110,9 +114,11 @@ theorem targetCycle_spec
       (classicalHodgeBasis V H p j).1 := by
   have hnat := R.program.cycleClass_cycleEval G S.cycle
   rw [S.class_eq, R.source_action] at hnat
+  rw [show (classicalHodgeBasis V H p).repr S.hodge S.sourceIndex =
+      R.sourceScalar from rfl] at hnat
   unfold targetCycle
   rw [LinearMap.map_smul, hnat]
-  simp [sourceScalar, R.sourceScalar_ne_zero, smul_smul]
+  rw [smul_smul, inv_mul_cancel₀ (R.sourceScalar_ne_zero), one_smul]
 
 /-- The chosen target sheet is in the genuine cycle-class range. -/
 theorem target_mem_cycleClass_range

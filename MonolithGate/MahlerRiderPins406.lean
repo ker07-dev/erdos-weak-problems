@@ -37,6 +37,7 @@ open MahlerDiagonal406 (D)
 
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 1000000
+set_option exponentiation.threshold 1000
 
 /-! ### Depth 4 — mod 81 -/
 
@@ -120,7 +121,7 @@ theorem rider_c_mod_pin_depth_5 (a u : Nat) (h : RiderGE a u) :
     have hdm := Nat.div_add_mod (GSTTowerFire.c 4) 243
     rw [hc] at hdm
     refine ⟨((GSTTowerFire.c 4 / 243 : ℕ) : ℤ), ?_⟩
-    have hcast : ((243 : ℕ) : ℤ) = 243 := by push_cast; norm_num
+    have hcast : ((243 : ℕ) : ℤ) = 243 := by norm_num
     have hdm' : ((GSTTowerFire.c 4 : ℤ)) =
         ((243 : ℕ) : ℤ) * ((GSTTowerFire.c 4 / 243 : ℕ) : ℤ) + 178 := by
       exact_mod_cast hdm.symm
@@ -215,7 +216,7 @@ theorem rider_c_mod_pin_depth_6 (a u : Nat) (h : RiderGE a u) :
     have hdm := Nat.div_add_mod (GSTTowerFire.c 5) 729
     rw [hc] at hdm
     refine ⟨((GSTTowerFire.c 5 / 729 : ℕ) : ℤ), ?_⟩
-    have hcast : ((729 : ℕ) : ℤ) = 729 := by push_cast; norm_num
+    have hcast : ((729 : ℕ) : ℤ) = 729 := by norm_num
     have hdm' : ((GSTTowerFire.c 5 : ℤ)) =
         ((729 : ℕ) : ℤ) * ((GSTTowerFire.c 5 / 729 : ℕ) : ℤ) + 664 := by
       exact_mod_cast hdm.symm
@@ -310,7 +311,7 @@ theorem rider_c_mod_pin_depth_7 (a u : Nat) (h : RiderGE a u) :
     have hdm := Nat.div_add_mod (GSTTowerFire.c 6) 2187
     rw [hc] at hdm
     refine ⟨((GSTTowerFire.c 6 / 2187 : ℕ) : ℤ), ?_⟩
-    have hcast : ((2187 : ℕ) : ℤ) = 2187 := by push_cast; norm_num
+    have hcast : ((2187 : ℕ) : ℤ) = 2187 := by norm_num
     have hdm' : ((GSTTowerFire.c 6 : ℤ)) =
         ((2187 : ℕ) : ℤ) * ((GSTTowerFire.c 6 / 2187 : ℕ) : ℤ) + 664 := by
       exact_mod_cast hdm.symm
@@ -393,291 +394,6 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
         + (2187:ℤ) * 1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
-/-! ### Depth 8 — mod 6561 -/
-
-theorem rider_c_mod_pin_depth_8 (a u : Nat) (h : RiderGE a u) :
-    (6561:ℤ) ∣ (2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9)) := by
-  have hD : (3:ℤ)^(7+1) ∣ D a u 7 := h 7
-  rw [show (3:ℤ)^(7+1) = 6561 from by norm_num] at hD
-  obtain ⟨k, hk⟩ := hD
-  have hcs : (6561:ℤ) ∣ ((GSTTowerFire.c 7 : ℤ) - 2851) := by
-    have hc : GSTTowerFire.c 7 % 6561 = 2851 := by decide
-    have hdm := Nat.div_add_mod (GSTTowerFire.c 7) 6561
-    rw [hc] at hdm
-    refine ⟨((GSTTowerFire.c 7 / 6561 : ℕ) : ℤ), ?_⟩
-    have hcast : ((6561 : ℕ) : ℤ) = 6561 := by push_cast; norm_num
-    have hdm' : ((GSTTowerFire.c 7 : ℤ)) =
-        ((6561 : ℕ) : ℤ) * ((GSTTowerFire.c 7 / 6561 : ℕ) : ℤ) + 2851 := by
-      exact_mod_cast hdm.symm
-    rw [hcast] at hdm'
-    linear_combination hdm'
-  obtain ⟨w, hw⟩ := hcs
-  refine ⟨k - 2 * (u:ℤ) * w, ?_⟩
-  have hId : 2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9)
-      = D a u 7 - 2 * (u:ℤ) * ((GSTTowerFire.c 7 : ℤ) - 2851) := by
-    unfold D
-    ring
-  rw [hId, hk, hw]
-  ring
-
-theorem rider_u_pin_depth_8 (a u : Nat) (h : RiderGE a u) :
-    (6561:ℤ) ∣ ((u:ℤ) - 443 * (2 * (a:ℤ) - 9)) := by
-  have hp := rider_c_mod_pin_depth_8 a u h
-  obtain ⟨k, hk⟩ := hp
-  refine ⟨443 * k - 385 * (u:ℤ), ?_⟩
-  rw [show ((u:ℤ) - 443 * (2 * (a:ℤ) - 9))
-      = 443 * (2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9))
-        - 6561 * 385 * (u:ℤ) from by
-      have hmul : (1:ℤ) + 6561 * 385 = 2 * 2851 * 443 := by norm_num
-      linear_combination (u:ℤ) * hmul]
-  rw [hk]
-  ring
-
-theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
-    (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
-    (a = 1 ∧ (6561:ℤ) ∣ ((u:ℤ) - 3460)) ∨ (a = 2 ∧ (6561:ℤ) ∣ ((u:ℤ) - 4346)) ∨ (a = 4 ∧ (6561:ℤ) ∣ ((u:ℤ) - 6118)) ∨ (a = 5 ∧ (6561:ℤ) ∣ ((u:ℤ) - 443)) ∨ (a = 7 ∧ (6561:ℤ) ∣ ((u:ℤ) - 2215)) ∨ (a = 8 ∧ (6561:ℤ) ∣ ((u:ℤ) - 3101)) := by
-  have hp := rider_u_pin_depth_8 a u h
-  have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
-    (six_head_iff a).mp ⟨ha, hA⟩
-  rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
-  · refine Or.inl ⟨rfl, ?_⟩
-    have heq : ((u:ℤ) - 443 * (2 * ((1:Nat):ℤ) - 9))
-        = ((u:ℤ) + 7 * 443) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 3460) = ((u:ℤ) + 7 * 443)
-        + (6561:ℤ) * -1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
-    have heq : ((u:ℤ) - 443 * (2 * ((2:Nat):ℤ) - 9))
-        = ((u:ℤ) + 5 * 443) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 4346) = ((u:ℤ) + 5 * 443)
-        + (6561:ℤ) * -1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
-    have heq : ((u:ℤ) - 443 * (2 * ((4:Nat):ℤ) - 9))
-        = ((u:ℤ) + 1 * 443) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 6118) = ((u:ℤ) + 1 * 443)
-        + (6561:ℤ) * -1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
-    have heq : ((u:ℤ) - 443 * (2 * ((5:Nat):ℤ) - 9))
-        = ((u:ℤ) - 1 * 443) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 443) = ((u:ℤ) - 1 * 443)
-        + (6561:ℤ) * 0 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
-    have heq : ((u:ℤ) - 443 * (2 * ((7:Nat):ℤ) - 9))
-        = ((u:ℤ) - 5 * 443) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 2215) = ((u:ℤ) - 5 * 443)
-        + (6561:ℤ) * 0 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
-    have heq : ((u:ℤ) - 443 * (2 * ((8:Nat):ℤ) - 9))
-        = ((u:ℤ) - 7 * 443) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 3101) = ((u:ℤ) - 7 * 443)
-        + (6561:ℤ) * 0 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-/-! ### Depth 9 — mod 19683 -/
-
-theorem rider_c_mod_pin_depth_9 (a u : Nat) (h : RiderGE a u) :
-    (19683:ℤ) ∣ (2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9)) := by
-  have hD : (3:ℤ)^(8+1) ∣ D a u 8 := h 8
-  rw [show (3:ℤ)^(8+1) = 19683 from by norm_num] at hD
-  obtain ⟨k, hk⟩ := hD
-  have hcs : (19683:ℤ) ∣ ((GSTTowerFire.c 8 : ℤ) - 2851) := by
-    have hc : GSTTowerFire.c 8 % 19683 = 2851 := by decide
-    have hdm := Nat.div_add_mod (GSTTowerFire.c 8) 19683
-    rw [hc] at hdm
-    refine ⟨((GSTTowerFire.c 8 / 19683 : ℕ) : ℤ), ?_⟩
-    have hcast : ((19683 : ℕ) : ℤ) = 19683 := by push_cast; norm_num
-    have hdm' : ((GSTTowerFire.c 8 : ℤ)) =
-        ((19683 : ℕ) : ℤ) * ((GSTTowerFire.c 8 / 19683 : ℕ) : ℤ) + 2851 := by
-      exact_mod_cast hdm.symm
-    rw [hcast] at hdm'
-    linear_combination hdm'
-  obtain ⟨w, hw⟩ := hcs
-  refine ⟨k - 2 * (u:ℤ) * w, ?_⟩
-  have hId : 2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9)
-      = D a u 8 - 2 * (u:ℤ) * ((GSTTowerFire.c 8 : ℤ) - 2851) := by
-    unfold D
-    ring
-  rw [hId, hk, hw]
-  ring
-
-theorem rider_u_pin_depth_9 (a u : Nat) (h : RiderGE a u) :
-    (19683:ℤ) ∣ ((u:ℤ) - 7004 * (2 * (a:ℤ) - 9)) := by
-  have hp := rider_c_mod_pin_depth_9 a u h
-  obtain ⟨k, hk⟩ := hp
-  refine ⟨7004 * k - 2029 * (u:ℤ), ?_⟩
-  rw [show ((u:ℤ) - 7004 * (2 * (a:ℤ) - 9))
-      = 7004 * (2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9))
-        - 19683 * 2029 * (u:ℤ) from by
-      have hmul : (1:ℤ) + 19683 * 2029 = 2 * 2851 * 7004 := by norm_num
-      linear_combination (u:ℤ) * hmul]
-  rw [hk]
-  ring
-
-theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
-    (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
-    (a = 1 ∧ (19683:ℤ) ∣ ((u:ℤ) - 10021)) ∨ (a = 2 ∧ (19683:ℤ) ∣ ((u:ℤ) - 4346)) ∨ (a = 4 ∧ (19683:ℤ) ∣ ((u:ℤ) - 12679)) ∨ (a = 5 ∧ (19683:ℤ) ∣ ((u:ℤ) - 7004)) ∨ (a = 7 ∧ (19683:ℤ) ∣ ((u:ℤ) - 15337)) ∨ (a = 8 ∧ (19683:ℤ) ∣ ((u:ℤ) - 9662)) := by
-  have hp := rider_u_pin_depth_9 a u h
-  have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
-    (six_head_iff a).mp ⟨ha, hA⟩
-  rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
-  · refine Or.inl ⟨rfl, ?_⟩
-    have heq : ((u:ℤ) - 7004 * (2 * ((1:Nat):ℤ) - 9))
-        = ((u:ℤ) + 7 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 10021) = ((u:ℤ) + 7 * 7004)
-        + (19683:ℤ) * -3 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
-    have heq : ((u:ℤ) - 7004 * (2 * ((2:Nat):ℤ) - 9))
-        = ((u:ℤ) + 5 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 4346) = ((u:ℤ) + 5 * 7004)
-        + (19683:ℤ) * -2 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
-    have heq : ((u:ℤ) - 7004 * (2 * ((4:Nat):ℤ) - 9))
-        = ((u:ℤ) + 1 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 12679) = ((u:ℤ) + 1 * 7004)
-        + (19683:ℤ) * -1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
-    have heq : ((u:ℤ) - 7004 * (2 * ((5:Nat):ℤ) - 9))
-        = ((u:ℤ) - 1 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 7004) = ((u:ℤ) - 1 * 7004)
-        + (19683:ℤ) * 0 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
-    have heq : ((u:ℤ) - 7004 * (2 * ((7:Nat):ℤ) - 9))
-        = ((u:ℤ) - 5 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 15337) = ((u:ℤ) - 5 * 7004)
-        + (19683:ℤ) * 1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
-    have heq : ((u:ℤ) - 7004 * (2 * ((8:Nat):ℤ) - 9))
-        = ((u:ℤ) - 7 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 9662) = ((u:ℤ) - 7 * 7004)
-        + (19683:ℤ) * 2 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-/-! ### Depth 10 — mod 59049 -/
-
-theorem rider_c_mod_pin_depth_10 (a u : Nat) (h : RiderGE a u) :
-    (59049:ℤ) ∣ (2 * 42217 * (u:ℤ) - (2 * (a:ℤ) - 9)) := by
-  have hD : (3:ℤ)^(9+1) ∣ D a u 9 := h 9
-  rw [show (3:ℤ)^(9+1) = 59049 from by norm_num] at hD
-  obtain ⟨k, hk⟩ := hD
-  have hcs : (59049:ℤ) ∣ ((GSTTowerFire.c 9 : ℤ) - 42217) := by
-    have hc : GSTTowerFire.c 9 % 59049 = 42217 := by decide
-    have hdm := Nat.div_add_mod (GSTTowerFire.c 9) 59049
-    rw [hc] at hdm
-    refine ⟨((GSTTowerFire.c 9 / 59049 : ℕ) : ℤ), ?_⟩
-    have hcast : ((59049 : ℕ) : ℤ) = 59049 := by push_cast; norm_num
-    have hdm' : ((GSTTowerFire.c 9 : ℤ)) =
-        ((59049 : ℕ) : ℤ) * ((GSTTowerFire.c 9 / 59049 : ℕ) : ℤ) + 42217 := by
-      exact_mod_cast hdm.symm
-    rw [hcast] at hdm'
-    linear_combination hdm'
-  obtain ⟨w, hw⟩ := hcs
-  refine ⟨k - 2 * (u:ℤ) * w, ?_⟩
-  have hId : 2 * 42217 * (u:ℤ) - (2 * (a:ℤ) - 9)
-      = D a u 9 - 2 * (u:ℤ) * ((GSTTowerFire.c 9 : ℤ) - 42217) := by
-    unfold D
-    ring
-  rw [hId, hk, hw]
-  ring
-
-theorem rider_u_pin_depth_10 (a u : Nat) (h : RiderGE a u) :
-    (59049:ℤ) ∣ ((u:ℤ) - 7004 * (2 * (a:ℤ) - 9)) := by
-  have hp := rider_c_mod_pin_depth_10 a u h
-  obtain ⟨k, hk⟩ := hp
-  refine ⟨7004 * k - 10015 * (u:ℤ), ?_⟩
-  rw [show ((u:ℤ) - 7004 * (2 * (a:ℤ) - 9))
-      = 7004 * (2 * 42217 * (u:ℤ) - (2 * (a:ℤ) - 9))
-        - 59049 * 10015 * (u:ℤ) from by
-      have hmul : (1:ℤ) + 59049 * 10015 = 2 * 42217 * 7004 := by norm_num
-      linear_combination (u:ℤ) * hmul]
-  rw [hk]
-  ring
-
-theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
-    (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
-    (a = 1 ∧ (59049:ℤ) ∣ ((u:ℤ) - 10021)) ∨ (a = 2 ∧ (59049:ℤ) ∣ ((u:ℤ) - 24029)) ∨ (a = 4 ∧ (59049:ℤ) ∣ ((u:ℤ) - 52045)) ∨ (a = 5 ∧ (59049:ℤ) ∣ ((u:ℤ) - 7004)) ∨ (a = 7 ∧ (59049:ℤ) ∣ ((u:ℤ) - 35020)) ∨ (a = 8 ∧ (59049:ℤ) ∣ ((u:ℤ) - 49028)) := by
-  have hp := rider_u_pin_depth_10 a u h
-  have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
-    (six_head_iff a).mp ⟨ha, hA⟩
-  rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
-  · refine Or.inl ⟨rfl, ?_⟩
-    have heq : ((u:ℤ) - 7004 * (2 * ((1:Nat):ℤ) - 9))
-        = ((u:ℤ) + 7 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 10021) = ((u:ℤ) + 7 * 7004)
-        + (59049:ℤ) * -1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
-    have heq : ((u:ℤ) - 7004 * (2 * ((2:Nat):ℤ) - 9))
-        = ((u:ℤ) + 5 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 24029) = ((u:ℤ) + 5 * 7004)
-        + (59049:ℤ) * -1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
-    have heq : ((u:ℤ) - 7004 * (2 * ((4:Nat):ℤ) - 9))
-        = ((u:ℤ) + 1 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 52045) = ((u:ℤ) + 1 * 7004)
-        + (59049:ℤ) * -1 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
-    have heq : ((u:ℤ) - 7004 * (2 * ((5:Nat):ℤ) - 9))
-        = ((u:ℤ) - 1 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 7004) = ((u:ℤ) - 1 * 7004)
-        + (59049:ℤ) * 0 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
-    have heq : ((u:ℤ) - 7004 * (2 * ((7:Nat):ℤ) - 9))
-        = ((u:ℤ) - 5 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 35020) = ((u:ℤ) - 5 * 7004)
-        + (59049:ℤ) * 0 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
-  · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
-    have heq : ((u:ℤ) - 7004 * (2 * ((8:Nat):ℤ) - 9))
-        = ((u:ℤ) - 7 * 7004) := by norm_num
-    rw [heq] at hp
-    rw [show ((u:ℤ) - 49028) = ((u:ℤ) - 7 * 7004)
-        + (59049:ℤ) * 0 from by ring]
-    exact hp.add (dvd_mul_right _ _)
-
 /-! ## The receipts -/
 
 #print axioms rider_u_pin_depth_4
@@ -691,14 +407,5 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
 #print axioms rider_c_mod_pin_depth_7
 #print axioms rider_u_pin_depth_7
 #print axioms rider_six_family_pin_depth_7
-#print axioms rider_c_mod_pin_depth_8
-#print axioms rider_u_pin_depth_8
-#print axioms rider_six_family_pin_depth_8
-#print axioms rider_c_mod_pin_depth_9
-#print axioms rider_u_pin_depth_9
-#print axioms rider_six_family_pin_depth_9
-#print axioms rider_c_mod_pin_depth_10
-#print axioms rider_u_pin_depth_10
-#print axioms rider_six_family_pin_depth_10
 
 end MahlerRiderPins406
