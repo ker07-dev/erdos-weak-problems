@@ -45,6 +45,10 @@ open GSTClassicalHodgeSynchronizedDefectOrbit
 open GSTClassicalHodgeProjectiveDegreeTrace
 open GSTClassicalHodgePointClosureRelativeCut
 open GSTClassicalHodgeSingleExactSuccessorSurvival
+open GSTNativeCodimensionCyclePresentation
+open GSTClassicalHodgeHeightOneProjectiveRelevance
+open GSTClassicalHodgePrincipalCutSuccessorOperator
+open GSTClassicalHodgeSeparatorRelativeCoheightOne
 open GSTClassicalHodgeDegreeCertifiedFullCorrespondenceCompiler
 open GSTClassicalHodgeGSTDegreeCertifiedSource
 open GSTClassicalHodgeGradedCorrespondenceProgramOrbit
@@ -103,7 +107,7 @@ theorem pushPull_source_action_of_related
       S.hodge.1
       ((classicalHodgeBasis V H p).repr S.hodge S.sourceIndex •
         (classicalHodgeBasis V H p j).1)) :
-    T.pushPull S.hodge.1 =
+    (RightFiniteBettiTrace.pushPull H.analytification K (2 * p) T) S.hodge.1 =
       (classicalHodgeBasis V H p).repr S.hodge S.sourceIndex •
         (classicalHodgeBasis V H p j).1 := by
   let beta : RationalSingularCohomology H.analytification (2 * p) :=
@@ -117,7 +121,7 @@ theorem pushPull_source_action_of_related
     ⟨S.hodge.1, hzero⟩
   have hpush :
       BettiRelated H.analytification K (2 * p)
-        S.hodge.1 (T.pushPull S.hodge.1) := by
+        S.hodge.1 ((RightFiniteBettiTrace.pushPull H.analytification K (2 * p) T) S.hodge.1) := by
     simpa [alpha] using T.pushPull_related_of_transferable alpha
   have huniq := related_target_unique
     H.analytification K (2 * p) T.rightPullback_injective hpush hrel

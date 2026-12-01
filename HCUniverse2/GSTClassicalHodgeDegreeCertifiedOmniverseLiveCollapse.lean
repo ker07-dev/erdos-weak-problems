@@ -54,6 +54,7 @@ open GSTNativeCodimensionCyclePresentation
 open GSTClassicalHodgeHeightOneProjectiveRelevance
 open GSTClassicalHodgePrincipalCutSuccessorOperator
 open GSTClassicalHodgeSeparatorRelativeCoheightOne
+open GSTClassicalHodgeLocalCyclicCriterion
 open GSTClassicalHodgeGSTDegreeCertifiedSource
 open GSTClassicalHodgeDegreeCertifiedFullCorrespondenceCompiler
 open GSTClassicalHodgeDegreeCertifiedFullCorrespondenceCompiler.FullCorrespondenceSourceTargetProgram
@@ -172,12 +173,11 @@ theorem omniverseLiveCollapseCycle_spec
   unfold omniverseLiveCollapseCycle
   rw [map_sum]
   simp only [LinearMap.map_smul]
-  have hsum := (classicalHodgeBasis V H (p + 1)).sum_repr alpha
   have hval :
       (∑ j ∈ ((classicalHodgeBasis V H (p + 1)).repr alpha).support,
         ((classicalHodgeBasis V H (p + 1)).repr alpha j) •
-          (classicalHodgeBasis V H (p + 1) j).1) = alpha.1 := by
-    exact congrArg Subtype.val hsum
+          (classicalHodgeBasis V H (p + 1) j).1) = alpha.1 :=
+    (hodgeClass_eq_support_sum alpha).symm
   rw [← hval]
   apply Finset.sum_congr rfl
   intro j hj
