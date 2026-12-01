@@ -450,7 +450,7 @@ jobs:
             done
           done ) &
         GUARD=$!
-        ( for m in GSTClimbTruthValue GSTTheAct GSTDiagonalRead GSTClimbInfiniteFamily GSTInfiniteFourPowerNavigation GSTTailFProof ForcedInfinityStream406 ForcedInfinityLattice406 ForcedInfinityVerdict406 ForcedInfinityCoverNine406; do
+        ( for m in GSTClimbTruthValue GSTTheAct GSTDiagonalRead GSTClimbInfiniteFamily GSTInfiniteFourPowerNavigation GSTTailFProof ForcedInfinityStream406 ForcedInfinityLattice406 ForcedInfinityVerdict406 ForcedInfinityCoverNine406 ForcedInfinityFinal406; do
             echo "FORCEDINFINITY406_CHAMBER_BEGIN file=$m"
             stdbuf -oL -eL lake build MonolithGate.$m 2>&1 | tee -a forcedinfinity406.log
             RC=${PIPESTATUS[0]}
