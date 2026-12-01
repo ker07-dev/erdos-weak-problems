@@ -36,7 +36,7 @@ open MahlerRider406 (RiderGE six_head_iff rider_c_mod81_pin)
 open MahlerDiagonal406 (D)
 
 set_option maxHeartbeats 20000000
-set_option maxRecDepth 20000
+set_option maxRecDepth 1000000
 
 /-! ### Depth 4 — mod 81 -/
 
@@ -65,7 +65,7 @@ theorem rider_six_family_pin_depth_4 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 7 * 38) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 58) = ((u:ℤ) + 7 * 38)
-        + (81:ℤ) * -4 from by norm_num]
+        + (81:ℤ) * -4 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
@@ -73,7 +73,7 @@ theorem rider_six_family_pin_depth_4 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 5 * 38) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 53) = ((u:ℤ) + 5 * 38)
-        + (81:ℤ) * -3 from by norm_num]
+        + (81:ℤ) * -3 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
@@ -81,7 +81,7 @@ theorem rider_six_family_pin_depth_4 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 1 * 38) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 43) = ((u:ℤ) + 1 * 38)
-        + (81:ℤ) * -1 from by norm_num]
+        + (81:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
@@ -89,7 +89,7 @@ theorem rider_six_family_pin_depth_4 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 1 * 38) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 38) = ((u:ℤ) - 1 * 38)
-        + (81:ℤ) * 0 from by norm_num]
+        + (81:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
@@ -97,7 +97,7 @@ theorem rider_six_family_pin_depth_4 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 5 * 38) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 38)
-        + (81:ℤ) * 2 from by norm_num]
+        + (81:ℤ) * 2 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
@@ -105,7 +105,7 @@ theorem rider_six_family_pin_depth_4 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 7 * 38) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 23) = ((u:ℤ) - 7 * 38)
-        + (81:ℤ) * 3 from by norm_num]
+        + (81:ℤ) * 3 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 5 — mod 243 -/
@@ -160,7 +160,7 @@ theorem rider_six_family_pin_depth_5 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 7 * 200) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 58) = ((u:ℤ) + 7 * 200)
-        + (243:ℤ) * -6 from by norm_num]
+        + (243:ℤ) * -6 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
@@ -168,7 +168,7 @@ theorem rider_six_family_pin_depth_5 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 5 * 200) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 215) = ((u:ℤ) + 5 * 200)
-        + (243:ℤ) * -5 from by norm_num]
+        + (243:ℤ) * -5 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
@@ -176,7 +176,7 @@ theorem rider_six_family_pin_depth_5 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 1 * 200) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 43) = ((u:ℤ) + 1 * 200)
-        + (243:ℤ) * -1 from by norm_num]
+        + (243:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
@@ -184,7 +184,7 @@ theorem rider_six_family_pin_depth_5 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 1 * 200) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 200) = ((u:ℤ) - 1 * 200)
-        + (243:ℤ) * 0 from by norm_num]
+        + (243:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
@@ -192,7 +192,7 @@ theorem rider_six_family_pin_depth_5 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 5 * 200) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 200)
-        + (243:ℤ) * 4 from by norm_num]
+        + (243:ℤ) * 4 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
@@ -200,7 +200,7 @@ theorem rider_six_family_pin_depth_5 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 7 * 200) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 185) = ((u:ℤ) - 7 * 200)
-        + (243:ℤ) * 5 from by norm_num]
+        + (243:ℤ) * 5 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 6 — mod 729 -/
@@ -255,7 +255,7 @@ theorem rider_six_family_pin_depth_6 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 7 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 544) = ((u:ℤ) + 7 * 443)
-        + (729:ℤ) * -5 from by norm_num]
+        + (729:ℤ) * -5 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
@@ -263,7 +263,7 @@ theorem rider_six_family_pin_depth_6 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 5 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 701) = ((u:ℤ) + 5 * 443)
-        + (729:ℤ) * -4 from by norm_num]
+        + (729:ℤ) * -4 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
@@ -271,7 +271,7 @@ theorem rider_six_family_pin_depth_6 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 1 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 286) = ((u:ℤ) + 1 * 443)
-        + (729:ℤ) * -1 from by norm_num]
+        + (729:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
@@ -279,7 +279,7 @@ theorem rider_six_family_pin_depth_6 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 1 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 443) = ((u:ℤ) - 1 * 443)
-        + (729:ℤ) * 0 from by norm_num]
+        + (729:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
@@ -287,7 +287,7 @@ theorem rider_six_family_pin_depth_6 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 5 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 443)
-        + (729:ℤ) * 3 from by norm_num]
+        + (729:ℤ) * 3 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
@@ -295,7 +295,7 @@ theorem rider_six_family_pin_depth_6 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 7 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 185) = ((u:ℤ) - 7 * 443)
-        + (729:ℤ) * 4 from by norm_num]
+        + (729:ℤ) * 4 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 7 — mod 2187 -/
@@ -350,7 +350,7 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 7 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 1273) = ((u:ℤ) + 7 * 443)
-        + (2187:ℤ) * -2 from by norm_num]
+        + (2187:ℤ) * -2 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
@@ -358,7 +358,7 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 5 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 2159) = ((u:ℤ) + 5 * 443)
-        + (2187:ℤ) * -2 from by norm_num]
+        + (2187:ℤ) * -2 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
@@ -366,7 +366,7 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 1 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 1744) = ((u:ℤ) + 1 * 443)
-        + (2187:ℤ) * -1 from by norm_num]
+        + (2187:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
@@ -374,7 +374,7 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 1 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 443) = ((u:ℤ) - 1 * 443)
-        + (2187:ℤ) * 0 from by norm_num]
+        + (2187:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
@@ -382,7 +382,7 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 5 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 443)
-        + (2187:ℤ) * 1 from by norm_num]
+        + (2187:ℤ) * 1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
@@ -390,7 +390,7 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 7 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 914) = ((u:ℤ) - 7 * 443)
-        + (2187:ℤ) * 1 from by norm_num]
+        + (2187:ℤ) * 1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 8 — mod 6561 -/
@@ -445,7 +445,7 @@ theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 7 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 3460) = ((u:ℤ) + 7 * 443)
-        + (6561:ℤ) * -1 from by norm_num]
+        + (6561:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
@@ -453,7 +453,7 @@ theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 5 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 4346) = ((u:ℤ) + 5 * 443)
-        + (6561:ℤ) * -1 from by norm_num]
+        + (6561:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
@@ -461,7 +461,7 @@ theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 1 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 6118) = ((u:ℤ) + 1 * 443)
-        + (6561:ℤ) * -1 from by norm_num]
+        + (6561:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
@@ -469,7 +469,7 @@ theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 1 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 443) = ((u:ℤ) - 1 * 443)
-        + (6561:ℤ) * 0 from by norm_num]
+        + (6561:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
@@ -477,7 +477,7 @@ theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 5 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 2215) = ((u:ℤ) - 5 * 443)
-        + (6561:ℤ) * 0 from by norm_num]
+        + (6561:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
@@ -485,7 +485,7 @@ theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 7 * 443) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 3101) = ((u:ℤ) - 7 * 443)
-        + (6561:ℤ) * 0 from by norm_num]
+        + (6561:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 9 — mod 19683 -/
@@ -540,7 +540,7 @@ theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 7 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 10021) = ((u:ℤ) + 7 * 7004)
-        + (19683:ℤ) * -3 from by norm_num]
+        + (19683:ℤ) * -3 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
@@ -548,7 +548,7 @@ theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 5 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 4346) = ((u:ℤ) + 5 * 7004)
-        + (19683:ℤ) * -2 from by norm_num]
+        + (19683:ℤ) * -2 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
@@ -556,7 +556,7 @@ theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 1 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 12679) = ((u:ℤ) + 1 * 7004)
-        + (19683:ℤ) * -1 from by norm_num]
+        + (19683:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
@@ -564,7 +564,7 @@ theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 1 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 7004) = ((u:ℤ) - 1 * 7004)
-        + (19683:ℤ) * 0 from by norm_num]
+        + (19683:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
@@ -572,7 +572,7 @@ theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 5 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 15337) = ((u:ℤ) - 5 * 7004)
-        + (19683:ℤ) * 1 from by norm_num]
+        + (19683:ℤ) * 1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
@@ -580,7 +580,7 @@ theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 7 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 9662) = ((u:ℤ) - 7 * 7004)
-        + (19683:ℤ) * 2 from by norm_num]
+        + (19683:ℤ) * 2 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 10 — mod 59049 -/
@@ -635,7 +635,7 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 7 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 10021) = ((u:ℤ) + 7 * 7004)
-        + (59049:ℤ) * -1 from by norm_num]
+        + (59049:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
@@ -643,7 +643,7 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 5 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 24029) = ((u:ℤ) + 5 * 7004)
-        + (59049:ℤ) * -1 from by norm_num]
+        + (59049:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
@@ -651,7 +651,7 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) + 1 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 52045) = ((u:ℤ) + 1 * 7004)
-        + (59049:ℤ) * -1 from by norm_num]
+        + (59049:ℤ) * -1 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
@@ -659,7 +659,7 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 1 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 7004) = ((u:ℤ) - 1 * 7004)
-        + (59049:ℤ) * 0 from by norm_num]
+        + (59049:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
@@ -667,7 +667,7 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 5 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 35020) = ((u:ℤ) - 5 * 7004)
-        + (59049:ℤ) * 0 from by norm_num]
+        + (59049:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
@@ -675,7 +675,7 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
         = ((u:ℤ) - 7 * 7004) := by norm_num
     rw [heq] at hp
     rw [show ((u:ℤ) - 49028) = ((u:ℤ) - 7 * 7004)
-        + (59049:ℤ) * 0 from by norm_num]
+        + (59049:ℤ) * 0 from by ring]
     exact hp.add (dvd_mul_right _ _)
 
 /-! ## The receipts -/

@@ -234,7 +234,7 @@ def emit_depth(K: int) -> str:
         out.append("    rw [heq] at hp")
         out.append(
             f"    rw [show ((u:ℤ) - {R}) = ((u:ℤ) {e_term(hd['t'], INV)})\n"
-            f"        + ({MOD}:ℤ) * {J} from by norm_num]"
+            f"        + ({MOD}:ℤ) * {J} from by ring]"
         )
         out.append("    exact hp.add (dvd_mul_right _ _)")
         if idx < 5:
@@ -297,7 +297,7 @@ open MahlerRider406 (RiderGE six_head_iff rider_c_mod81_pin)
 open MahlerDiagonal406 (D)
 
 set_option maxHeartbeats 20000000
-set_option maxRecDepth 20000
+set_option maxRecDepth 1000000
 
 """
 
