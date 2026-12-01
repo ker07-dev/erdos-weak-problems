@@ -54,6 +54,9 @@ open GSTGeometricRealizationStage2D
 open GSTGeometricRealizationStage2F
 open GSTGeometricRealizationStage2G
 open GSTClassicalHodgeFiberedCosmology
+open GSTClassicalHodgeLocalCyclicCriterion
+open GSTClassicalHodgeRankFreeArsenalIrreducibility
+open GSTClassicalHodgeTransferSeedUniverse
 open GSTClassicalHodgeOmniverseCausalBranchPacket
 open GSTClassicalHodgeRealizedCorrespondenceExpressionAlgebra
 open GSTGraphV2OmniversalCore
@@ -228,9 +231,9 @@ theorem pi_omniverse_branch_packet
 as an exact synchronized-shadow invariant inside the Pi/omniverse layer. -/
 theorem pi_deRham_betti_synchronized
     {k : Nat} {x y : Int} :
-    GSTGraphV2SixAdicSynchronizedShadows.DyadicShadowAt k x y ∧
-      GSTGraphV2SixAdicSynchronizedShadows.TriadicShadowAt k x y ↔
-      GSTGraphV2SixAdicSynchronizedShadows.SixAdicIsoAt k x y :=
+    GSTGraphV2SixAdicOntologicalGeometry.DyadicShadowAt k x y ∧
+      GSTGraphV2SixAdicOntologicalGeometry.TriadicShadowAt k x y ↔
+      GSTGraphV2SixAdicOntologicalGeometry.SixAdicIsoAt k x y :=
   HodgeDeRhamBridge.deRham_betti_comparison_finite
 
 #check ProjectiveHodgeWorld

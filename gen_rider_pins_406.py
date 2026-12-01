@@ -120,7 +120,7 @@ def emit_depth(K: int) -> str:
         out.append(
             "  rw [show ((u:ℤ) - 38 * (2 * (a:ℤ) - 9))\n"
             "      = 38 * (32 * (u:ℤ) - (2 * (a:ℤ) - 9)) - 81 * 15 * (u:ℤ) from by\n"
-            "      have hmul : 1 + 81 * 15 = 2 * 16 * 38 := by norm_num\n"
+            "      have hmul : (1:ℤ) + 81 * 15 = 2 * 16 * 38 := by norm_num\n"
             "      linear_combination (u:ℤ) * hmul]"
         )
         out.append("  rw [hk]")
@@ -182,7 +182,7 @@ def emit_depth(K: int) -> str:
             f"  rw [show ((u:ℤ) - {INV} * (2 * (a:ℤ) - 9))\n"
             f"      = {INV} * (2 * {CVAL} * (u:ℤ) - (2 * (a:ℤ) - 9))\n"
             f"        - {MOD} * {W2} * (u:ℤ) from by\n"
-            f"      have hmul : 1 + {MOD} * {W2} = 2 * {CVAL} * {INV} := by norm_num\n"
+            f"      have hmul : (1:ℤ) + {MOD} * {W2} = 2 * {CVAL} * {INV} := by norm_num\n"
             f"      linear_combination (u:ℤ) * hmul]"
         )
         out.append("  rw [hk]")
@@ -198,7 +198,6 @@ def emit_depth(K: int) -> str:
         f"    {fam} := by"
     )
     out.append(f"  have hp := rider_u_pin_depth_{K} a u h")
-    out.append("  obtain ⟨k, hk⟩ := hp")
     out.append(
         "  have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=\n"
         "    (six_head_iff a).mp ⟨ha, hA⟩"
@@ -232,12 +231,12 @@ def emit_depth(K: int) -> str:
             f"    have heq : ((u:ℤ) - {INV} * (2 * (({a}:Nat):ℤ) - 9))\n"
             f"        = ((u:ℤ) {e_term(hd['t'], INV)}) := by norm_num"
         )
-        out.append("    rw [heq] at hk")
+        out.append("    rw [heq] at hp")
         out.append(
             f"    rw [show ((u:ℤ) - {R}) = ((u:ℤ) {e_term(hd['t'], INV)})\n"
             f"        + ({MOD}:ℤ) * {J} from by norm_num]"
         )
-        out.append("    exact hk.add (dvd_mul_right _ _)")
+        out.append("    exact hp.add (dvd_mul_right _ _)")
         if idx < 5:
             out.append("")
     out.append("")
@@ -324,7 +323,7 @@ for K in DEPTHS:
     if K > 4:
         assert f"have hc : GSTTowerFire.c {K-1} % {MOD} = {CVAL}" in text
         assert f"({MOD}:ℤ) ∣ (2 * {CVAL} * (u:ℤ) - (2 * (a:ℤ) - 9))" in text
-        assert f"have hmul : 1 + {MOD} * {W2} = 2 * {CVAL} * {INV}" in text
+        assert f"have hmul : (1:ℤ) + {MOD} * {W2} = 2 * {CVAL} * {INV}" in text
     for a in HEADS:
         R = d["heads"][a]["R"]
         assert f"(a = {a} ∧ ({MOD}:ℤ) ∣ ((u:ℤ) - {R}))" in text

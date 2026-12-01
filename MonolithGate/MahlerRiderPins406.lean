@@ -48,7 +48,7 @@ theorem rider_u_pin_depth_4 (a u : Nat) (h : RiderGE a u) :
   refine ⟨38 * k - 15 * (u:ℤ), ?_⟩
   rw [show ((u:ℤ) - 38 * (2 * (a:ℤ) - 9))
       = 38 * (32 * (u:ℤ) - (2 * (a:ℤ) - 9)) - 81 * 15 * (u:ℤ) from by
-      have hmul : 1 + 81 * 15 = 2 * 16 * 38 := by norm_num
+      have hmul : (1:ℤ) + 81 * 15 = 2 * 16 * 38 := by norm_num
       linear_combination (u:ℤ) * hmul]
   rw [hk]
   ring
@@ -57,57 +57,56 @@ theorem rider_six_family_pin_depth_4 (a u : Nat) (ha : a < 9)
     (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
     (a = 1 ∧ (81:ℤ) ∣ ((u:ℤ) - 58)) ∨ (a = 2 ∧ (81:ℤ) ∣ ((u:ℤ) - 53)) ∨ (a = 4 ∧ (81:ℤ) ∣ ((u:ℤ) - 43)) ∨ (a = 5 ∧ (81:ℤ) ∣ ((u:ℤ) - 38)) ∨ (a = 7 ∧ (81:ℤ) ∣ ((u:ℤ) - 28)) ∨ (a = 8 ∧ (81:ℤ) ∣ ((u:ℤ) - 23)) := by
   have hp := rider_u_pin_depth_4 a u h
-  obtain ⟨k, hk⟩ := hp
   have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
     (six_head_iff a).mp ⟨ha, hA⟩
   rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
   · refine Or.inl ⟨rfl, ?_⟩
     have heq : ((u:ℤ) - 38 * (2 * ((1:Nat):ℤ) - 9))
         = ((u:ℤ) + 7 * 38) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 58) = ((u:ℤ) + 7 * 38)
         + (81:ℤ) * -4 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
     have heq : ((u:ℤ) - 38 * (2 * ((2:Nat):ℤ) - 9))
         = ((u:ℤ) + 5 * 38) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 53) = ((u:ℤ) + 5 * 38)
         + (81:ℤ) * -3 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
     have heq : ((u:ℤ) - 38 * (2 * ((4:Nat):ℤ) - 9))
         = ((u:ℤ) + 1 * 38) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 43) = ((u:ℤ) + 1 * 38)
         + (81:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
     have heq : ((u:ℤ) - 38 * (2 * ((5:Nat):ℤ) - 9))
         = ((u:ℤ) - 1 * 38) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 38) = ((u:ℤ) - 1 * 38)
         + (81:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 38 * (2 * ((7:Nat):ℤ) - 9))
         = ((u:ℤ) - 5 * 38) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 38)
         + (81:ℤ) * 2 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 38 * (2 * ((8:Nat):ℤ) - 9))
         = ((u:ℤ) - 7 * 38) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 23) = ((u:ℤ) - 7 * 38)
         + (81:ℤ) * 3 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 5 — mod 243 -/
 
@@ -144,7 +143,7 @@ theorem rider_u_pin_depth_5 (a u : Nat) (h : RiderGE a u) :
   rw [show ((u:ℤ) - 200 * (2 * (a:ℤ) - 9))
       = 200 * (2 * 178 * (u:ℤ) - (2 * (a:ℤ) - 9))
         - 243 * 293 * (u:ℤ) from by
-      have hmul : 1 + 243 * 293 = 2 * 178 * 200 := by norm_num
+      have hmul : (1:ℤ) + 243 * 293 = 2 * 178 * 200 := by norm_num
       linear_combination (u:ℤ) * hmul]
   rw [hk]
   ring
@@ -153,57 +152,56 @@ theorem rider_six_family_pin_depth_5 (a u : Nat) (ha : a < 9)
     (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
     (a = 1 ∧ (243:ℤ) ∣ ((u:ℤ) - 58)) ∨ (a = 2 ∧ (243:ℤ) ∣ ((u:ℤ) - 215)) ∨ (a = 4 ∧ (243:ℤ) ∣ ((u:ℤ) - 43)) ∨ (a = 5 ∧ (243:ℤ) ∣ ((u:ℤ) - 200)) ∨ (a = 7 ∧ (243:ℤ) ∣ ((u:ℤ) - 28)) ∨ (a = 8 ∧ (243:ℤ) ∣ ((u:ℤ) - 185)) := by
   have hp := rider_u_pin_depth_5 a u h
-  obtain ⟨k, hk⟩ := hp
   have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
     (six_head_iff a).mp ⟨ha, hA⟩
   rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
   · refine Or.inl ⟨rfl, ?_⟩
     have heq : ((u:ℤ) - 200 * (2 * ((1:Nat):ℤ) - 9))
         = ((u:ℤ) + 7 * 200) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 58) = ((u:ℤ) + 7 * 200)
         + (243:ℤ) * -6 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
     have heq : ((u:ℤ) - 200 * (2 * ((2:Nat):ℤ) - 9))
         = ((u:ℤ) + 5 * 200) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 215) = ((u:ℤ) + 5 * 200)
         + (243:ℤ) * -5 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
     have heq : ((u:ℤ) - 200 * (2 * ((4:Nat):ℤ) - 9))
         = ((u:ℤ) + 1 * 200) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 43) = ((u:ℤ) + 1 * 200)
         + (243:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
     have heq : ((u:ℤ) - 200 * (2 * ((5:Nat):ℤ) - 9))
         = ((u:ℤ) - 1 * 200) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 200) = ((u:ℤ) - 1 * 200)
         + (243:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 200 * (2 * ((7:Nat):ℤ) - 9))
         = ((u:ℤ) - 5 * 200) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 200)
         + (243:ℤ) * 4 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 200 * (2 * ((8:Nat):ℤ) - 9))
         = ((u:ℤ) - 7 * 200) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 185) = ((u:ℤ) - 7 * 200)
         + (243:ℤ) * 5 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 6 — mod 729 -/
 
@@ -240,7 +238,7 @@ theorem rider_u_pin_depth_6 (a u : Nat) (h : RiderGE a u) :
   rw [show ((u:ℤ) - 443 * (2 * (a:ℤ) - 9))
       = 443 * (2 * 664 * (u:ℤ) - (2 * (a:ℤ) - 9))
         - 729 * 807 * (u:ℤ) from by
-      have hmul : 1 + 729 * 807 = 2 * 664 * 443 := by norm_num
+      have hmul : (1:ℤ) + 729 * 807 = 2 * 664 * 443 := by norm_num
       linear_combination (u:ℤ) * hmul]
   rw [hk]
   ring
@@ -249,57 +247,56 @@ theorem rider_six_family_pin_depth_6 (a u : Nat) (ha : a < 9)
     (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
     (a = 1 ∧ (729:ℤ) ∣ ((u:ℤ) - 544)) ∨ (a = 2 ∧ (729:ℤ) ∣ ((u:ℤ) - 701)) ∨ (a = 4 ∧ (729:ℤ) ∣ ((u:ℤ) - 286)) ∨ (a = 5 ∧ (729:ℤ) ∣ ((u:ℤ) - 443)) ∨ (a = 7 ∧ (729:ℤ) ∣ ((u:ℤ) - 28)) ∨ (a = 8 ∧ (729:ℤ) ∣ ((u:ℤ) - 185)) := by
   have hp := rider_u_pin_depth_6 a u h
-  obtain ⟨k, hk⟩ := hp
   have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
     (six_head_iff a).mp ⟨ha, hA⟩
   rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
   · refine Or.inl ⟨rfl, ?_⟩
     have heq : ((u:ℤ) - 443 * (2 * ((1:Nat):ℤ) - 9))
         = ((u:ℤ) + 7 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 544) = ((u:ℤ) + 7 * 443)
         + (729:ℤ) * -5 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
     have heq : ((u:ℤ) - 443 * (2 * ((2:Nat):ℤ) - 9))
         = ((u:ℤ) + 5 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 701) = ((u:ℤ) + 5 * 443)
         + (729:ℤ) * -4 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
     have heq : ((u:ℤ) - 443 * (2 * ((4:Nat):ℤ) - 9))
         = ((u:ℤ) + 1 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 286) = ((u:ℤ) + 1 * 443)
         + (729:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
     have heq : ((u:ℤ) - 443 * (2 * ((5:Nat):ℤ) - 9))
         = ((u:ℤ) - 1 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 443) = ((u:ℤ) - 1 * 443)
         + (729:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 443 * (2 * ((7:Nat):ℤ) - 9))
         = ((u:ℤ) - 5 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 443)
         + (729:ℤ) * 3 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 443 * (2 * ((8:Nat):ℤ) - 9))
         = ((u:ℤ) - 7 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 185) = ((u:ℤ) - 7 * 443)
         + (729:ℤ) * 4 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 7 — mod 2187 -/
 
@@ -336,7 +333,7 @@ theorem rider_u_pin_depth_7 (a u : Nat) (h : RiderGE a u) :
   rw [show ((u:ℤ) - 443 * (2 * (a:ℤ) - 9))
       = 443 * (2 * 664 * (u:ℤ) - (2 * (a:ℤ) - 9))
         - 2187 * 269 * (u:ℤ) from by
-      have hmul : 1 + 2187 * 269 = 2 * 664 * 443 := by norm_num
+      have hmul : (1:ℤ) + 2187 * 269 = 2 * 664 * 443 := by norm_num
       linear_combination (u:ℤ) * hmul]
   rw [hk]
   ring
@@ -345,57 +342,56 @@ theorem rider_six_family_pin_depth_7 (a u : Nat) (ha : a < 9)
     (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
     (a = 1 ∧ (2187:ℤ) ∣ ((u:ℤ) - 1273)) ∨ (a = 2 ∧ (2187:ℤ) ∣ ((u:ℤ) - 2159)) ∨ (a = 4 ∧ (2187:ℤ) ∣ ((u:ℤ) - 1744)) ∨ (a = 5 ∧ (2187:ℤ) ∣ ((u:ℤ) - 443)) ∨ (a = 7 ∧ (2187:ℤ) ∣ ((u:ℤ) - 28)) ∨ (a = 8 ∧ (2187:ℤ) ∣ ((u:ℤ) - 914)) := by
   have hp := rider_u_pin_depth_7 a u h
-  obtain ⟨k, hk⟩ := hp
   have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
     (six_head_iff a).mp ⟨ha, hA⟩
   rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
   · refine Or.inl ⟨rfl, ?_⟩
     have heq : ((u:ℤ) - 443 * (2 * ((1:Nat):ℤ) - 9))
         = ((u:ℤ) + 7 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 1273) = ((u:ℤ) + 7 * 443)
         + (2187:ℤ) * -2 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
     have heq : ((u:ℤ) - 443 * (2 * ((2:Nat):ℤ) - 9))
         = ((u:ℤ) + 5 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 2159) = ((u:ℤ) + 5 * 443)
         + (2187:ℤ) * -2 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
     have heq : ((u:ℤ) - 443 * (2 * ((4:Nat):ℤ) - 9))
         = ((u:ℤ) + 1 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 1744) = ((u:ℤ) + 1 * 443)
         + (2187:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
     have heq : ((u:ℤ) - 443 * (2 * ((5:Nat):ℤ) - 9))
         = ((u:ℤ) - 1 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 443) = ((u:ℤ) - 1 * 443)
         + (2187:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 443 * (2 * ((7:Nat):ℤ) - 9))
         = ((u:ℤ) - 5 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 28) = ((u:ℤ) - 5 * 443)
         + (2187:ℤ) * 1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 443 * (2 * ((8:Nat):ℤ) - 9))
         = ((u:ℤ) - 7 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 914) = ((u:ℤ) - 7 * 443)
         + (2187:ℤ) * 1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 8 — mod 6561 -/
 
@@ -432,7 +428,7 @@ theorem rider_u_pin_depth_8 (a u : Nat) (h : RiderGE a u) :
   rw [show ((u:ℤ) - 443 * (2 * (a:ℤ) - 9))
       = 443 * (2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9))
         - 6561 * 385 * (u:ℤ) from by
-      have hmul : 1 + 6561 * 385 = 2 * 2851 * 443 := by norm_num
+      have hmul : (1:ℤ) + 6561 * 385 = 2 * 2851 * 443 := by norm_num
       linear_combination (u:ℤ) * hmul]
   rw [hk]
   ring
@@ -441,57 +437,56 @@ theorem rider_six_family_pin_depth_8 (a u : Nat) (ha : a < 9)
     (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
     (a = 1 ∧ (6561:ℤ) ∣ ((u:ℤ) - 3460)) ∨ (a = 2 ∧ (6561:ℤ) ∣ ((u:ℤ) - 4346)) ∨ (a = 4 ∧ (6561:ℤ) ∣ ((u:ℤ) - 6118)) ∨ (a = 5 ∧ (6561:ℤ) ∣ ((u:ℤ) - 443)) ∨ (a = 7 ∧ (6561:ℤ) ∣ ((u:ℤ) - 2215)) ∨ (a = 8 ∧ (6561:ℤ) ∣ ((u:ℤ) - 3101)) := by
   have hp := rider_u_pin_depth_8 a u h
-  obtain ⟨k, hk⟩ := hp
   have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
     (six_head_iff a).mp ⟨ha, hA⟩
   rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
   · refine Or.inl ⟨rfl, ?_⟩
     have heq : ((u:ℤ) - 443 * (2 * ((1:Nat):ℤ) - 9))
         = ((u:ℤ) + 7 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 3460) = ((u:ℤ) + 7 * 443)
         + (6561:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
     have heq : ((u:ℤ) - 443 * (2 * ((2:Nat):ℤ) - 9))
         = ((u:ℤ) + 5 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 4346) = ((u:ℤ) + 5 * 443)
         + (6561:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
     have heq : ((u:ℤ) - 443 * (2 * ((4:Nat):ℤ) - 9))
         = ((u:ℤ) + 1 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 6118) = ((u:ℤ) + 1 * 443)
         + (6561:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
     have heq : ((u:ℤ) - 443 * (2 * ((5:Nat):ℤ) - 9))
         = ((u:ℤ) - 1 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 443) = ((u:ℤ) - 1 * 443)
         + (6561:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 443 * (2 * ((7:Nat):ℤ) - 9))
         = ((u:ℤ) - 5 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 2215) = ((u:ℤ) - 5 * 443)
         + (6561:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 443 * (2 * ((8:Nat):ℤ) - 9))
         = ((u:ℤ) - 7 * 443) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 3101) = ((u:ℤ) - 7 * 443)
         + (6561:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 9 — mod 19683 -/
 
@@ -528,7 +523,7 @@ theorem rider_u_pin_depth_9 (a u : Nat) (h : RiderGE a u) :
   rw [show ((u:ℤ) - 7004 * (2 * (a:ℤ) - 9))
       = 7004 * (2 * 2851 * (u:ℤ) - (2 * (a:ℤ) - 9))
         - 19683 * 2029 * (u:ℤ) from by
-      have hmul : 1 + 19683 * 2029 = 2 * 2851 * 7004 := by norm_num
+      have hmul : (1:ℤ) + 19683 * 2029 = 2 * 2851 * 7004 := by norm_num
       linear_combination (u:ℤ) * hmul]
   rw [hk]
   ring
@@ -537,57 +532,56 @@ theorem rider_six_family_pin_depth_9 (a u : Nat) (ha : a < 9)
     (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
     (a = 1 ∧ (19683:ℤ) ∣ ((u:ℤ) - 10021)) ∨ (a = 2 ∧ (19683:ℤ) ∣ ((u:ℤ) - 4346)) ∨ (a = 4 ∧ (19683:ℤ) ∣ ((u:ℤ) - 12679)) ∨ (a = 5 ∧ (19683:ℤ) ∣ ((u:ℤ) - 7004)) ∨ (a = 7 ∧ (19683:ℤ) ∣ ((u:ℤ) - 15337)) ∨ (a = 8 ∧ (19683:ℤ) ∣ ((u:ℤ) - 9662)) := by
   have hp := rider_u_pin_depth_9 a u h
-  obtain ⟨k, hk⟩ := hp
   have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
     (six_head_iff a).mp ⟨ha, hA⟩
   rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
   · refine Or.inl ⟨rfl, ?_⟩
     have heq : ((u:ℤ) - 7004 * (2 * ((1:Nat):ℤ) - 9))
         = ((u:ℤ) + 7 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 10021) = ((u:ℤ) + 7 * 7004)
         + (19683:ℤ) * -3 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
     have heq : ((u:ℤ) - 7004 * (2 * ((2:Nat):ℤ) - 9))
         = ((u:ℤ) + 5 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 4346) = ((u:ℤ) + 5 * 7004)
         + (19683:ℤ) * -2 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
     have heq : ((u:ℤ) - 7004 * (2 * ((4:Nat):ℤ) - 9))
         = ((u:ℤ) + 1 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 12679) = ((u:ℤ) + 1 * 7004)
         + (19683:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
     have heq : ((u:ℤ) - 7004 * (2 * ((5:Nat):ℤ) - 9))
         = ((u:ℤ) - 1 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 7004) = ((u:ℤ) - 1 * 7004)
         + (19683:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 7004 * (2 * ((7:Nat):ℤ) - 9))
         = ((u:ℤ) - 5 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 15337) = ((u:ℤ) - 5 * 7004)
         + (19683:ℤ) * 1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 7004 * (2 * ((8:Nat):ℤ) - 9))
         = ((u:ℤ) - 7 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 9662) = ((u:ℤ) - 7 * 7004)
         + (19683:ℤ) * 2 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
 /-! ### Depth 10 — mod 59049 -/
 
@@ -624,7 +618,7 @@ theorem rider_u_pin_depth_10 (a u : Nat) (h : RiderGE a u) :
   rw [show ((u:ℤ) - 7004 * (2 * (a:ℤ) - 9))
       = 7004 * (2 * 42217 * (u:ℤ) - (2 * (a:ℤ) - 9))
         - 59049 * 10015 * (u:ℤ) from by
-      have hmul : 1 + 59049 * 10015 = 2 * 42217 * 7004 := by norm_num
+      have hmul : (1:ℤ) + 59049 * 10015 = 2 * 42217 * 7004 := by norm_num
       linear_combination (u:ℤ) * hmul]
   rw [hk]
   ring
@@ -633,57 +627,56 @@ theorem rider_six_family_pin_depth_10 (a u : Nat) (ha : a < 9)
     (hA : ¬ 3 ∣ a) (h : RiderGE a u) :
     (a = 1 ∧ (59049:ℤ) ∣ ((u:ℤ) - 10021)) ∨ (a = 2 ∧ (59049:ℤ) ∣ ((u:ℤ) - 24029)) ∨ (a = 4 ∧ (59049:ℤ) ∣ ((u:ℤ) - 52045)) ∨ (a = 5 ∧ (59049:ℤ) ∣ ((u:ℤ) - 7004)) ∨ (a = 7 ∧ (59049:ℤ) ∣ ((u:ℤ) - 35020)) ∨ (a = 8 ∧ (59049:ℤ) ∣ ((u:ℤ) - 49028)) := by
   have hp := rider_u_pin_depth_10 a u h
-  obtain ⟨k, hk⟩ := hp
   have hsix : a = 1 ∨ a = 2 ∨ a = 4 ∨ a = 5 ∨ a = 7 ∨ a = 8 :=
     (six_head_iff a).mp ⟨ha, hA⟩
   rcases hsix with rfl | rfl | rfl | rfl | rfl | rfl
   · refine Or.inl ⟨rfl, ?_⟩
     have heq : ((u:ℤ) - 7004 * (2 * ((1:Nat):ℤ) - 9))
         = ((u:ℤ) + 7 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 10021) = ((u:ℤ) + 7 * 7004)
         + (59049:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inl ⟨rfl, ?_⟩)
     have heq : ((u:ℤ) - 7004 * (2 * ((2:Nat):ℤ) - 9))
         = ((u:ℤ) + 5 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 24029) = ((u:ℤ) + 5 * 7004)
         + (59049:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))
     have heq : ((u:ℤ) - 7004 * (2 * ((4:Nat):ℤ) - 9))
         = ((u:ℤ) + 1 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 52045) = ((u:ℤ) + 1 * 7004)
         + (59049:ℤ) * -1 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩)))
     have heq : ((u:ℤ) - 7004 * (2 * ((5:Nat):ℤ) - 9))
         = ((u:ℤ) - 1 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 7004) = ((u:ℤ) - 1 * 7004)
         + (59049:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 7004 * (2 * ((7:Nat):ℤ) - 9))
         = ((u:ℤ) - 5 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 35020) = ((u:ℤ) - 5 * 7004)
         + (59049:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inr ⟨rfl, ?_⟩))))
     have heq : ((u:ℤ) - 7004 * (2 * ((8:Nat):ℤ) - 9))
         = ((u:ℤ) - 7 * 7004) := by norm_num
-    rw [heq] at hk
+    rw [heq] at hp
     rw [show ((u:ℤ) - 49028) = ((u:ℤ) - 7 * 7004)
         + (59049:ℤ) * 0 from by norm_num]
-    exact hk.add (dvd_mul_right _ _)
+    exact hp.add (dvd_mul_right _ _)
 
 /-! ## The receipts -/
 
