@@ -3101,3 +3101,49 @@ jobs:
         name: kernel406rider-log
         path: kernel406rider.log
         retention-days: 30
+  kernel-406stream:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v5
+    - name: Install Lean Mathlib
+      run: |
+        set -euo pipefail
+        for i in 1 2 3 4 5; do
+          if curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.0-rc2; then
+            if elan toolchain install leanprover/lean4:v4.33.0-rc2 2>/dev/null || true; then break; fi
+          fi
+          echo "ELAN_INSTALL_RETRY attempt=$i failed; sleeping 20s"
+          sleep 20
+        done
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        export PATH="$HOME/.elan/bin:$PATH"
+        for i in 1 2 3; do lake update && break; echo "LAKE_UPDATE_RETRY attempt=$i"; sleep 15; done
+        for i in 1 2 3; do lake exe cache get && break; echo "CACHE_GET_RETRY attempt=$i"; sleep 15; done
+      shell: bash
+    - name: "Kernel 406stream - THE STREAM SOCKET (S096, BOSS order 'COMPLETE THE PROOFS': the S095 rider program completed to every depth): (1) THE DOWNWARD CLOSURE D_downward_closure + rider_nested - a cofactor divisible by 3^(s+1) at depth s is divisible by 3^(j+1) at every shallower depth (the green c_diff_dvd stabilization moves c s - c j under the shallower modulus): the D-classes are a NESTED sequence of residue classes - the stream, proven in pure divisibility language, no inverse, no Bezout, no p-adic object; (2) THE HEAD-DISJOINTNESS rider_head_unique - at any depth s >= 2 no natural rides two admissible heads (the cofactor difference is 2(a'-a) with |2(a'-a)| <= 14 < 27 <= 3^(s+1)): the six head-classes never collide; (3) THE ELIGIBLE-HEAD SPECTRUM eligible_head_spectrum - a core u = 1 mod 3 (the only cores a Cantorian power can carry, by the front law) has head in {1,4,7}: the crown-relevant rider universe is THREE streams; (4) THE LOCK-TO-RIDER BRIDGE relative_lock_to_riderGE - the Worldtrace scaled compression's relative lock IS a rider (the green diagonal-chain law then the green global pin): lock, diagonal chain, rider - one object; (5) THE THREE-HEAD SOCKET the_last_hypothesis_of_compression_and_three_heads - compression + no-rider at the three eligible heads delivers the named residual as a THEOREM (kernel kill to 500 by modular_check_base, front-law core pin, compression lock, bridge, kill); three_heads_of_mahler_sharp shows MahlerSharp implies the three-head condition - the named arithmetic input of the #406 crown chain drops from six heads to THREE; plus the two-method receipt stream_receipt406.py: the six streams computed to depth 40 (ladder method vs the exact diagonal method, agreeing at every depth), the nesting receipt cross-checked at every depth, the S095 mod-27 pins re-derived, and THE ELIGIBLE FINITE KILL: no rider u < 3^40 at ANY head"
+      run: |
+        set -euo pipefail
+        : > kernel406stream.log
+        set +e
+        timeout 5400 lake build MonolithGate.MahlerStream406 2>&1 | tee -a kernel406stream.log
+        RC=${PIPESTATUS[0]}
+        set -e
+        if [ "$RC" -ne 0 ]; then echo "STREAM406_BUILD_FAILED_OR_TIMEOUT_RC=$RC"; exit 1; fi
+        if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406stream.log; then echo "STREAM406_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406stream.log | head -60; exit 1; fi
+        export PATH="$HOME/.elan/bin:$PATH"
+        lake env lean MonolithGate/MahlerStream406.lean 2>&1 | tee -a kernel406stream.log
+        if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406stream.log; then echo "STREAM406_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406stream.log | head -60; exit 1; fi
+        for sym in "MahlerStream406.D_downward_closure" "MahlerStream406.rider_nested" "MahlerStream406.rider_head_unique" "MahlerStream406.eligible_head_spectrum" "MahlerStream406.relative_lock_to_riderGE" "MahlerStream406.the_last_hypothesis_of_compression_and_three_heads" "MahlerStream406.three_heads_of_mahler_sharp" "MahlerStream406.the_last_hypothesis_of_compression_and_mahler_sharp"; do
+          if grep -qE "'$sym' (does not depend on any axioms|depends on axioms)" kernel406stream.log; then echo "RECEIPT_OK $sym"; else echo "STREAM406_RECEIPT_MISSING $sym"; exit 1; fi
+        done
+        grep -qF "ERDOS406_MAHLER_STREAM_GREEN" kernel406stream.log
+        python3 problem406-ternary-powers/stream_receipt406.py 2>&1 | tee -a kernel406stream.log
+        grep -qF "ELIGIBLE FINITE KILL LANDED" kernel406stream.log
+        echo ERDOS_406_STREAM_GREEN=1
+      shell: bash
+    - if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: kernel406stream-log
+        path: kernel406stream.log
+        retention-days: 30
