@@ -9,7 +9,7 @@ The six-family rider pin, seven levels deeper.  The kernel-green socket
 to the non-existence of a `RiderGE` at the six heads `{1, 2, 4, 5, 7, 8}`;
 `MahlerRider406.rider_six_family_pin` pins every admissible rider into six
 explicit classes modulo 27.  This module extends that pin through every
-level from mod 81 (depth 4) to mod 59049 (depth 10): at each depth, a rider
+level from mod 81 (depth 4) to mod 2187 (depth 7): at each depth, a rider
 lives in ONE explicit residue class per head — the pinned streams are the
 Lean-kernel face of the transcendence wall the council measured (every
 Padé lane dead, the stream equidistributed, no rider below 3^2001 by the
@@ -23,7 +23,9 @@ witness arithmetic), the u-pin mirrors `MahlerRider406.rider_depth_one`
 dvd arithmetic).
 
 The tower coefficient values are kernel-decided (`decide` on the exact
-division definition), and the division values were cross-verified against
+division definition, the exponentiation law held at threshold 1000 —
+every kernel exponent 4^(3^s) with s ≤ 6 stays under 1000), and the
+division values were cross-verified against
 the cube recurrence `GSTTowerFire.c_succ_eq` offline (G1).  The residues
 were cross-verified by the inverse-residue and witness+coherence methods
 (M1/M2), and the depth-4 classes `{58, 53, 43, 38, 28, 23}` reduce mod 27
