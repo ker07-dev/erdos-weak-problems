@@ -80,7 +80,8 @@ def StrictlyMaterializedBranch
   ∃ P : RationalBettiIntersectionPrimitives H.analytification d,
   ∃ K : SchemeBiFiniteClosedCorrespondence V,
   ∃ kappa : MiddleBettiCorrespondenceKernel H.analytification d K,
-  ∃ pt : PointBettiClass (V := V) p H.analytification,
+  ∃ pt : GSTClassicalHodgeGeometricCycleClassPointRigidity.PointBettiClass
+      (V := V) p H.analytification,
     (∀ z : CodimensionPoint V.X p,
       H.cycleClass p (codimensionPointCycle V.X p z) = pt z) ∧
     ∃ I : GeometricIncidencePrimitives
@@ -168,16 +169,12 @@ theorem hodge_weight_of_strictOmniverse
   let alphaH : ClassicalHodgeFiber V H p := ⟨alpha, halpha⟩
   have hbasis :=
     every_basis_algebraic_of_strictOmniverse a ha0 haAlg hgeom
-  rw [show alphaH =
-      ∑ j ∈ ((classicalHodgeBasis V H p).repr alphaH).support,
-        ((classicalHodgeBasis V H p).repr alphaH j) •
-          classicalHodgeBasis V H p j by
-    exact (classicalHodgeBasis V H p).sum_repr alphaH]
-  simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]
+  rw [show alpha = alphaH.1 by rfl]
+  rw [GSTClassicalHodgeLocalCyclicCriterion.hodgeClass_eq_support_sum alphaH]
   apply Submodule.sum_mem
-  intro j hj
+  intro i hi
   exact (LinearMap.range (H.cycleClass p)).smul_mem
-    ((classicalHodgeBasis V H p).repr alphaH j) (hbasis j)
+    ((classicalHodgeBasis V H p).repr alphaH i.1) (hbasis i.1)
 
 /-- **PROJECTIVE-DEGREE + OMNIVERSE CROWN.**
 The projective-degree-certified successor supplies the nonzero algebraic source
@@ -188,13 +185,13 @@ theorem hodge_weight_succ_of_degreeCertified_strictOmniverse
     (D : GSTClassicalHodgeProjectiveDegreeTrace.ProjectiveDegreeTraceSemantics V H)
     (p : Nat)
     (x : CodimensionPoint V.X p)
-    (hlive : GSTClassicalHodgePointClosureRelativeCut.ProjectivelyLiveSource
+    (hlive : GSTClassicalHodgeHeightOneProjectiveRelevance.ProjectivelyLiveSource
       V.projective.n (V.projective.immersion x.1))
     (hExact :
       Order.coheight
         (GSTClassicalHodgePrincipalCutSuccessorOperator.ambientSuccessorPoint
           V x.1
-          (GSTClassicalHodgePointClosureRelativeCut.relativeHeightOneSeparatorSuccessor
+          (GSTClassicalHodgeSeparatorRelativeCoheightOne.relativeHeightOneSeparatorSuccessor
             V x.1 hlive)) = p + 1)
     (hgeom :
       ∀ {u v : HodgeBranchNode (V := V) (H := H) (p := p + 1)},

@@ -55,6 +55,7 @@ open GSTGeometricRealizationStage2D
 open GSTGeometricRealizationStage2F
 open GSTGeometricRealizationStage2G
 open GSTClassicalHodgeFiberedCosmology
+open GSTClassicalHodgeLocalCyclicCriterion
 open GSTClassicalHodgeRankFreeArsenalIrreducibility
 open GSTClassicalHodgeRankFreePrimitiveGeneration
 open GSTClassicalHodgeRankFreeLefschetzPoincareGeneration
@@ -68,7 +69,6 @@ open GSTClassicalHodgeGradedGeometricOrbitAlgebra
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
 variable {p : Nat}
-variable [Fintype (ClassicalHodgeBasisIndex V H p)]
 
 /-! ## Equation 1: GST matrix unit = localized normalized L^2 -/
 
@@ -118,13 +118,15 @@ theorem branch_collapse_localizedL2_at
       alpha =
         ∑ j ∈ ((classicalHodgeBasis V H p).repr alpha).support,
           ((classicalHodgeBasis V H p).repr alpha j) •
-            classicalHodgeBasis V H p j :=
-    (classicalHodgeBasis V H p).sum_repr alpha
+            classicalHodgeBasis V H p j := by
+    have h0 := (classicalHodgeBasis V H p).linearCombination_repr alpha
+    rw [Finsupp.linearCombination_apply] at h0
+    exact h0.symm
   refine hsum.trans (Finset.sum_congr rfl ?_)
   intro j hj
   rw [localizedNormalizedL2_apply, hodgeMatrixUnit_apply]
   simp only [smul_smul]
-  rw [mul_inv_cancel_left₀ hi]
+  rw [mul_assoc, inv_mul_cancel₀ hi, mul_one]
 
 /-- Existential live-source form, matching the handwritten omniverse packet:
 every nonzero Hodge state admits one nonzero source coordinate for which the

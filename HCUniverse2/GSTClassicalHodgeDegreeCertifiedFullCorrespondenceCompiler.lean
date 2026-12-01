@@ -38,6 +38,7 @@ namespace GSTClassicalHodgeDegreeCertifiedFullCorrespondenceCompiler
 
 open GSTProjectiveOverC
 open GSTGeometricRealizationStage2D
+open GSTGeometricRealizationStage2F
 open GSTGeometricRealizationStage2G
 open GSTClassicalHodgeFiberedCosmology
 open GSTClassicalHodgeGeometricCycleClassSpine
@@ -232,16 +233,12 @@ theorem hodge_weight_of_degreeCertifiedFullCorrespondencePrograms
         LinearMap.range (H.cycleClass (p + 1)) := by
     intro j
     exact (R j).target_mem_cycleClass_range
-  rw [show alphaH =
-      ∑ j ∈ ((classicalHodgeBasis V H (p + 1)).repr alphaH).support,
-        ((classicalHodgeBasis V H (p + 1)).repr alphaH j) •
-          classicalHodgeBasis V H (p + 1) j by
-    exact (classicalHodgeBasis V H (p + 1)).sum_repr alphaH]
-  simp only [Submodule.coe_sum, Submodule.coe_smul_of_tower]
+  rw [show alpha = alphaH.1 by rfl]
+  rw [GSTClassicalHodgeLocalCyclicCriterion.hodgeClass_eq_support_sum alphaH]
   apply Submodule.sum_mem
-  intro j hj
+  intro i hi
   exact (LinearMap.range (H.cycleClass (p + 1))).smul_mem
-    ((classicalHodgeBasis V H (p + 1)).repr alphaH j) (hbasis j)
+    ((classicalHodgeBasis V H (p + 1)).repr alphaH i.1) (hbasis i.1)
 
 /-- Elementwise constructive form of the weightwise crown. -/
 theorem everyHodgeClass_weightSucc_hasCycle
@@ -262,8 +259,9 @@ theorem everyHodgeClass_weightSucc_hasCycle
     (halpha : alpha ∈ rationalHodgeSubspace (H.hodgeBigrading (p + 1))) :
     ∃ Z : codimensionCycles V.X (p + 1),
       H.cycleClass (p + 1) Z = alpha := by
-  exact hodge_weight_of_degreeCertifiedFullCorrespondencePrograms
-    G D p x hlive hExact R halpha
+  exact LinearMap.mem_range.mp
+    (hodge_weight_of_degreeCertifiedFullCorrespondencePrograms
+      G D p x hlive hExact R halpha)
 
 #check FullCorrespondenceSourceTargetProgram
 #check FullCorrespondenceSourceTargetProgram.targetCycle

@@ -291,7 +291,7 @@ theorem nativeCycle_of_geometricGSTPlaneCompleteness
     (q : Nat)
     (alpha : RationalSingularCohomology H.analytification (2 * q))
     (halpha : alpha ∈ rationalHodgeSubspace (H.hodgeBigrading q)) :
-    ∃ Z : codimensionCycles V.X q, H.cycleClass q Z = alpha :=
+    ∃ Z : codimensionCycles V.X q, H.cycleClass q Z = alpha := by
   have hle := hodge_of_geometricGSTPlaneCompleteness G hplane q
   obtain ⟨Z, hZ⟩ := LinearMap.mem_range.mp
     ((Submodule.le_def.mp hle) halpha)

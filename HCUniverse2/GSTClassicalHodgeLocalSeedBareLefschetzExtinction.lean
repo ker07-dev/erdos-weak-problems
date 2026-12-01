@@ -61,6 +61,9 @@ open GSTClassicalHodgeSynchronizedDefectOrbit
 open GSTClassicalHodgePointClosureRelativeCut
 open GSTClassicalHodgePrincipalCutSuccessorOperator
 open GSTClassicalHodgeProjectiveDegreeTrace
+open GSTClassicalHodgeHeightOneProjectiveRelevance
+open GSTClassicalHodgeSeparatorRelativeCoheightOne
+open GSTClassicalHodgeRankFreePrimitiveGeneration
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
@@ -80,7 +83,7 @@ theorem ambientTwoStepLefschetz_on_hodge_coordinate
     (V := V) (H := H) (p := p) i j
   have hfun := LinearMap.congr_fun h alpha
   have hsub := congrArg Subtype.val hfun
-  simpa [hodgeMatrixUnit_apply, smul_smul] using hsub
+  simpa [hodgeMatrixUnit_apply, smul_smul, twoSlotHodgeOperator] using hsub
 
 /-- Minimal local source packet required by the one-middle-motion argument. -/
 structure MinimalGhostLocalSeed
@@ -131,7 +134,14 @@ theorem minimalGhost_false_of_localSeed_bareLefschetz
       (forwardScalar sourceSlot targetSlot : ℚ) *
           hodgeCoordinate S.sourceIndex S.source ≠ 0 :=
     mul_ne_zero twoSlot_forwardScalar_ne_zero S.sourceCoefficient_ne_zero
-  exact (smul_ne_zero hscalar M.separator.detects_basis) hzero
+  have hright :
+      M.separator.detector
+        (((forwardScalar sourceSlot targetSlot : ℚ) *
+            hodgeCoordinate S.sourceIndex S.source) •
+          (classicalHodgeBasis V H M.weight M.sheet).1) ≠ 0 := by
+    rw [LinearMap.map_smul]
+    exact smul_ne_zero hscalar M.separator.detects_basis
+  exact hright (LinearMap.mem_ker.mp hzero)
 
 /-- Every nonzero algebraic Hodge source contains at least one live coordinate
 and hence canonically produces a local seed packet. -/

@@ -26,6 +26,11 @@ open GSTClassicalHodgeGSTSourceProgramCompiler
 open GSTClassicalHodgeGSTDegreeCertifiedSource
 open GSTClassicalHodgeGeneralSpaceRealization
 open GSTClassicalHodgeGeneralSpaceSynchronization
+open GSTClassicalHodgeFiberedCosmology
+open GSTNativeCodimensionCyclePresentation
+open GSTClassicalHodgeHeightOneProjectiveRelevance
+open GSTClassicalHodgePrincipalCutSuccessorOperator
+open GSTClassicalHodgeSeparatorRelativeCoheightOne
 
 variable {V : SmoothProjectiveComplexScheme}
 variable {H : HodgeBigradedBettiData V}
@@ -117,12 +122,12 @@ theorem degreeCertifiedProgram_generalSpacePath
     (D : GSTClassicalHodgeProjectiveDegreeTrace.ProjectiveDegreeTraceSemantics V H)
     (q : Nat)
     (x : CodimensionPoint V.X q)
-    (hlive : GSTClassicalHodgePointClosureRelativeCut.ProjectivelyLiveSource
+    (hlive : ProjectivelyLiveSource
       V.projective.n (V.projective.immersion x.1))
     (hExact :
       Order.coheight
-        (GSTClassicalHodgePointClosureRelativeCut.ambientSuccessorPoint V x.1
-          (GSTClassicalHodgePointClosureRelativeCut.relativeHeightOneSeparatorSuccessor
+        (ambientSuccessorPoint V x.1
+          (relativeHeightOneSeparatorSuccessor
             V x.1 hlive)) = q + 1)
     (j : ClassicalHodgeBasisIndex V H (q + 1))
     (R : DegreeCertifiedGSTProgram G D q x hlive hExact j) :
