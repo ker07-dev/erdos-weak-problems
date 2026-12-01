@@ -211,9 +211,52 @@ theorem erdos_406_crown_of_mahler_theory
     (GSTClimbInfiniteFamily.the_act_iff_no_cantorian.mpr
       (the_last_hypothesis_of_mahler_theory T)) n hn
 
+/-! ## §5 THE COMPRESSION AUTHORIZATION — the third strike -/
+
+/-- **THE COMPRESSION AUTHORIZATION.**  The bare last hypothesis — the
+statement BOTH sockets deliver — authorizes the Worldtrace scaled
+compression outright: with no Cantorian exponent from eight on, the
+compression's ∀-statement holds vacuously (there is no `K > 500` with
+`CantorianPower K` to feed it).  One socket in, the second Mahler-crown
+input out — the crown's two named inputs reduce to ONE named input.
+-/
+theorem worldtrace_scaled_compression_of_last_hypothesis
+    (h : ¬ ∃ K : Nat, 8 ≤ K ∧ CantorianPower K) :
+    GSTWorldtraceMahler.WorldtraceScaledCompression := by
+  intro K sigma u hK hKu hu hCant
+  exact absurd ⟨K, hK, hCant⟩ h
+
+/-- The corridor socket at any depth authorizes the compression. -/
+theorem worldtrace_scaled_compression_of_corridor_socket (B : Nat)
+    (hSurv : ∀ K : Nat, 8 ≤ K → K % 3^B ∈ fiSurvivors B →
+      ∃ p, 1 ≤ p ∧ digit3 (4^K) p = 2) :
+    GSTWorldtraceMahler.WorldtraceScaledCompression :=
+  worldtrace_scaled_compression_of_last_hypothesis
+    (the_last_hypothesis_of_corridor_socket B hSurv)
+
+/-- The Mahler theory object authorizes the compression (the crown
+reproduces its own second input from its output). -/
+theorem worldtrace_scaled_compression_of_mahler_theory
+    (T : GSTWorldtraceMahler.WorldtraceMahlerTheory) :
+    GSTWorldtraceMahler.WorldtraceScaledCompression :=
+  worldtrace_scaled_compression_of_last_hypothesis
+    (the_last_hypothesis_of_mahler_theory T)
+
+/-- **THE FULL CROWN FROM THE CORRIDOR SOCKET.**  The complete Erdős-406
+target as a THEOREM of the computed corridor socket alone — no Mahler
+input on this route: hypothesis in, the campaign's target out. -/
+theorem erdos_406_crown_of_corridor_socket (B : Nat)
+    (hSurv : ∀ K : Nat, 8 ≤ K → K % 3^B ∈ fiSurvivors B →
+      ∃ p, 1 ≤ p ∧ digit3 (4^K) p = 2)
+    (n : Nat) (hn : 9 ≤ n) :
+    noTernaryTwo (2^n) = false :=
+  erdos_ternary_2_universal_of_even_conjecture
+    (GSTClimbInfiniteFamily.the_act_iff_no_cantorian.mpr
+      (the_last_hypothesis_of_corridor_socket B hSurv)) n hn
+
 end ForcedInfinityFinal406
 
-/-! ## §5 THE RECEIPTS — the axiom profiles and the corridor counts -/
+/-! ## §6 THE RECEIPTS — the axiom profiles and the corridor counts -/
 
 namespace ForcedInfinityFinal406
 
@@ -225,6 +268,10 @@ namespace ForcedInfinityFinal406
 #print axioms the_last_hypothesis_of_corridor_nine
 #print axioms the_last_hypothesis_of_mahler_theory
 #print axioms erdos_406_crown_of_mahler_theory
+#print axioms worldtrace_scaled_compression_of_last_hypothesis
+#print axioms worldtrace_scaled_compression_of_corridor_socket
+#print axioms worldtrace_scaled_compression_of_mahler_theory
+#print axioms erdos_406_crown_of_corridor_socket
 
 /- The corridor counts at depths eight and nine — the escalation
 visible in the kernel's own evaluation: 256 corridors at depth eight,
