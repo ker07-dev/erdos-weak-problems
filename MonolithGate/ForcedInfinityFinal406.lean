@@ -156,24 +156,10 @@ theorem the_last_hypothesis_of_corridor_socket (B : Nat)
     (hSurv : ∀ K : Nat, 8 ≤ K → K % 3^B ∈ fiSurvivors B →
       ∃ p, 1 ≤ p ∧ digit3 (4^K) p = 2) :
     ¬ ∃ K : Nat, 8 ≤ K ∧ CantorianPower K := by
-  have hcover : ∀ K : Nat, 8 ≤ K → ∃ p, 1 ≤ p ∧ digit3 (4^K) p = 2 := by
-    intro K hK
-    by_contra hne
-    have htrue : noTernaryTwo (4^K) = true := by
-      cases hb : noTernaryTwo (4^K) with
-      | false => exact absurd hb hne
-      | true => rfl
-    have hdigit := forall_digit_of_noTernaryTwo (4^K) htrue
-    have hpin : K % 3^B ∈ fiSurvivors B :=
-      fi_pin K B (fun p hp1 hpB hfire => by
-        rw [fiDigit_eq] at hfire
-        exact hdigit p hfire)
-    obtain ⟨p, hp1, hd2⟩ := hSurv K hK hpin
-    unfold digit3 at hd2
-    exact hdigit p hd2
   intro hKex
   obtain ⟨K, hK8, hCant⟩ := hKex
-  obtain ⟨p, hp1, hd2⟩ := hcover K hK8
+  obtain ⟨p, hp1, hd2⟩ :=
+    hSurv K hK8 (fi_cantorian_pin K hCant B)
   exact hCant p hp1 hd2
 
 /-- The depth-nine instance: the computed 512-corridor socket delivers
