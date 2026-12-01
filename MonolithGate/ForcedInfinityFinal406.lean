@@ -159,7 +159,6 @@ theorem the_last_hypothesis_of_corridor_socket (B : Nat)
   have hcover : ∀ K : Nat, 8 ≤ K → ∃ p, 1 ≤ p ∧ digit3 (4^K) p = 2 := by
     intro K hK
     by_contra hne
-    push_neg at hne
     have htrue : noTernaryTwo (4^K) = true := by
       cases hb : noTernaryTwo (4^K) with
       | false => exact absurd hb hne
@@ -224,7 +223,7 @@ theorem worldtrace_scaled_compression_of_last_hypothesis
     (h : ¬ ∃ K : Nat, 8 ≤ K ∧ CantorianPower K) :
     GSTWorldtraceMahler.WorldtraceScaledCompression := by
   intro K sigma u hK hKu hu hCant
-  exact absurd ⟨K, hK, hCant⟩ h
+  exact absurd ⟨K, by omega, hCant⟩ h
 
 /-- The corridor socket at any depth authorizes the compression. -/
 theorem worldtrace_scaled_compression_of_corridor_socket (B : Nat)
