@@ -246,3 +246,4 @@ if allok:
 else:
     print("S098-SUSTAIN-BATTERY: RED — GATE FAILED")
     sys.exit(1)
+# re-trigger (fork Actions provisioning probe) S098
