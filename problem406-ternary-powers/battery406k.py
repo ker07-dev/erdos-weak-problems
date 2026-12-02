@@ -247,3 +247,4 @@ else:
     print("S098-SUSTAIN-BATTERY: RED — GATE FAILED")
     sys.exit(1)
 # re-trigger (fork Actions provisioning probe) S098
+# S098 dispatch-trigger wiring
