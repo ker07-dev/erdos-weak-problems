@@ -91,12 +91,15 @@ theorem witness256 :
     powSum pos256 = 256
       ∧ v2r 256 = 8 ∧ ternaryLog3 256 = 5
       ∧ 256 % 3 = 1
-      ∧ 0 ∈ pos256 ∧ pos256.Nodup := by
-  refine ⟨_, _, _, _, _, _⟩ <;> decide
+      ∧ 0 ∈ pos256 ∧ pos256.Nodup :=
+  ⟨by decide, by simp [v2r], by simp [ternaryLog3], by decide, by decide, by decide⟩
 
 /-- The classical extremal gap: `v2r 256 − ternaryLog3 256 = 3`. -/
 theorem gap256 : v2r (powSum pos256) - ternaryLog3 (powSum pos256) = 3 := by
-  decide
+  have hS : powSum pos256 = 256 := by decide
+  have h1 : v2r 256 = 8 := by simp [v2r]
+  have h2 : ternaryLog3 256 = 5 := by simp [ternaryLog3]
+  rw [hS, h1, h2]
 
 /-! ## §2 The gap-4 star (the first of its class) -/
 
@@ -104,12 +107,15 @@ theorem witness_star4 :
     powSum posStar4 = 711830699769856
       ∧ v2r 711830699769856 = 35 ∧ ternaryLog3 711830699769856 = 31
       ∧ 711830699769856 % 3 = 1
-      ∧ 0 ∈ posStar4 ∧ posStar4.Nodup := by
-  refine ⟨_, _, _, _, _, _⟩ <;> decide
+      ∧ 0 ∈ posStar4 ∧ posStar4.Nodup :=
+  ⟨by decide, by simp [v2r], by simp [ternaryLog3], by decide, by decide, by decide⟩
 
 /-- **THE GAP-4 LAW**: `v2r − ternaryLog3 = 4` at the star. -/
 theorem gap_star4 : v2r (powSum posStar4) - ternaryLog3 (powSum posStar4) = 4 := by
-  decide
+  have hS : powSum posStar4 = 711830699769856 := by decide
+  have h1 : v2r 711830699769856 = 35 := by simp [v2r]
+  have h2 : ternaryLog3 711830699769856 = 31 := by simp [ternaryLog3]
+  rw [hS, h1, h2]
 
 /-- The two-power valuation law (the Arsenal's three-side companion,
 forged here for the two side): `v2r (2^j) = j`, by induction on the
@@ -117,12 +123,13 @@ definition's own recursion.  Campaign idiom (`rw [v2r, if_pos]`, the
 CardinalWorlds pattern). -/
 theorem v2r_two_pow (j : Nat) : v2r (2 ^ j) = j := by
   induction j with
-  | zero => decide
+  | zero => simp [v2r]
   | succ k ih =>
       have hne : (2:Nat) ^ (k + 1) ≠ 0 := by simp
       have heven : (2:Nat) ^ (k + 1) % 2 = 0 := by rw [pow_succ]; omega
       have hdiv : (2:Nat) ^ (k + 1) / 2 = 2 ^ k := by rw [pow_succ]; omega
       rw [v2r, if_neg hne, if_pos heven, hdiv, ih]
+      omega
 
 /-- The four-power valuation law: `v2r (4^K) = 2*K` (the riders' exact
 depth — the campaign's rider pins' engine, now grounded on
@@ -136,8 +143,11 @@ theorem v2r_four_pow (K : Nat) : v2r (4 ^ K) = 2 * K := by
 `v2r` of the star is the ODD-depth 35; `v2r (4^K) = 2K` is always even. -/
 theorem star4_not_rider : ¬ (∃ K : Nat, powSum posStar4 = 4 ^ K) := by
   intro ⟨K, hK⟩
-  have h1 : v2r (powSum posStar4) = 35 := by decide
-  rw [hK, v2r_four_pow] at h1
+  have hS : powSum posStar4 = 711830699769856 := by decide
+  have h1 : v2r 711830699769856 = 35 := by simp [v2r]
+  rw [hK] at hS
+  rw [hS] at h1
+  rw [v2r_four_pow] at h1
   omega
 
 /-! ## §3 The gap-10 monster (the cap-floor breaker) -/
@@ -146,19 +156,25 @@ theorem witness_monster :
     powSum posMonster = 667799382246031360
       ∧ v2r 667799382246031360 = 47 ∧ ternaryLog3 667799382246031360 = 37
       ∧ 667799382246031360 % 3 = 1
-      ∧ 0 ∈ posMonster ∧ posMonster.Nodup := by
-  refine ⟨_, _, _, _, _, _⟩ <;> decide
+      ∧ 0 ∈ posMonster ∧ posMonster.Nodup :=
+  ⟨by decide, by simp [v2r], by simp [ternaryLog3], by decide, by decide, by decide⟩
 
 /-- **THE GAP-10 LAW**: `v2r − ternaryLog3 = 10` at the monster. -/
 theorem gap_monster : v2r (powSum posMonster) - ternaryLog3 (powSum posMonster) = 10 := by
-  decide
+  have hS : powSum posMonster = 667799382246031360 := by decide
+  have h1 : v2r 667799382246031360 = 47 := by simp [v2r]
+  have h2 : ternaryLog3 667799382246031360 = 37 := by simp [ternaryLog3]
+  rw [hS, h1, h2]
 
 /-- The monster is a deep multiple (odd part 4745), never a power of
 four: `v2r` is the ODD-depth 47; `2K = 47` has no natural solution. -/
 theorem monster_not_rider : ¬ (∃ K : Nat, powSum posMonster = 4 ^ K) := by
   intro ⟨K, hK⟩
-  have h1 : v2r (powSum posMonster) = 47 := by decide
-  rw [hK, v2r_four_pow] at h1
+  have hS : powSum posMonster = 667799382246031360 := by decide
+  have h1 : v2r 667799382246031360 = 47 := by simp [v2r]
+  rw [hK] at hS
+  rw [hS] at h1
+  rw [v2r_four_pow] at h1
   omega
 
 /-! ## §4 The cap-floor law (the round's headline: the floor is TEN) -/
@@ -170,8 +186,8 @@ theorem cap_floor_ten :
     ¬ (∀ n : Nat, v2r n ≤ ternaryLog3 n + 9) := by
   intro h
   have h1 := h 667799382246031360
-  have h2 : v2r 667799382246031360 = 47 := by decide
-  have h3 : ternaryLog3 667799382246031360 = 37 := by decide
+  have h2 : v2r 667799382246031360 = 47 := by simp [v2r]
+  have h3 : ternaryLog3 667799382246031360 = 37 := by simp [ternaryLog3]
   rw [h2, h3] at h1
   omega
 
@@ -181,8 +197,8 @@ theorem cap_three_refuted :
     ¬ (∀ n : Nat, v2r n ≤ ternaryLog3 n + 3) := by
   intro h
   have h1 := h 667799382246031360
-  have h2 : v2r 667799382246031360 = 47 := by decide
-  have h3 : ternaryLog3 667799382246031360 = 37 := by decide
+  have h2 : v2r 667799382246031360 = 47 := by simp [v2r]
+  have h3 : ternaryLog3 667799382246031360 = 37 := by simp [ternaryLog3]
   rw [h2, h3] at h1
   omega
 
