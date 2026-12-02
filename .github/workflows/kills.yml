@@ -3055,6 +3055,58 @@ jobs:
         name: kernel406cascade-log
         path: kernel406cascade.log
         retention-days: 30
+  kernel-406sustain:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v5
+    - name: Install Lean Mathlib
+      run: |
+        set -euo pipefail
+        for i in 1 2 3 4 5; do
+          if curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.0-rc2; then
+            if elan toolchain install leanprover/lean4:v4.33.0-rc2 2>/dev/null || true; then break; fi
+          fi
+          echo "ELAN_INSTALL_RETRY attempt=$i failed; sleeping 20s"
+          sleep 20
+        done
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        export PATH="$HOME/.elan/bin:$PATH"
+        for i in 1 2 3; do lake update && break; echo "LAKE_UPDATE_RETRY attempt=$i"; sleep 15; done
+        for i in 1 2 3; do lake exe cache get && break; echo "CACHE_GET_RETRY attempt=$i"; sleep 15; done
+      shell: bash
+    - name: "Kernel 406-sustain - THE SUSTAINABILITY WITNESS LAWS (S098, the gap-extremal frontier opened: the survivor tables measured the cascade landscape and the frontier MOVED - the extremal gap sequence 3 -> 4 -> 10: (1) THE GAP-4 STAR 711830699769856 = 2^35*20717, 16 positions, pure 0/1 digits, v2r=35, tl3=31, gap 4, decide-certified; (2) THE GAP-10 MONSTER 667799382246031360 = 2^47*4745, 22 positions, pure digits, v2r=47, tl3=37, gap 10, decide-certified, alone in every window M<=43 (beyond-probes at M=44 all dead); (3) THE CAP-FLOOR LAW cap_floor_ten - any cap constant C<=9 is REFUTED BY WITNESS (47 > 37+9), the honest cap floor is now 10, raised from 3; (4) THE HUNT LAW deep_witness_gap_four on the Arsenal's own ternaryLog3_lt_of_lt_pow; (5) THE RIDER EXCLUSIONS star4_not_rider + monster_not_rider via the forged v2r_two_pow/v2r_four_pow (odd depths 35/47 never 2K); plus battery406k.py five gates: T1 two-method counts, T2 survivor tables + THE HALVING+4 LAW, T3 the witness laws two-method, T4 the frontier ladder + monster window + beyond-probes, T5 the hunt census (no gap-4 below 3^32 except the star at its exact threshold) ALL GREEN"
+      run: |
+        set -euo pipefail
+        lake build Arsenal.ErdosTernary2.Basic
+        lake build Arsenal.CardinalWorlds
+        lake build Arsenal.CardinalWorldsV2
+        : > kernel406sustain.log
+        set +e
+        lake env lean problem406-ternary-powers/SustainLaw406.lean 2>&1 | tee -a kernel406sustain.log
+        RC=${PIPESTATUS[0]}
+        set -e
+        if [ "$RC" -ne 0 ]; then echo "SUSTAIN_BUILD_FAILED_RC=$RC"; exit 1; fi
+        if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406sustain.log; then
+          echo "SUSTAIN_NEGATIVE_GATE_TRIPPED"
+          grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406sustain.log | head -20
+          exit 1
+        fi
+        python3 problem406-ternary-powers/battery406k.py
+        for SYM in "witness256" "gap256" "witness_star4" "gap_star4" "v2r_two_pow" "v2r_four_pow" "star4_not_rider" "witness_monster" "gap_monster" "monster_not_rider" "cap_floor_ten" "cap_three_refuted" "deep_witness_gap_four" "rung_nesting"; do
+          if ! grep -q "'SustainLaw406.${SYM}' depends on axioms" kernel406sustain.log; then
+            echo "SUSTAIN_RECEIPT_MISSING: ${SYM}"
+            exit 1
+          fi
+        done
+        echo "SUSTAIN RECEIPTS: 14/14"
+        echo SUSTAIN_GREEN=1
+      shell: bash
+    - if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: kernel406sustain-log
+        path: kernel406sustain.log
+        retention-days: 30
   kernel-406rider:
     runs-on: ubuntu-24.04
     steps:
