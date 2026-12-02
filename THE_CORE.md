@@ -2253,3 +2253,24 @@ minted + the census banked). OPEN (named): "infinitely many n" at
 k=3 (the density heuristic says YES), k = 4+ (the trichotomy
 engine's next deployment), the k=2 infinitude. The engine never
 stops; it never lies. In English, always.
+
+**THE CI VERDICT (S100, the receipt):** first run 46967824210 (head
+82bdd8e) — the kernel compiled with ONE defect (the log: error at
+134:2 "No goals to be solved" — c3_bonus's trailing omega firing
+after its rw-chain self-closed by rfl; every other theorem elaborated
+clean, the receipts already printing). The one-line repair (try-omega
+at the self-closing chain + two unused binders silenced) pushed at
+3155617. **THE GREEN RUN 46970230299: kernel-a job SUCCESS — the
+Kernel 727-K3 step GREEN: BATTERY727K3_ALL_GREEN +
+ERDOS727_K3_KERNEL_GREEN=1, zero errors, and the eleven axiom
+receipts — 'erdos727_k3_witness' [propext];
+'erdos727_k3_quotient_correct' [propext]; the trichotomy laws
+c3_penalty/c3_safe/c3_bonus/c3_trichotomy/c3_window_free [propext,
+Quot.sound]; the compensation cascades erdos727k3_cascade_37/47
+[propext, Classical.choice, Quot.sound];
+'erdos727k3_tight_window_primes' ZERO axioms;
+'erdos727k3_carry_bound_witness' [propext, Classical.choice,
+Quot.sound].** (The run's three red jobs — kernel-406sustain,
+kernel-406stream, kernel-1056k12 — are the pre-existing S098/S099
+defect set, untouched this round.) The kernel is certified: the k=3
+witness theorem machine-verified, the trichotomy law machine-proven.

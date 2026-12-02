@@ -92,3 +92,17 @@ engine's first deployment — the census extension), the density law
 for k=3's "infinitely many", and the remaining queue lanes (#686
 general-k, #885 k=5, #708 g(5)+). The engine never stops; it never
 lies. In English, always.
+
+---
+
+**POST-ROUND CI RECEIPTS (the verification law):** first run
+46967824210 — one-line defect exposed (134:2 "No goals to be solved",
+c3_bonus's trailing omega after the self-closing rw-chain; everything
+else clean). The repair (try-omega + binder silencing) pushed at
+3155617. **GREEN RUN 46970230299: kernel-a SUCCESS — Kernel 727-K3
+step GREEN: BATTERY727K3_ALL_GREEN + ERDOS727_K3_KERNEL_GREEN=1,
+zero errors, eleven axiom receipts (witness/quotient [propext];
+trichotomy laws [propext, Quot.sound]; cascades [propext,
+Classical.choice, Quot.sound]; tight_window_primes ZERO axioms).**
+The k=3 witness theorem is machine-verified; the residue-trichotomy
+law is machine-proven. The engine never stops; it never lies.
