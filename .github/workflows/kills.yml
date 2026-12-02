@@ -1,6 +1,5 @@
 name: Erdos One-Shot Kills CI (271 + 404 + 261 + 1108 + ARSENAL + 686 PellRatio + 727 FactorialSquare + 1056 FactorialIntervals)
 on:
-  workflow_dispatch:
   push:
     branches: ['**']
     paths:
