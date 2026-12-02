@@ -1,4 +1,4 @@
-name: Erdos One-Shot Kills CI (271 + 404 + 261 + 1108 + ARSENAL + 686 PellRatio + 727 FactorialSquare + 1056 FactorialIntervals)
+name: Erdos One-Shot Kills CI (271 + 404 + 261 + 1108 + ARSENAL + 686 PellRatio + 727 FactorialSquare + 727 K3 + 1056 FactorialIntervals)
 on:
   push:
     branches: ['**']
@@ -632,6 +632,27 @@ jobs:
           grep -E "'erdos727_carry_bound_witness' (does not depend on any axioms|depends on axioms)" factorial-square.log
           python3 problem727-factorial-square/census727.py
           echo ERDOS727_FACTORIAL_SQUARE_KERNEL_GREEN=1
+
+      - name: "Kernel 727-K3 (S100) - THE k=3 WITNESS STRIKE: n=3475, (3478)!^2 | (6950)! with the 2069-digit quotient Q3 + THE RESIDUE TRICHOTOMY LAW (the minted hunt engine: penalty/safe/bonus + the window-free filter) + the compensation cascades at 37/47 + all-window-prime tightness + the digit cascade + arsenal bridge"
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean problem727-factorial-square/Erdos727K3.lean 2>&1 | tee erdos727k3.log
+          ! grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos727k3.log
+          grep -F "ERDOS727K3_KERNEL_GREEN" erdos727k3.log
+          grep -E "'erdos727_k3_witness' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'erdos727_k3_quotient_correct' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'c3_penalty' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'c3_safe' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'c3_bonus' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'c3_trichotomy' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'c3_window_free' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'erdos727k3_cascade_37' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'erdos727k3_cascade_47' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'erdos727k3_tight_window_primes' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          grep -E "'erdos727k3_carry_bound_witness' (does not depend on any axioms|depends on axioms)" erdos727k3.log
+          python3 problem727-factorial-square/battery727k3.py
+          echo ERDOS727_K3_KERNEL_GREEN=1
 
       - name: "Kernel 18-A - Erdos 1056 (Kill #22): the k=2..9 modules (self-contained, Mathlib-loaded, term-budgeted)"
         shell: bash

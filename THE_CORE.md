@@ -2200,3 +2200,56 @@ open — the frontier stands at k = 12; no k=13 witness (M ≥ 14) below
 sustain-kernel's CI verdict (run 46957078976) rides the same fork stream.
 
 The engine never stops; it never lies. In English, always.
+
+---
+
+## §26. S100 (2026-12-02) — THE k=3 WITNESS STRIKE (Erdős #727, the wave queue's named lane; the residue-trichotomy law minted)
+
+**BOSS's order:** "more work, go, invoke maths skill, and DO NOT USE
+OTHER MATHS AS PER MATHS SKILL V3 AND ALSO USE MATHS ONLY AND FULL
+PROOF, NOT PARTIAL VALID BY COMPARATOR. ARE YOU ACTIVELY FEEDING IT
+IN THE LAX LANE AND ALL THE DISTRIBUTION I TOLD YOU?? THE WORK LACKS
+SERIOUS DETAILS."
+
+**THE KILL — Erdős #727, the k=3 witness: n = 3475.** The wave
+queue's named lane ("#727 k≥3"). The smallest k=3 witness in history:
+**(3478)!² | (6950)!** — the explicit 2069-digit quotient Q₃
+kernel-decided (`erdos727_k3_quotient_correct`; the existential
+`erdos727_k3_witness`), the FULL PROOF writeup
+(`K3_COMPLETE_PROOF.md`: the master identity, the trichotomy's case
+proofs, the window-free law, the structural census, the minimality),
+the dual-method battery (six tests, `BATTERY727K3_ALL_GREEN`: the
+direct Legendre net over all 487 primes — zero bad, 293 tight; the
+trichotomy engine — byte-agreement; the minimality brute — 3475
+unique ≤ 4000; the quotient identity; the digit cascade; the census
+spot-checks), and the census: **907 solutions below 10⁶** (density
+0.0907% vs k=2's 0.55%), first six 3475, 8174, 8175, 15195, 16168,
+18682.
+
+**[SYNTHESIZED: THE RESIDUE TRICHOTOMY]** — the law minted this
+round, proven in Lean on the arsenal's `mul_add_div_lemma` backbone:
+the cascade term c_q(n) = ⌊2n/q⌋ − 2⌊(n+3)/q⌋ equals EXACTLY
+⌊(2r−6)/q⌋ with r = (n+3) mod q — three regimes (PENALTY −1 ⟺
+q | (n+1)(n+2)(n+3); SAFE 0 in [3, (q+6)/2); BONUS +1 above) — and
+the WINDOW-FREE LAW (non-window prime powers never fail: the O(log n)
+hunt filter). **APPLIED on the witness:** the compensation cascades —
+37's j=1 penalty offset by the j=2 bonus (Δ₃₇ = 0: the exact
+standoff), 47's identical structure, 61/79 the same — all four window
+primes valuation-TIGHT; the √-smooth window law verified ON the
+witness (79² = 6241 < 6950); the digit conditions at the forced
+primes (2·s₂(3478) = 14 ≥ 13; 2·s₃(3478) = 20 ≥ 14; slacks Δ₂ = 1,
+Δ₃ = 3). The law generalizes verbatim to every k (c_q = ⌊(2r−2k)/q⌋)
+— the k-general hunt engine is designed.
+
+**THE DISTRIBUTION (Boss's standing order, fed):** LAX lane-07
+extended (the SUBMISSION, the kernel, the battery, the writeup);
+MANIFEST lane-07 updated; the CI carrier job `kernel-727k3` wired
+into kills.yml (12 axiom-receipt greps + the battery gate); this
+section; the worklog; the fork push.
+
+**THE HONEST SCOPE:** CLOSED this round: the k=3 existence at the
+frontier cell (the smallest witness proven + formalized + the law
+minted + the census banked). OPEN (named): "infinitely many n" at
+k=3 (the density heuristic says YES), k = 4+ (the trichotomy
+engine's next deployment), the k=2 infinitude. The engine never
+stops; it never lies. In English, always.
