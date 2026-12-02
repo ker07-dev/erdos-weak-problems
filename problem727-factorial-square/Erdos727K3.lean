@@ -77,7 +77,7 @@ can ever be negative: THE HUNT FILTER. -/
 /-- THE PENALTY LAW: residue r ≤ 2 (q divides one of n+1, n+2, n+3)
 makes the cascade term −1: ⌊2n/q⌋ = 2⌊(n+3)/q⌋ − 1. -/
 theorem c3_penalty (q a r n : Nat) (hq : 6 ≤ q) (hr : r ≤ 2)
-    (hmod : r < q) (hdec : q * a + r = n + 3) :
+    (_hmod : r < q) (hdec : q * a + r = n + 3) :
     (2*n/q) + 1 = 2*a := by
   have hq' : 0 < q := by omega
   have ha : 1 ≤ a := by
@@ -101,7 +101,7 @@ theorem c3_penalty (q a r n : Nat) (hq : 6 ≤ q) (hr : r ≤ 2)
 /-- THE SAFE-BAND LAW: residue r in [3, (q+6)/2) makes the cascade
 term 0: ⌊2n/q⌋ = 2⌊(n+3)/q⌋. -/
 theorem c3_safe (q a r n : Nat) (hq : 6 ≤ q) (hr : 3 ≤ r)
-    (hband : 2*r < q + 6) (hmod : r < q) (hdec : q * a + r = n + 3) :
+    (hband : 2*r < q + 6) (_hmod : r < q) (hdec : q * a + r = n + 3) :
     2*n/q = 2*a := by
   have hq' : 0 < q := by omega
   obtain ⟨s, hs⟩ : ∃ s, r = 3 + s := ⟨r - 3, by omega⟩
@@ -131,7 +131,7 @@ theorem c3_bonus (q a r n : Nat) (hq : 6 ≤ q) (hmod : r < q)
   have h2n : 2*n = q*(2*a + 1) + t := by omega
   have hlt : t < q := by omega
   rw [h2n, mul_add_div_lemma (2*a + 1) t q hq', Nat.div_eq_of_lt hlt]
-  omega
+  try omega
 
 /-- THE TRICHOTOMY (master form): the three regimes partition exactly. -/
 theorem c3_trichotomy (q a r n : Nat) (hq : 6 ≤ q) (hmod : r < q)
