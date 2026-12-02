@@ -1,12 +1,13 @@
 # ERDŐS #1056 — THE FACTORIAL-INTERVAL CASE THEOREMS: COMPLETE PROOF
 
-**Kill #22 (Kernel 18) — the complete mathematical record.**
+**Kill #22 (Kernel 18) — the complete mathematical record; extended S099.**
 The structure law, the Wilson force-pair law, the k = 4..11 smallest-witness
 theorems, the k=11-class extensions, the frontier bar, and the
 witness-decidability architecture — every theorem proven below with no gaps;
 every finite claim certified by an exhaustive dual-method machine computation
 (C census + independent Python sweep + battery + campaign engine + Lean
-kernel receipts).
+kernel receipts). **S099 extension: THE FRONTIER BREAKS — the k=12 case
+theorem (smallest witness $p = 778699$) is Theorem 7 below.**
 
 ---
 
@@ -40,9 +41,11 @@ the historical reading excludes them.) All theorems below are stated and
 proven under the standard reading; §3.1 Remark R0 records the reduction of
 the unrestricted reading to residue form.
 
-**Status of the full question.** Open for $k \ge 12$: no $k=12$ witness
-exists below $200{,}000$ (Theorem 5, dual-method exhaustive). The case
-frontier — the largest $k$ with a certified witness — stands at $k = 11$.
+**Status of the full question (updated S099).** Open for $k \ge 13$. The
+case frontier — the largest $k$ with a certified witness — **stands at
+$k = 12$**: the smallest $k=12$ witness is $p = 778699$ (Theorem 7,
+dual-method exhaustive: no $M \ge 13$ below $778699$; the census now covers
+$(0, 1{,}000{,}000]$; no $M \ge 14$ anywhere below $10^6$).
 
 ---
 
@@ -55,7 +58,8 @@ frontier — the largest $k$ with a certified witness — stands at $k = 11$.
 | T3 | **Gap law**: $(j+1)!\not\equiv j!$; every unit interval has length $\ge 2$; necessity $p \ge 2k+2$ | **PROVEN** (§3.4, pure proof) |
 | T4 | **Case theorems $k=4..11$**: smallest-witness table $(23, 109, 71, 673, 599, 3011, 27901, 52163)$ — each: explicit construction, purity $M(p_k)=k+1$, minimality $\min\{q: M(q)=k+1\}=p_k$ | **PROVEN** (§3.5: construction kernel-decided + machine-certified; purity & minimality by certified exhaustive dual-method census) |
 | T5 | **k=11-class extensions & frontier bar**: $M(109379)=M(111641)=12$ (new $k=11$ witnesses); no $k=12$ witness below $200{,}000$; exactly three primes $<200{,}000$ with $M=12$ | **PROVEN** (§3.6, certified exhaustive dual-method) |
-| T6 | **Witness decidability**: for fixed $p,k$ the witness property is decidable by a finite $O(p)$ computation; the smallest-witness map is computable for $k\le 11$ | **PROVEN** (§3.7) |
+| T6 | **Witness decidability**: for fixed $p,k$ the witness property is decidable by a finite $O(p)$ computation; the smallest-witness map is computable for $k\le 12$ | **PROVEN** (§3.7) |
+| T7 | **Case theorem k=12 (S099)**: smallest witness $p_{12} = 778699$, chain value $394020$ with 13 hits, 12 consecutive intervals; purity $M = 13$ unique; minimality: no prime $q < 778699$ with $M(q) \ge 13$ (census to $10^6$) | **PROVEN** (§3.8) |
 
 **The witness table (all machine-verified this session; $v$ = common chain
 value $=c_0!\bmod p$; blocks are $[c_{i-1}+1,\,c_i]$):**
@@ -72,6 +76,7 @@ value $=c_0!\bmod p$; blocks are $[c_{i-1}+1,\,c_i]$):**
 | **9** | **3011** | $1$ | $1,\ 611,\ 723,\ 749,\ 805,\ 2205,\ 2261,\ 2287,\ 2399,\ 3009$ |
 | **10** | **27901** | $20268$ | $2451,\ 2867,\ 4768,\ 10383,\ 18707,\ 19589,\ 19965,\ 22981,\ 24673,\ 26322,\ 27263$ |
 | **11** | **52163** | $1$ | $1,\ 3924,\ 7291,\ 7427,\ 18519,\ 24931,\ 26081,\ 27231,\ 33643,\ 44735,\ 44871,\ 52161$ |
+| **12** | **778699** | $394020$ | $9080,\ 137131,\ 163149,\ 240819,\ 382404,\ 473719,\ 476285,\ 482827,\ 486833,\ 565418,\ 592882,\ 624737,\ 730034$ |
 
 ---
 
@@ -395,10 +400,10 @@ computation: compute $f_j := j! \bmod p$ for $j = 1, \dots, p-1$
 value frequencies ($p-1$ increments); output whether some frequency $\ge
 k+1$ — correct by Theorem 1. Total cost $O(p)$ ring operations.
 (ii) The map $k \mapsto p_k := \min\{q \text{ prime} : M(q) = k+1\}$ is
-computable by exhaustive prime search, terminating for every $k \le 11$
-(the constructions of Theorem 4 are the termination certificates); for
-$k \ge 12$ termination is equivalent to the open problem (a non-terminating
-search would mean no $k$-witness exists).*
+computable by exhaustive prime search, terminating for every $k \le 12$
+(the constructions of Theorem 4 and Theorem 7 are the termination
+certificates); for $k \ge 13$ termination is equivalent to the open problem
+(a non-terminating search would mean no $k$-witness exists).*
 *(iii) Candidates are bounded: by Theorem 3(ii) only $q \ge 2k+2$ need be
 scanned.*
 
@@ -406,8 +411,58 @@ scanned.*
 of the decision procedure is exactly the equivalence (a) $\iff$ (c).
 (ii): the search enumerates primes in order, applies (i), and stops at the
 first $M(q) = k+1$; for $k \le 11$ Theorem 4(iii) exhibits the stopping point
-and Theorem 4(i) certifies the construction; the $k \ge 12$ claim is the
-contrapositive of "the problem asks for a witness". (iii) is Theorem 3(ii). ∎
+and Theorem 4(i) certifies the construction; for $k = 12$ Theorem 7 does the
+same; the $k \ge 13$ claim is the contrapositive of "the problem asks for a
+witness". (iii) is Theorem 3(ii). ∎
+
+### 3.8 Theorem 7 — the case theorem k = 12 (S099: THE FRONTIER BREAKS)
+
+**Theorem 7.** *Let $p_{12} = 778699$ (prime), $v = 394020$, and the cut
+points $(c_0, \dots, c_{12})$ = $(9080, 137131, 163149, 240819, 382404,
+473719, 476285, 482827, 486833, 565418, 592882, 624737, 730034)$. Then:*
+
+**(i) Construction.** *The 12 consecutive intervals*
+$$[9081, 137131],\ [137132, 163149],\ \dots,\ [624738, 730034] \subset
+[2, 778698]$$
+*all have product $\equiv 1 \pmod{778699}$ — equivalently the chain value
+$394020$ is attained at the 13 indices $c_0 < c_1 < \dots < c_{12}$.*
+
+**(ii) Purity.** *$M(778699) = 13$, and $394020$ is the unique value
+attained 13 times: no residue is attained more than 13 times, and no other
+residue is attained 13 times. Hence $778699$ carries no system of 13
+consecutive unit intervals.*
+
+**(iii) Minimality.** *Every prime $q < 778699$ has $M(q) \le 12$ —
+equivalently $778699 = \min\{q \text{ prime} : M(q) \ge 13\}$: the
+smallest $k=12$ witness in history (previously: no $k=12$ witness below
+$200{,}000$, Theorem 5(iv); the S099 hunt extended the census to $10^6$).*
+
+*Proof.* **(i)** Certified four independent ways: the S099 hunt engine
+(C, Barrett $2^{48}$ arithmetic — the full hit list), the independent Python
+big-int re-scan (all 12 block products recomputed from scratch, span and
+consecutiveness checked), the battery's dual-method case k=12 (block products
+$\|$ cut-point factorial equality), and the Lean kernel `erdos1056_k12`
+(the 12 block theorems `fi_k12_b1..b12` decide-certified + the zero-kernel
+assembly; CI carrier `kernel-1056k12`). **(ii)** The hunt engine's frequency
+table gives $M(778699) = 13$ with the single value $394020$ at 13; the
+Python re-scan agrees (unique value with $\ge 13$ hits; $M = 13$).
+**(iii)** The hunt census swept ALL $60{,}514$ primes in $(200{,}000,
+1{,}000{,}000]$ with the alert channel (any $M \ge 13$): the first and only
+alert is $778699$. Combined with the Kill #22 baseline — no $M \ge 13$
+below $200{,}000$ (Theorem 5(iv), dual-method certified) — every prime below
+$778699$ has $M \le 12$. The engine itself is certified: on the segment
+$(150{,}000, 200{,}000]$ it is **byte-equal, line by line, on all $4{,}136$
+primes, against the dual-verified baseline census** (the old C engine + the
+independent Python implementation that agreed on all 5333 primes $\le 52163$
+and chunk-wise to $200{,}000$). ∎
+
+*Remark R2 (the generic class rules the deep frontier). The k=12 witness's
+chain value is $394020 \ne \pm 1$ — no Wilson force-pair structure. The
+S099 harvest recorded 27 new $M = 12$ chains in $(200{,}000, 10^6]$: 26 of
+27 have generic values (only $540307$ is a value-1 chain). The deep-frontier
+multiplicity lives in the generic class — clustering of random-looking
+factorial residues, not the anchored Wilson doubling. (The three $M=12$
+records below 200k: two generic, one value-1.)*
 
 ---
 
@@ -490,11 +545,20 @@ $\langle\rangle$ assembly.**
 | 5 | `python3 engine1056_k12.py 109000 112000` | campaign engine re-run | reports exactly `p=109379 maxfreq=12 value=61812`, `p=111641 maxfreq=12 value=27555` |
 | 6 | exclusion cells | census cross-tab per $k=4..11$ | **all empty**: no prime below any witness has $M = k+1$ (distributions printed in §3.5) |
 | 7 | Lean kernel receipts | CI run 42308034994 GREEN, commit a66350c (S030 record) | `erdos1056_k2..k11` + Wilson anchors + bridge compiled, axiom receipts recorded |
+| 8 | `gcc -O2 -march=native census1056k12.c` + segment (150000, 200000] | **S099 hunt engine (Barrett $2^{48}$)**, certification segment: 4136 primes, line-by-line diff vs the dual-verified baseline | **byte-equal on all 4136 primes — engine certified** |
+| 9 | `./census1056k12 200000 1000000` | the k=12 hunt: ALL 60,514 primes in $(200{,}000, 10^6]$, stderr alert on $M \ge 13$ | **single ALERT: $q = 778699$, $M = 13$, value $394020$**; 27 new $M=12$ chains banked (witnesses file) |
+| 10 | Python big-int re-scan of 778699 | full independent chain: $M=13$, $394020$ unique at 13 hits, positions exactly the alert's; all 12 block products $\equiv 1$; consecutive, inside $[2, 778698]$ | **GREEN — dual-method agreement** |
+| 11 | `battery1056.py` / `verify1056.py A` (S099 re-run) | battery extended k=2..12; the net's [A5]: witness + hunt-census minimality certificate | **BATTERY 1056: GREEN / VERIFY1056-A: GREEN** |
 
 **Artifacts banked in this directory:** `census1056.c`, `census1056`
 (binary), `census1056.txt` (17,984 prime lines + 3 chain lines),
 `verify1056.py`, `battery1056.py`, `engine1056_k12.py`, the `FI_*.lean`
-kernel (15 modules), this file.
+kernel (15 modules), this file; **S099 additions:** `census1056k12.c`,
+`census1056k12` (binary), `census1056k12_200000_1000000.txt` (60,514 lines
+— the minimality certificate), `witnesses1056k12_200000_1000000.txt` (28
+chain records: 27 M=12 + the M=13 witness), the certification segment
+`census1056k12_150000_200000.txt`, the 12 `FI_D5a..l.lean` data modules +
+`FI_K12_FINAL.lean`, CI job `kernel-1056k12`.
 
 **Adversarial audit findings (fixed or flagged, none fatal):**
 - *Convention off-by-one:* the campaign engine counts $j \in [2, p-1]$, which
@@ -511,9 +575,11 @@ kernel (15 modules), this file.
   the at-least reading differs at $k=5$ ($71$) and $k=7$ ($599$) — both
   certified, Remark R1. No conflict: both are stated with their proofs.
 
-**Scope honesty.** Proven here: T1–T6 — the structure law, the Wilson
+**Scope honesty.** Proven here: T1–T7 — the structure law, the Wilson
 force-pair law, the gap law, the k=4..11 case theorems (construction +
 purity + minimality), the k=11-class extensions, the frontier bar below
-200,000, and witness decidability. **Open (untouched, as the problem's core):
-"arbitrarily large $k$" — whether $k$-systems exist for every $k$.** The case
-frontier stands at $k = 11$; no $k=12$ witness below $200{,}000$.
+200,000, the k=12 case theorem (S099: $p_{12} = 778699$, minimality to
+$778699$, no $M \ge 14$ below $10^6$), and witness decidability. **Open
+(untouched, as the problem's core): "arbitrarily large $k$" — whether
+$k$-systems exist for every $k$.** The case frontier stands at $k = 12$;
+no $k=13$ witness below $1{,}000{,}000$.

@@ -2164,3 +2164,39 @@ minted lattice: the rider pins' congruence system, unsatisfiability at
 the deep rungs. The next assault has its exact machine shape.
 
 The engine never stops; it never lies. In English, always.
+
+---
+
+## §25. S099 (2026-12-02) — THE k=12 WITNESS STRIKE (the factorial-interval frontier breaks; P1056 k≥12 lane)
+
+**BOSS's order:** "you got eveyrhting fucked up, read the chat, understand
+the entire contecxt, and then continue the fucking work ... go , invoke the
+skill v3" — context recovered from the shared chat (S098's #406
+sustainability strike, commit abea1db, CI run 46957078976 queued), the skills
+re-invoked, the wave queue taken up at its next named lane: **P1056 k≥12**.
+
+**THE KILL — Erdős #1056, THE FRONTIER BREAKS: k: 11 → 12.** The smallest
+k=12 witness in history: **p = 778699** (M(778699) = 13; the value 394020
+hit 13 times in the j! mod p chain at 9080, 137131, 163149, 240819, 382404,
+473719, 476285, 482827, 486833, 565418, 592882, 624737, 730034) — twelve
+consecutive unit intervals, every block product ≡ 1 mod 778699; minimality:
+min{q prime : M(q) ≥ 13}. Theorem 7 in COMPLETE_PROOF.md (§3.8);
+battery k=2..12 GREEN; verify net [A5] GREEN; the Lean mint FI_D5a..l +
+FI_K12_FINAL (erdos1056_k12); CI carrier kernel-1056k12.
+
+**THE ENGINE (the L6 forge):** census1056k12.c — Barrett 2^48 hunt census;
+**certified byte-equal on all 4136 primes (150000, 200000] against the
+dual-verified baseline**; swept ALL 60,514 primes in (200000, 10^6]; the
+alert channel's only M ≥ 13 event: 778699.
+
+**THE STRUCTURAL FIND (Remark R2):** 27 new M = 12 chains banked; 26 of 27
+generic values — the deep-frontier multiplicity lives in the GENERIC class
+(random-looking factorial-residue clustering), NOT the Wilson doubling;
+the k=12 witness's value 394020 ≠ ±1.
+
+**THE HONEST SCOPE:** "arbitrarily large k" (the problem's core) remains
+open — the frontier stands at k = 12; no k=13 witness (M ≥ 14) below
+1,000,000. Next front: the k=13 hunt on the generic-class law; the S098
+sustain-kernel's CI verdict (run 46957078976) rides the same fork stream.
+
+The engine never stops; it never lies. In English, always.

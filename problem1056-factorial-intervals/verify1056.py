@@ -53,9 +53,12 @@ BATTERY = {
   9:  (3011, [(2,611),(612,723),(724,749),(750,805),(806,2205),(2206,2261),(2262,2287),(2288,2399),(2400,3009)]),
   10: (27901,[(2452,2867),(2868,4768),(4769,10383),(10384,18707),(18708,19589),(19590,19965),(19966,22981),(22982,24673),(24674,26322),(26323,27263)]),
   11: (52163,[(2,3924),(3925,7291),(7292,7427),(7428,18519),(18520,24931),(24932,26081),(26082,27231),(27232,33643),(33644,44735),(44736,44871),(44872,52161)]),
+  12: (778699,[(9081,137131),(137132,163149),(163150,240819),(240820,382404),(382405,473719),(473720,476285),(476286,482827),(482828,486833),(486834,565418),(565419,592882),(592883,624737),(624738,730034)]),
 }
-WITNESS = {2:11, 3:17, 4:23, 5:109, 6:71, 7:673, 8:599, 9:3011, 10:27901, 11:52163}
+WITNESS = {2:11, 3:17, 4:23, 5:109, 6:71, 7:673, 8:599, 9:3011, 10:27901, 11:52163, 12:778699}
 EXTRA11 = [(109379, 61812), (111641, 27555)]
+K12_WITNESS = 778699
+CENSUS_K12 = "census1056k12_200000_1000000.txt"
 CENSUS = "census1056.txt"
 
 def mode_A():
@@ -137,6 +140,42 @@ def mode_A():
         cons_ok = all(blocks[i][1] + 1 == blocks[i + 1][0] for i in range(len(blocks) - 1))
         print(f"     11 consecutive intervals: blockprods==1:{prods_ok} span:{span_ok} consecutive:{cons_ok}")
         ok &= prods_ok and span_ok and cons_ok
+
+    # ---- 4b. THE k=12 WITNESS (S099): p=778699, M=13, value 394020 ----
+    p = K12_WITNESS
+    p12, blocks = BATTERY[12]
+    cuts = [blocks[0][0] - 1] + [b for (_, b) in blocks]
+    hits, M, arg, arglist = chain_and_M(p)
+    print(f"[A5] p={p}: M={M} argmax value {arg} hits {arglist}")
+    ok &= (M == 13) and (arg == 394020) and (arglist == cuts)
+    prods_ok = True
+    for (a, b) in blocks:
+        pr = 1
+        for t in range(a, b + 1):
+            pr = pr * t % p
+        if pr != 1:
+            prods_ok = False
+    span_ok = blocks[0][0] >= 2 and blocks[-1][1] <= p - 1
+    cons_ok = all(blocks[i][1] + 1 == blocks[i + 1][0] for i in range(len(blocks) - 1))
+    uniq = sum(1 for l in hits.values() if len(l) >= 13)
+    print(f"     12 consecutive intervals: blockprods==1:{prods_ok} span:{span_ok} "
+          f"consecutive:{cons_ok} unique-value-with-13-hits:{uniq == 1}")
+    ok &= prods_ok and span_ok and cons_ok and uniq == 1
+    # the k=12 minimality certificate: the S099 hunt census (200000, 1000000]
+    # agrees with this net's M for the witness; no M >= 13 below 778699
+    below = 0
+    with open(CENSUS_K12) as fh:
+        for line in fh:
+            parts = line.split()
+            if len(parts) == 3 and parts[0].isdigit():
+                q, m = int(parts[0]), int(parts[1])
+                if q < K12_WITNESS and m >= 13:
+                    below += 1
+                if q == K12_WITNESS:
+                    ok &= (m == 13)
+    print(f"[A5] S099 hunt census (200000,1000000]: M>=13 events below 778699: {below} "
+          f"(expect 0) | witness line M=13: {'GREEN' if below == 0 else 'RED'}")
+    ok &= below == 0
 
     # ---- 5. full in-Python M-table for all primes < 52163 + census agreement ----
     census = {}

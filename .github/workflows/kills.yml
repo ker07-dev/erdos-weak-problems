@@ -3107,6 +3107,63 @@ jobs:
         name: kernel406sustain-log
         path: kernel406sustain.log
         retention-days: 30
+  kernel-1056k12:
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v5
+    - name: Install Lean Mathlib
+      run: |
+        set -euo pipefail
+        for i in 1 2 3 4 5; do
+          if curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.0-rc2; then
+            if elan toolchain install leanprover/lean4:v4.33.0-rc2 2>/dev/null || true; then break; fi
+          fi
+          echo "ELAN_INSTALL_RETRY attempt=$i failed; sleeping 20s"
+          sleep 20
+        done
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        export PATH="$HOME/.elan/bin:$PATH"
+        for i in 1 2 3; do lake update && break; echo "LAKE_UPDATE_RETRY attempt=$i"; sleep 15; done
+        for i in 1 2 3; do lake exe cache get && break; echo "CACHE_GET_RETRY attempt=$i"; sleep 15; done
+      shell: bash
+    - name: "Kernel 1056k12 - THE k=12 CASE THEOREM (S099, THE FRONTIER BREAKS: k: 11 -> 12): the smallest k=12 witness p=778699 = min{q prime: M(q) = 13} - the value 394020 hit THIRTEEN times in the j! mod 778699 chain at 9080, 137131, 163149, 240819, 382404, 473719, 476285, 482827, 486833, 565418, 592882, 624737, 730034 (M=13 unique maximal value), yielding TWELVE consecutive unit intervals [9081, 137131] ... [624738, 730034] in [2, 778698] every block product = 1 mod 778699; MINIMALITY: the S099 hunt census (the new Barrett 2^48 engine census1056k12.c, certified byte-equal against the dual-verified baseline on all 4136 primes in (150000, 200000]) swept ALL 60,514 primes in (200000, 1000000] - the alert channel's first and only M>=13 event is 778699, and with the Kill #22 baseline (no M>=13 below 200000) p=778699 is the smallest k=12 witness in history; plus 27 new M=12 chain records (the generic-value class dominates: 26 of 27 values != 1); the Lean mint: 12 data modules FI_D5a-l (one block per process, the §7-freeze isolation) + FI_K12_FINAL zero-kernel assembly + battery1056.py k=2..12 dual-method + verify1056.py A the full independent net"
+      run: |
+        set -euo pipefail
+        lake build Arsenal.ErdosTernary2.Basic
+        lake build Arsenal.CardinalWorlds
+        lake build Arsenal.CardinalWorldsV2
+        mkdir -p oleans
+        LP=$(lake env printenv LEAN_PATH 2>/dev/null || true)
+        export LEAN_PATH="$PWD/oleans${LP:+:$LP}"
+        : > kernel1056k12.log
+        echo "=== FI_Base ===" >> kernel1056k12.log
+        lake env lean -o oleans/FI_Base.olean problem1056-factorial-intervals/FI_Base.lean 2>&1 | tee -a kernel1056k12.log
+        for M in FI_D5a FI_D5b FI_D5c FI_D5d FI_D5e FI_D5f FI_D5g FI_D5h FI_D5i FI_D5j FI_D5k FI_D5l; do
+          echo "=== $M ===" >> kernel1056k12.log
+          lake env lean -o oleans/$M.olean problem1056-factorial-intervals/$M.lean 2>&1 | tee -a kernel1056k12.log
+        done
+        echo "=== FI_K12_FINAL ===" >> kernel1056k12.log
+        lake env lean problem1056-factorial-intervals/FI_K12_FINAL.lean 2>&1 | tee -a kernel1056k12.log
+        if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel1056k12.log; then
+          echo "K12_NEGATIVE_GATE_TRIPPED"
+          grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel1056k12.log | head -20
+          exit 1
+        fi
+        for L in a b c d e f g h i j k l; do
+          grep -F "FI_D5${L}_GREEN" kernel1056k12.log
+        done
+        grep -F "FI_K12_GREEN" kernel1056k12.log
+        grep -E "'erdos1056_k12' (does not depend on any axioms|depends on axioms)" kernel1056k12.log
+        python3 problem1056-factorial-intervals/battery1056.py
+        python3 problem1056-factorial-intervals/verify1056.py A
+        echo ERDOS1056_K12_CASE_KERNEL_GREEN=1
+      shell: bash
+    - if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: kernel1056k12-log
+        path: kernel1056k12.log
+        retention-days: 30
   kernel-406rider:
     runs-on: ubuntu-24.04
     steps:
