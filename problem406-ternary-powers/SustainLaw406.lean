@@ -146,7 +146,7 @@ theorem star4_not_rider : ¬ (∃ K : Nat, powSum posStar4 = 4 ^ K) := by
   have hS : powSum posStar4 = 711830699769856 := by decide
   have h1 : v2r 711830699769856 = 35 := by simp [v2r]
   rw [hK] at hS
-  rw [hS] at h1
+  rw [← hS] at h1
   rw [v2r_four_pow] at h1
   omega
 
@@ -173,7 +173,7 @@ theorem monster_not_rider : ¬ (∃ K : Nat, powSum posMonster = 4 ^ K) := by
   have hS : powSum posMonster = 667799382246031360 := by decide
   have h1 : v2r 667799382246031360 = 47 := by simp [v2r]
   rw [hK] at hS
-  rw [hS] at h1
+  rw [← hS] at h1
   rw [v2r_four_pow] at h1
   omega
 
