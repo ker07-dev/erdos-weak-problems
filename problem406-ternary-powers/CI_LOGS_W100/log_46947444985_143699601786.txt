@@ -1,0 +1,673 @@
+﻿2026-12-02T19:14:12.9119356Z Current runner version: '2.338.2'
+2026-12-02T19:14:12.9138082Z ##[group]Runner Image Provisioner
+2026-12-02T19:14:12.9138755Z Hosted Compute Agent
+2026-12-02T19:14:12.9139147Z Version: 20261111.635
+2026-12-02T19:14:12.9139615Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T19:14:12.9140144Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T19:14:12.9140658Z Worker ID: {5082f822-5cdb-44d1-b944-8d1b7cb1e8af}
+2026-12-02T19:14:12.9141143Z Region: us-west-2
+2026-12-02T19:14:12.9141512Z Cloud: AWS
+2026-12-02T19:14:12.9141899Z ##[endgroup]
+2026-12-02T19:14:12.9143165Z ##[group]Operating System
+2026-12-02T19:14:12.9143620Z Ubuntu
+2026-12-02T19:14:12.9144020Z 24.04.5
+2026-12-02T19:14:12.9144374Z LTS
+2026-12-02T19:14:12.9144740Z ##[endgroup]
+2026-12-02T19:14:12.9145126Z ##[group]Runner Image
+2026-12-02T19:14:12.9145622Z Image: ubuntu-24.04
+2026-12-02T19:14:12.9146015Z Version: 20261129.29.1
+2026-12-02T19:14:12.9146905Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-02T19:14:12.9147971Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-02T19:14:12.9148665Z ##[endgroup]
+2026-12-02T19:14:12.9149555Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T19:14:12.9151391Z Contents: read
+2026-12-02T19:14:12.9151826Z Metadata: read
+2026-12-02T19:14:12.9152217Z ##[endgroup]
+2026-12-02T19:14:12.9154115Z Secret source: Actions
+2026-12-02T19:14:12.9154811Z Cache mode: write
+2026-12-02T19:14:12.9155314Z Prepare workflow directory
+2026-12-02T19:14:12.9389829Z Prepare all required actions
+2026-12-02T19:14:12.9426654Z Getting action download info
+2026-12-02T19:14:13.4186253Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-02T19:14:15.4266789Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T19:14:15.7929268Z Complete job name: kernel-406sustain
+2026-12-02T19:14:15.8520120Z ##[group]Run actions/checkout@v5
+2026-12-02T19:14:15.8520629Z with:
+2026-12-02T19:14:15.8520984Z   repository: ker07-dev/erdos-weak-problems
+2026-12-02T19:14:15.8523289Z   token: ***
+2026-12-02T19:14:15.8523605Z   ssh-strict: true
+2026-12-02T19:14:15.8523873Z   ssh-user: git
+2026-12-02T19:14:15.8524134Z   persist-credentials: true
+2026-12-02T19:14:15.8524444Z   clean: true
+2026-12-02T19:14:15.8524715Z   sparse-checkout-cone-mode: true
+2026-12-02T19:14:15.8525054Z   fetch-depth: 1
+2026-12-02T19:14:15.8525358Z   fetch-tags: false
+2026-12-02T19:14:15.8525647Z   show-progress: true
+2026-12-02T19:14:15.8525945Z   lfs: false
+2026-12-02T19:14:15.8526191Z   submodules: false
+2026-12-02T19:14:15.8526456Z   set-safe-directory: true
+2026-12-02T19:14:15.8526774Z   allow-unsafe-pr-checkout: false
+2026-12-02T19:14:15.8527228Z ##[endgroup]
+2026-12-02T19:14:19.0239831Z Syncing repository: ker07-dev/erdos-weak-problems
+2026-12-02T19:14:19.0241085Z ##[group]Getting Git version info
+2026-12-02T19:14:19.0241670Z Working directory is '/home/runner/work/erdos-weak-problems/erdos-weak-problems'
+2026-12-02T19:14:19.0242269Z [command]/usr/bin/git version
+2026-12-02T19:14:19.3497017Z git version 2.56.1
+2026-12-02T19:14:19.3513492Z ##[endgroup]
+2026-12-02T19:14:19.3522369Z Temporarily overriding HOME='/home/runner/work/_temp/72933694-17e0-4f7a-b100-e89dea77c2d1' before making global git config changes
+2026-12-02T19:14:19.3523399Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:14:19.3526434Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/erdos-weak-problems/erdos-weak-problems
+2026-12-02T19:14:19.4029276Z Deleting the contents of '/home/runner/work/erdos-weak-problems/erdos-weak-problems'
+2026-12-02T19:14:19.4034036Z ##[group]Initializing the repository
+2026-12-02T19:14:19.4038286Z [command]/usr/bin/git init /home/runner/work/erdos-weak-problems/erdos-weak-problems
+2026-12-02T19:14:19.4887261Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T19:14:19.4888179Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T19:14:19.4888775Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T19:14:19.4889204Z hint: call:
+2026-12-02T19:14:19.4889420Z hint:
+2026-12-02T19:14:19.4889711Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T19:14:19.4889988Z hint:
+2026-12-02T19:14:19.4890285Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T19:14:19.4890692Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T19:14:19.4891033Z hint:
+2026-12-02T19:14:19.4891322Z hint: 	git branch -m <name>
+2026-12-02T19:14:19.4891646Z hint:
+2026-12-02T19:14:19.4892071Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T19:14:19.4892812Z Initialized empty Git repository in /home/runner/work/erdos-weak-problems/erdos-weak-problems/.git/
+2026-12-02T19:14:19.4900478Z [command]/usr/bin/git remote add origin https://github.com/ker07-dev/erdos-weak-problems
+2026-12-02T19:14:19.4954136Z ##[endgroup]
+2026-12-02T19:14:19.4954605Z ##[group]Disabling automatic garbage collection
+2026-12-02T19:14:19.4956734Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T19:14:19.4979251Z ##[endgroup]
+2026-12-02T19:14:19.4979606Z ##[group]Setting up auth
+2026-12-02T19:14:19.4984407Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:14:19.5011091Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T19:14:19.9452231Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:14:19.9478602Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T19:14:19.9631226Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:14:19.9656846Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T19:14:19.9807418Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T19:14:19.9834448Z ##[endgroup]
+2026-12-02T19:14:19.9835093Z ##[group]Fetching the repository
+2026-12-02T19:14:19.9848356Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +22e27688a4fa3b9aba5a732c421e18c8375ef6dc:refs/remotes/origin/campaign
+2026-12-02T19:14:22.1177517Z From https://github.com/ker07-dev/erdos-weak-problems
+2026-12-02T19:14:22.1177993Z  * [new ref]         22e27688a4fa3b9aba5a732c421e18c8375ef6dc -> origin/campaign
+2026-12-02T19:14:22.1184552Z ##[endgroup]
+2026-12-02T19:14:22.1185052Z ##[group]Determining the checkout info
+2026-12-02T19:14:22.1185649Z ##[endgroup]
+2026-12-02T19:14:22.1188911Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T19:14:22.1263411Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T19:14:22.1283202Z ##[group]Checking out the ref
+2026-12-02T19:14:22.1285181Z [command]/usr/bin/git checkout --progress --force -B campaign refs/remotes/origin/campaign
+2026-12-02T19:14:22.7764810Z Switched to a new branch 'campaign'
+2026-12-02T19:14:22.7771000Z branch 'campaign' set up to track 'origin/campaign'.
+2026-12-02T19:14:22.7791125Z ##[endgroup]
+2026-12-02T19:14:22.7832792Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T19:14:22.7855032Z 22e27688a4fa3b9aba5a732c421e18c8375ef6dc
+2026-12-02T19:14:22.8030044Z ##[group]Run set -euo pipefail
+2026-12-02T19:14:22.8030490Z [36;1mset -euo pipefail[0m
+2026-12-02T19:14:22.8030760Z [36;1mfor i in 1 2 3 4 5; do[0m
+2026-12-02T19:14:22.8031356Z [36;1m  if curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.0-rc2; then[0m
+2026-12-02T19:14:22.8032184Z [36;1m    if elan toolchain install leanprover/lean4:v4.33.0-rc2 2>/dev/null || true; then break; fi[0m
+2026-12-02T19:14:22.8032982Z [36;1m  fi[0m
+2026-12-02T19:14:22.8033318Z [36;1m  echo "ELAN_INSTALL_RETRY attempt=$i failed; sleeping 20s"[0m
+2026-12-02T19:14:22.8033644Z [36;1m  sleep 20[0m
+2026-12-02T19:14:22.8033891Z [36;1mdone[0m
+2026-12-02T19:14:22.8034147Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-02T19:14:22.8034442Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-02T19:14:22.8034946Z [36;1mfor i in 1 2 3; do lake update && break; echo "LAKE_UPDATE_RETRY attempt=$i"; sleep 15; done[0m
+2026-12-02T19:14:22.8035475Z [36;1mfor i in 1 2 3; do lake exe cache get && break; echo "CACHE_GET_RETRY attempt=$i"; sleep 15; done[0m
+2026-12-02T19:14:23.7614830Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T19:14:23.7615318Z ##[endgroup]
+2026-12-02T19:14:23.9978274Z info: downloading installer
+2026-12-02T19:14:24.3228931Z info: default toolchain set to 'leanprover/lean4:v4.33.0-rc2'
+2026-12-02T19:14:24.7471899Z info: downloading https://releases.lean-lang.org/lean4/v4.33.0-rc2/lean-4.33.0-rc2-linux.tar.zst
+2026-12-02T19:14:28.9780030Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.0-rc2
+2026-12-02T19:14:34.6469420Z info: leanprover-community/mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-02T19:17:04.1020797Z info: leanprover-community/mathlib: checking out revision '51e6992efd06126df61a496bebf8f49482a4e129'
+2026-12-02T19:17:04.8310663Z info: toolchain not updated; already up-to-date
+2026-12-02T19:17:05.5605862Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-02T19:17:06.0166367Z info: plausible: checking out revision '123d15766ba49356c02ebad2a4462dfe12d79899'
+2026-12-02T19:17:06.0262991Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-02T19:17:06.3844412Z info: LeanSearchClient: checking out revision 'f5c090429dff3cf66cb65562526c9ea6e8edfbcb'
+2026-12-02T19:17:06.3934371Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-02T19:17:06.9753891Z info: importGraph: checking out revision 'bb3469a87774349fe01898d8bf2fc6a1ce6411ca'
+2026-12-02T19:17:06.9888895Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-02T19:17:07.6131364Z info: proofwidgets: checking out revision '222c58dad7706a6e7cae46c0edd65ea881d3ee27'
+2026-12-02T19:17:08.0804543Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-02T19:17:08.6638666Z info: aesop: checking out revision '7db8190085343afde2f5d2cdcc9bac719b6ec02c'
+2026-12-02T19:17:08.6776052Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-02T19:17:09.0893096Z info: Qq: checking out revision 'ef42f8944eaf5b6cbfbe75d1917d824c7dd6cf33'
+2026-12-02T19:17:09.1000268Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-02T19:17:11.3694448Z info: batteries: checking out revision '76e1c118b0700b4ceafe99532e887d6431625e1a'
+2026-12-02T19:17:11.3946837Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-02T19:17:11.7634936Z info: Cli: checking out revision '1319485273bf87833fa472afbcefdedecb16b45f'
+2026-12-02T19:17:11.7734815Z info: mathlib: running post-update hooks
+2026-12-02T19:17:12.2746926Z ✔ [2/6] Built Cache.Cli (249ms)
+2026-12-02T19:17:12.3750713Z ✔ [3/6] Built Cache.Lean (271ms)
+2026-12-02T19:17:15.1798113Z ✔ [8/27] Built Cache.Cli:c.o (125ms)
+2026-12-02T19:17:15.1798983Z ✔ [9/27] Built Cache.Lean:c.o (169ms)
+2026-12-02T19:17:15.3801092Z ✔ [11/27] Built Cache.Infra (331ms)
+2026-12-02T19:17:15.4801676Z ✔ [12/27] Built Cache.Infra:c.o (155ms)
+2026-12-02T19:17:15.9805539Z ✔ [13/27] Built Cache.IO (1.0s)
+2026-12-02T19:17:16.5823965Z ✔ [14/27] Built Cache.Hashing (560ms)
+2026-12-02T19:17:16.8806951Z ✔ [15/27] Built Cache.Hashing:c.o (303ms)
+2026-12-02T19:17:17.2810256Z ✔ [16/27] Built Cache.IO:c.o (1.2s)
+2026-12-02T19:17:18.0818696Z ✔ [17/27] Built Cache.Requests (1.5s)
+2026-12-02T19:17:18.4823432Z ✔ [18/27] Built Cache.Marker (395ms)
+2026-12-02T19:17:18.5825651Z ✔ [19/27] Built Cache.Marker:c.o (93ms)
+2026-12-02T19:17:18.9826764Z ✔ [20/27] Built Cache.Query (511ms)
+2026-12-02T19:17:19.2830128Z ✔ [21/27] Built Cache.Query:c.o (305ms)
+2026-12-02T19:17:19.4854568Z ✔ [22/27] Built Cache.Warning (500ms)
+2026-12-02T19:17:19.6837953Z ✔ [23/27] Built Cache.Warning:c.o (234ms)
+2026-12-02T19:17:20.2843296Z ✔ [24/27] Built Cache.Requests:c.o (2.2s)
+2026-12-02T19:17:20.3845500Z ✔ [25/27] Built Cache.Main (861ms)
+2026-12-02T19:17:20.9854661Z ✔ [26/27] Built Cache.Main:c.o (664ms)
+2026-12-02T19:17:21.5852738Z ✔ [27/27] Built cache:exe (600ms)
+2026-12-02T19:17:22.9645209Z Current branch: HEAD
+2026-12-02T19:17:22.9645707Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-02T19:17:22.9646454Z Attempting to download 8681 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-02T19:17:24.0306454Z 
+2026-12-02T19:17:24.1326667Z Downloaded: 1 file(s) [attempted 1/8681 = 0%, 18 KB/s], Decompressed: 0
+2026-12-02T19:17:24.2321331Z Downloaded: 35 file(s) [attempted 35/8681 = 0%, 55 KB/s], Decompressed: 27
+2026-12-02T19:17:24.3384260Z Downloaded: 84 file(s) [attempted 84/8681 = 0%, 322 KB/s], Decompressed: 42
+2026-12-02T19:17:24.4421103Z Downloaded: 143 file(s) [attempted 143/8681 = 1%, 1175 KB/s], Decompressed: 90
+2026-12-02T19:17:24.5490072Z Downloaded: 206 file(s) [attempted 206/8681 = 2%, 243 KB/s], Decompressed: 129
+2026-12-02T19:17:24.6534413Z Downloaded: 269 file(s) [attempted 269/8681 = 3%, 713 KB/s], Decompressed: 188
+2026-12-02T19:17:24.7641609Z Downloaded: 344 file(s) [attempted 344/8681 = 3%, 159 KB/s], Decompressed: 188
+2026-12-02T19:17:24.8645467Z Downloaded: 397 file(s) [attempted 397/8681 = 4%, 243 KB/s], Decompressed: 265
+2026-12-02T19:17:24.9973439Z Downloaded: 446 file(s) [attempted 446/8681 = 5%, 1215 KB/s], Decompressed: 265
+2026-12-02T19:17:25.0934185Z Downloaded: 537 file(s) [attempted 537/8681 = 6%, 420 KB/s], Decompressed: 265
+2026-12-02T19:17:25.2226211Z Downloaded: 624 file(s) [attempted 624/8681 = 7%, 479 KB/s], Decompressed: 265
+2026-12-02T19:17:25.3263593Z Downloaded: 686 file(s) [attempted 686/8681 = 7%, 107 KB/s], Decompressed: 397
+2026-12-02T19:17:25.4283929Z Downloaded: 780 file(s) [attempted 780/8681 = 8%, 381 KB/s], Decompressed: 397
+2026-12-02T19:17:25.5637635Z Downloaded: 852 file(s) [attempted 852/8681 = 9%, 439 KB/s], Decompressed: 397
+2026-12-02T19:17:25.6814076Z Downloaded: 920 file(s) [attempted 920/8681 = 10%, 151 KB/s], Decompressed: 397
+2026-12-02T19:17:25.7805452Z Downloaded: 1018 file(s) [attempted 1018/8681 = 11%, 252 KB/s], Decompressed: 397
+2026-12-02T19:17:25.9044207Z Downloaded: 1091 file(s) [attempted 1091/8681 = 12%, 1379 KB/s], Decompressed: 640
+2026-12-02T19:17:26.0014083Z Downloaded: 1167 file(s) [attempted 1167/8681 = 13%, 1148 KB/s], Decompressed: 640
+2026-12-02T19:17:26.1050323Z Downloaded: 1246 file(s) [attempted 1246/8681 = 14%, 840 KB/s], Decompressed: 640
+2026-12-02T19:17:26.2154672Z Downloaded: 1327 file(s) [attempted 1327/8681 = 15%, 211 KB/s], Decompressed: 640
+2026-12-02T19:17:26.3158943Z Downloaded: 1385 file(s) [attempted 1385/8681 = 15%, 221 KB/s], Decompressed: 640
+2026-12-02T19:17:26.4441991Z Downloaded: 1458 file(s) [attempted 1458/8681 = 16%, 1524 KB/s], Decompressed: 640
+2026-12-02T19:17:26.5469320Z Downloaded: 1537 file(s) [attempted 1537/8681 = 17%, 88 KB/s], Decompressed: 640
+2026-12-02T19:17:26.6445536Z Downloaded: 1625 file(s) [attempted 1625/8681 = 18%, 1250 KB/s], Decompressed: 640
+2026-12-02T19:17:26.7747523Z Downloaded: 1695 file(s) [attempted 1695/8681 = 19%, 1958 KB/s], Decompressed: 640
+2026-12-02T19:17:26.8805882Z Downloaded: 1767 file(s) [attempted 1767/8681 = 20%, 468 KB/s], Decompressed: 640
+2026-12-02T19:17:26.9873653Z Downloaded: 1865 file(s) [attempted 1865/8681 = 21%, 776 KB/s], Decompressed: 640
+2026-12-02T19:17:27.0867742Z Downloaded: 1919 file(s) [attempted 1919/8681 = 22%, 978 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.1874014Z Downloaded: 2007 file(s) [attempted 2007/8681 = 23%, 350 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.3217118Z Downloaded: 2075 file(s) [attempted 2075/8681 = 23%, 354 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.4464731Z Downloaded: 2131 file(s) [attempted 2131/8681 = 24%, 592 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.5449641Z Downloaded: 2231 file(s) [attempted 2231/8681 = 25%, 338 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.6465893Z Downloaded: 2305 file(s) [attempted 2305/8681 = 26%, 1894 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.7675734Z Downloaded: 2382 file(s) [attempted 2382/8681 = 27%, 359 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.8723735Z Downloaded: 2443 file(s) [attempted 2443/8681 = 28%, 8654 KB/s], Decompressed: 1087
+2026-12-02T19:17:27.9725430Z Downloaded: 2527 file(s) [attempted 2527/8681 = 29%, 149 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.0951300Z Downloaded: 2608 file(s) [attempted 2608/8681 = 30%, 685 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.2255437Z Downloaded: 2664 file(s) [attempted 2664/8681 = 30%, 1083 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.3274226Z Downloaded: 2764 file(s) [attempted 2764/8681 = 31%, 596 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.4463425Z Downloaded: 2860 file(s) [attempted 2860/8681 = 32%, 718 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.5473809Z Downloaded: 2911 file(s) [attempted 2911/8681 = 33%, 360 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.6483945Z Downloaded: 3009 file(s) [attempted 3009/8681 = 34%, 192 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.7497863Z Downloaded: 3067 file(s) [attempted 3067/8681 = 35%, 2047 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.8550522Z Downloaded: 3148 file(s) [attempted 3148/8681 = 36%, 427 KB/s], Decompressed: 1087
+2026-12-02T19:17:28.9576488Z Downloaded: 3225 file(s) [attempted 3225/8681 = 37%, 512 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.0815689Z Downloaded: 3300 file(s) [attempted 3300/8681 = 38%, 2150 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.2109198Z Downloaded: 3351 file(s) [attempted 3351/8681 = 38%, 527 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.3117336Z Downloaded: 3451 file(s) [attempted 3451/8681 = 39%, 286 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.4240548Z Downloaded: 3544 file(s) [attempted 3544/8681 = 40%, 1199 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.5465880Z Downloaded: 3586 file(s) [attempted 3586/8681 = 41%, 49 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.6474645Z Downloaded: 3686 file(s) [attempted 3686/8681 = 42%, 2980 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.7501799Z Downloaded: 3765 file(s) [attempted 3765/8681 = 43%, 906 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.8552886Z Downloaded: 3847 file(s) [attempted 3847/8681 = 44%, 159 KB/s], Decompressed: 1868
+2026-12-02T19:17:29.9737406Z Downloaded: 3914 file(s) [attempted 3914/8681 = 45%, 705 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.0784836Z Downloaded: 3991 file(s) [attempted 3991/8681 = 45%, 983 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.1884679Z Downloaded: 4075 file(s) [attempted 4075/8681 = 46%, 759 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.3144101Z Downloaded: 4122 file(s) [attempted 4122/8681 = 47%, 448 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.4104098Z Downloaded: 4219 file(s) [attempted 4219/8681 = 48%, 321 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.5099770Z Downloaded: 4299 file(s) [attempted 4299/8681 = 49%, 1346 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.6134143Z Downloaded: 4383 file(s) [attempted 4383/8681 = 50%, 78 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.7178176Z Downloaded: 4443 file(s) [attempted 4443/8681 = 51%, 1206 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.8416329Z Downloaded: 4494 file(s) [attempted 4494/8681 = 51%, 1700 KB/s], Decompressed: 1868
+2026-12-02T19:17:30.9424158Z Downloaded: 4573 file(s) [attempted 4573/8681 = 52%, 273 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.0444210Z Downloaded: 4669 file(s) [attempted 4669/8681 = 53%, 799 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.1481779Z Downloaded: 4748 file(s) [attempted 4748/8681 = 54%, 312 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.2464275Z Downloaded: 4818 file(s) [attempted 4818/8681 = 55%, 284 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.3761059Z Downloaded: 4897 file(s) [attempted 4897/8681 = 56%, 1280 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.4897076Z Downloaded: 4967 file(s) [attempted 4967/8681 = 57%, 3506 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.5907591Z Downloaded: 5065 file(s) [attempted 5065/8681 = 58%, 946 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.7094067Z Downloaded: 5142 file(s) [attempted 5142/8681 = 59%, 120 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.8093933Z Downloaded: 5207 file(s) [attempted 5207/8681 = 59%, 4288 KB/s], Decompressed: 1868
+2026-12-02T19:17:31.9095728Z Downloaded: 5295 file(s) [attempted 5295/8681 = 60%, 336 KB/s], Decompressed: 1868
+2026-12-02T19:17:32.0233841Z Downloaded: 5368 file(s) [attempted 5368/8681 = 61%, 1805 KB/s], Decompressed: 1868
+2026-12-02T19:17:32.1234528Z Downloaded: 5428 file(s) [attempted 5428/8681 = 62%, 142 KB/s], Decompressed: 1868
+2026-12-02T19:17:32.2290131Z Downloaded: 5514 file(s) [attempted 5514/8681 = 63%, 710 KB/s], Decompressed: 1868
+2026-12-02T19:17:32.3290076Z Downloaded: 5591 file(s) [attempted 5591/8681 = 64%, 508 KB/s], Decompressed: 1868
+2026-12-02T19:17:32.4302078Z Downloaded: 5661 file(s) [attempted 5661/8681 = 65%, 1765 KB/s], Decompressed: 3186
+2026-12-02T19:17:32.5300102Z Downloaded: 5740 file(s) [attempted 5740/8681 = 66%, 825 KB/s], Decompressed: 3186
+2026-12-02T19:17:32.6317429Z Downloaded: 5808 file(s) [attempted 5808/8681 = 66%, 2965 KB/s], Decompressed: 3186
+2026-12-02T19:17:32.7331427Z Downloaded: 5875 file(s) [attempted 5875/8681 = 67%, 452 KB/s], Decompressed: 3186
+2026-12-02T19:17:32.8940265Z Downloaded: 5939 file(s) [attempted 5939/8681 = 68%, 472 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.0251849Z Downloaded: 6010 file(s) [attempted 6010/8681 = 69%, 503 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.1369716Z Downloaded: 6110 file(s) [attempted 6110/8681 = 70%, 38 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.2894297Z Downloaded: 6208 file(s) [attempted 6208/8681 = 71%, 119 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.4154228Z Downloaded: 6276 file(s) [attempted 6276/8681 = 72%, 1101 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.5152784Z Downloaded: 6376 file(s) [attempted 6376/8681 = 73%, 1203 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.6704542Z Downloaded: 6460 file(s) [attempted 6460/8681 = 74%, 355 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.8012172Z Downloaded: 6527 file(s) [attempted 6527/8681 = 75%, 578 KB/s], Decompressed: 3186
+2026-12-02T19:17:33.9054009Z Downloaded: 6627 file(s) [attempted 6627/8681 = 76%, 539 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.0049680Z Downloaded: 6711 file(s) [attempted 6711/8681 = 77%, 464 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.1065457Z Downloaded: 6795 file(s) [attempted 6795/8681 = 78%, 545 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.2104022Z Downloaded: 6860 file(s) [attempted 6860/8681 = 79%, 969 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.3204380Z Downloaded: 6944 file(s) [attempted 6944/8681 = 79%, 1391 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.5615602Z Downloaded: 6981 file(s) [attempted 6981/8681 = 80%, 171 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.6944135Z Downloaded: 7081 file(s) [attempted 7081/8681 = 81%, 3546 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.8122342Z Downloaded: 7182 file(s) [attempted 7182/8681 = 82%, 2756 KB/s], Decompressed: 3186
+2026-12-02T19:17:34.9369271Z Downloaded: 7279 file(s) [attempted 7279/8681 = 83%, 382 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.0614135Z Downloaded: 7354 file(s) [attempted 7354/8681 = 84%, 172 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.1624838Z Downloaded: 7445 file(s) [attempted 7445/8681 = 85%, 222 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.2617357Z Downloaded: 7519 file(s) [attempted 7519/8681 = 86%, 721 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.3864025Z Downloaded: 7552 file(s) [attempted 7552/8681 = 86%, 1700 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.4884137Z Downloaded: 7633 file(s) [attempted 7633/8681 = 87%, 22 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.5933025Z Downloaded: 7710 file(s) [attempted 7710/8681 = 88%, 280 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.7025356Z Downloaded: 7785 file(s) [attempted 7785/8681 = 89%, 319 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.8203173Z Downloaded: 7824 file(s) [attempted 7824/8681 = 90%, 118 KB/s], Decompressed: 3186
+2026-12-02T19:17:35.9231504Z Downloaded: 7917 file(s) [attempted 7917/8681 = 91%, 386 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.0276614Z Downloaded: 8004 file(s) [attempted 8004/8681 = 92%, 1106 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.1286673Z Downloaded: 8081 file(s) [attempted 8081/8681 = 93%, 776 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.2374412Z Downloaded: 8143 file(s) [attempted 8143/8681 = 93%, 200 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.3373066Z Downloaded: 8206 file(s) [attempted 8206/8681 = 94%, 513 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.4438022Z Downloaded: 8288 file(s) [attempted 8288/8681 = 95%, 454 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.5458603Z Downloaded: 8365 file(s) [attempted 8365/8681 = 96%, 178 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.6567415Z Downloaded: 8416 file(s) [attempted 8416/8681 = 96%, 2104 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.7614097Z Downloaded: 8507 file(s) [attempted 8507/8681 = 97%, 1041 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.8613579Z Downloaded: 8583 file(s) [attempted 8583/8681 = 98%, 357 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.9401452Z Downloaded: 8663 file(s) [attempted 8663/8681 = 99%, 156 KB/s], Decompressed: 3186
+2026-12-02T19:17:36.9402195Z Downloaded: 8681 file(s) [attempted 8681/8681 = 100%, 156 KB/s], Decompressed: 3186
+2026-12-02T19:17:51.0446825Z Decompressed 8681 file(s)
+2026-12-02T19:17:51.0447145Z Already decompressed 8681 file(s)
+2026-12-02T19:17:53.8503299Z Current branch: HEAD
+2026-12-02T19:17:53.8503700Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-02T19:17:53.8504176Z No files to download
+2026-12-02T19:17:53.8504420Z Already decompressed 8681 file(s)
+2026-12-02T19:17:53.8794197Z ##[group]Run set -euo pipefail
+2026-12-02T19:17:53.8794545Z [36;1mset -euo pipefail[0m
+2026-12-02T19:17:53.8794834Z [36;1mlake build Arsenal.ErdosTernary2.Basic[0m
+2026-12-02T19:17:53.8795151Z [36;1mlake build Arsenal.CardinalWorlds[0m
+2026-12-02T19:17:53.8795427Z [36;1mlake build Arsenal.CardinalWorldsV2[0m
+2026-12-02T19:17:53.8795735Z [36;1m: > kernel406sustain.log[0m
+2026-12-02T19:17:53.8795983Z [36;1mset +e[0m
+2026-12-02T19:17:53.8796423Z [36;1mlake env lean problem406-ternary-powers/SustainLaw406.lean 2>&1 | tee -a kernel406sustain.log[0m
+2026-12-02T19:17:53.8796839Z [36;1mRC=${PIPESTATUS[0]}[0m
+2026-12-02T19:17:53.8797065Z [36;1mset -e[0m
+2026-12-02T19:17:53.8797380Z [36;1mif [ "$RC" -ne 0 ]; then echo "SUSTAIN_BUILD_FAILED_RC=$RC"; exit 1; fi[0m
+2026-12-02T19:17:53.8797898Z [36;1mif grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406sustain.log; then[0m
+2026-12-02T19:17:53.8798482Z [36;1m  echo "SUSTAIN_NEGATIVE_GATE_TRIPPED"[0m
+2026-12-02T19:17:53.8798942Z [36;1m  grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' kernel406sustain.log | head -20[0m
+2026-12-02T19:17:53.8799387Z [36;1m  exit 1[0m
+2026-12-02T19:17:53.8799634Z [36;1mfi[0m
+2026-12-02T19:17:53.8799882Z [36;1mpython3 problem406-ternary-powers/battery406k.py[0m
+2026-12-02T19:17:53.8800640Z [36;1mfor SYM in "witness256" "gap256" "witness_star4" "gap_star4" "v2r_two_pow" "v2r_four_pow" "star4_not_rider" "witness_monster" "gap_monster" "monster_not_rider" "cap_floor_ten" "cap_three_refuted" "deep_witness_gap_four" "rung_nesting"; do[0m
+2026-12-02T19:17:53.8801426Z [36;1m  if ! grep -q "'SustainLaw406.${SYM}' depends on axioms" kernel406sustain.log; then[0m
+2026-12-02T19:17:53.8801934Z [36;1m    echo "SUSTAIN_RECEIPT_MISSING: ${SYM}"[0m
+2026-12-02T19:17:53.8802215Z [36;1m    exit 1[0m
+2026-12-02T19:17:53.8802660Z [36;1m  fi[0m
+2026-12-02T19:17:53.8802923Z [36;1mdone[0m
+2026-12-02T19:17:53.8803205Z [36;1mecho "SUSTAIN RECEIPTS: 14/14"[0m
+2026-12-02T19:17:53.8803470Z [36;1mecho SUSTAIN_GREEN=1[0m
+2026-12-02T19:17:53.8836823Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T19:17:53.8837259Z ##[endgroup]
+2026-12-02T19:17:54.8476045Z ✔ [2/2] Built Arsenal.ErdosTernary2.Basic (229ms)
+2026-12-02T19:17:54.8482382Z Build completed successfully (2 jobs).
+2026-12-02T19:17:58.2086832Z ✔ [8696/8698] Built Arsenal.CardinalWorldsCore (286ms)
+2026-12-02T19:18:05.6193196Z ⚠ [8698/8698] Built Arsenal.CardinalWorlds (6.9s)
+2026-12-02T19:18:05.6194260Z warning: Arsenal/CardinalWorlds.lean:259:33: Variable name `hm` is not explicitly referenced.
+2026-12-02T19:18:05.6194693Z 
+2026-12-02T19:18:05.6195149Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-02T19:18:05.6195819Z   [apply] _hm
+2026-12-02T19:18:05.6195947Z 
+2026-12-02T19:18:05.6196234Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-02T19:18:05.6196931Z warning: Arsenal/CardinalWorlds.lean:757:38: Variable name `hm` is not explicitly referenced.
+2026-12-02T19:18:05.6197367Z 
+2026-12-02T19:18:05.6197721Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-02T19:18:05.6198177Z   [apply] _hm
+2026-12-02T19:18:05.6198298Z 
+2026-12-02T19:18:05.6198520Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-02T19:18:05.6199138Z info: Arsenal/CardinalWorlds.lean:1194:0: d_identity (j : ℕ) (hj : 1 ≤ j) : 2 ^ (j + 2) * d j = 3 ^ 2 ^ j - 1
+2026-12-02T19:18:05.6199948Z info: Arsenal/CardinalWorlds.lean:1195:0: bridge_sig_even (j : ℕ) (hj : 2 ≤ j) (heven : j % 2 = 0) : hasTernaryTwo (d j) = true
+2026-12-02T19:18:05.6200902Z info: Arsenal/CardinalWorlds.lean:1196:0: bridge_sig_j_mod6_3 (j : ℕ) (hj : 3 ≤ j) (hmod : j % 6 = 3) : hasTernaryTwo (d j) = true
+2026-12-02T19:18:05.6202291Z info: Arsenal/CardinalWorlds.lean:1197:0: four_mul_preserves_digit (X p : ℕ) (hp : 2 ≤ p) (hX_mod : X % 3 ^ p = 1) : 4 * X / 3 ^ p % 3 = X / 3 ^ p % 3
+2026-12-02T19:18:05.6203392Z info: Arsenal/CardinalWorlds.lean:1198:0: carry_manifold_survives (X p : ℕ) (hp : 2 ≤ p) (hX_mod : X % 3 ^ p = 1) (hX_digit : X / 3 ^ p % 3 = 2) :
+2026-12-02T19:18:05.6204028Z   4 * X / 3 ^ p % 3 = 2
+2026-12-02T19:18:05.6204580Z info: Arsenal/CardinalWorlds.lean:1199:0: modular_check_base (a : ℕ) (ha : 5 ≤ a) (ha500 : a ≤ 500) : hasTernaryTwo (4 ^ a) = true
+2026-12-02T19:18:05.6205345Z info: Arsenal/CardinalWorlds.lean:1200:0: four_pow_mod81 (m : ℕ) : 4 ^ m % 81 = 4 ^ (m % 27) % 81
+2026-12-02T19:18:05.6206098Z info: Arsenal/CardinalWorlds.lean:1201:0: no_two_false_digit_witness (n : ℕ) (h : noTernaryTwo n = false) : ∃ p, gstDigit n p = 2
+2026-12-02T19:18:05.6207012Z info: Arsenal/CardinalWorlds.lean:1202:0: omega_shadow_kill_all_of_even_conjecture (hConj : ∀ (K : ℕ), 8 ≤ K → noTernaryTwo (4 ^ K) = false) (K : ℕ) :
+2026-12-02T19:18:05.6207759Z   8 ≤ K → ∃ p, 4 ^ K / 3 ^ p % 3 = 2
+2026-12-02T19:18:05.6208398Z info: Arsenal/CardinalWorlds.lean:1203:0: erdos_even_conjecture_of_kill_all (hKill : ∀ (K : ℕ), 8 ≤ K → ∃ p, 4 ^ K / 3 ^ p % 3 = 2) (K : ℕ) :
+2026-12-02T19:18:05.6209017Z   8 ≤ K → noTernaryTwo (4 ^ K) = false
+2026-12-02T19:18:05.6209424Z info: Arsenal/CardinalWorlds.lean:1204:0: erdos_even_verdict_iff_digit_witness :
+2026-12-02T19:18:05.6210028Z   (∀ (K : ℕ), 8 ≤ K → noTernaryTwo (4 ^ K) = false) ↔ ∀ (K : ℕ), 8 ≤ K → ∃ p, 4 ^ K / 3 ^ p % 3 = 2
+2026-12-02T19:18:05.6210685Z info: Arsenal/CardinalWorlds.lean:1205:0: gst_three_world_factor_rawS (j : ℕ) : 6 ^ j = 2 ^ j * 3 ^ j
+2026-12-02T19:18:05.6211449Z info: Arsenal/CardinalWorlds.lean:1206:0: gstThreeWorldPacketMul (A B : GSTThreeWorldExponentialPacketS) : GSTThreeWorldExponentialPacketS
+2026-12-02T19:18:05.6212677Z info: Arsenal/CardinalWorlds.lean:1207:0: gstThreeWorldPacket_add (j k : ℕ) :
+2026-12-02T19:18:05.6213137Z   gstThreeWorldExponentialPacketS (j + k) =
+2026-12-02T19:18:05.6213679Z     gstThreeWorldPacketMul (gstThreeWorldExponentialPacketS j) (gstThreeWorldExponentialPacketS k)
+2026-12-02T19:18:05.6214404Z info: Arsenal/CardinalWorlds.lean:1208:0: gstThreeWorldPacket_mixed_exact (j : ℕ) :
+2026-12-02T19:18:05.6214868Z   (gstThreeWorldExponentialPacketS j).mixed =
+2026-12-02T19:18:05.6215391Z     (gstThreeWorldExponentialPacketS j).binary * (gstThreeWorldExponentialPacketS j).ternary
+2026-12-02T19:18:05.6216294Z info: Arsenal/CardinalWorlds.lean:1209:0: gst_handwritten_three_world_joined_prefix_closedS (K : ℕ) : gstHandwrittenThreeWorldJoinedPrefixS K = 6 ^ K - 1
+2026-12-02T19:18:05.6217453Z info: Arsenal/CardinalWorlds.lean:1211:0: 'd_identity' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6218233Z info: Arsenal/CardinalWorlds.lean:1212:0: 'bridge_sig_even' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6218899Z info: Arsenal/CardinalWorlds.lean:1213:0: 'bridge_sig_j_mod6_3' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6219593Z info: Arsenal/CardinalWorlds.lean:1214:0: 'four_mul_preserves_digit' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6220253Z info: Arsenal/CardinalWorlds.lean:1215:0: 'carry_manifold_survives' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6220945Z info: Arsenal/CardinalWorlds.lean:1216:0: 'modular_check_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-02T19:18:05.6221670Z info: Arsenal/CardinalWorlds.lean:1217:0: 'four_pow_mod81' depends on axioms: [propext]
+2026-12-02T19:18:05.6222282Z info: Arsenal/CardinalWorlds.lean:1218:0: 'no_two_false_digit_witness' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6223201Z info: Arsenal/CardinalWorlds.lean:1219:0: 'omega_shadow_kill_all_of_even_conjecture' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6223934Z info: Arsenal/CardinalWorlds.lean:1220:0: 'erdos_even_conjecture_of_kill_all' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6224896Z info: Arsenal/CardinalWorlds.lean:1221:0: 'erdos_even_verdict_iff_digit_witness' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:05.6225609Z info: Arsenal/CardinalWorlds.lean:1222:0: 'gst_three_world_factor_rawS' depends on axioms: [propext]
+2026-12-02T19:18:05.6226259Z info: Arsenal/CardinalWorlds.lean:1223:0: 'gstThreeWorldPacket_add' depends on axioms: [propext]
+2026-12-02T19:18:05.6226912Z info: Arsenal/CardinalWorlds.lean:1224:0: 'gstThreeWorldPacket_mixed_exact' depends on axioms: [propext]
+2026-12-02T19:18:05.6227695Z info: Arsenal/CardinalWorlds.lean:1225:0: 'gst_handwritten_three_world_joined_prefix_closedS' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-02T19:18:05.6391552Z Build completed successfully (8698 jobs).
+2026-12-02T19:18:08.6855996Z ⚠ [8698/8699] Replayed Arsenal.CardinalWorlds
+2026-12-02T19:18:08.6856767Z warning: Arsenal/CardinalWorlds.lean:259:33: Variable name `hm` is not explicitly referenced.
+2026-12-02T19:18:08.6857198Z 
+2026-12-02T19:18:08.6857790Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-02T19:18:08.6858506Z   [apply] _hm
+2026-12-02T19:18:08.6858655Z 
+2026-12-02T19:18:08.6858930Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-02T19:18:08.6859563Z warning: Arsenal/CardinalWorlds.lean:757:38: Variable name `hm` is not explicitly referenced.
+2026-12-02T19:18:08.6859917Z 
+2026-12-02T19:18:08.6860349Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-02T19:18:08.6860968Z   [apply] _hm
+2026-12-02T19:18:08.6861144Z 
+2026-12-02T19:18:08.6861392Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-02T19:18:08.6863251Z info: Arsenal/CardinalWorlds.lean:1194:0: d_identity (j : ℕ) (hj : 1 ≤ j) : 2 ^ (j + 2) * d j = 3 ^ 2 ^ j - 1
+2026-12-02T19:18:08.6864112Z info: Arsenal/CardinalWorlds.lean:1195:0: bridge_sig_even (j : ℕ) (hj : 2 ≤ j) (heven : j % 2 = 0) : hasTernaryTwo (d j) = true
+2026-12-02T19:18:08.6864964Z info: Arsenal/CardinalWorlds.lean:1196:0: bridge_sig_j_mod6_3 (j : ℕ) (hj : 3 ≤ j) (hmod : j % 6 = 3) : hasTernaryTwo (d j) = true
+2026-12-02T19:18:08.6865924Z info: Arsenal/CardinalWorlds.lean:1197:0: four_mul_preserves_digit (X p : ℕ) (hp : 2 ≤ p) (hX_mod : X % 3 ^ p = 1) : 4 * X / 3 ^ p % 3 = X / 3 ^ p % 3
+2026-12-02T19:18:08.6866942Z info: Arsenal/CardinalWorlds.lean:1198:0: carry_manifold_survives (X p : ℕ) (hp : 2 ≤ p) (hX_mod : X % 3 ^ p = 1) (hX_digit : X / 3 ^ p % 3 = 2) :
+2026-12-02T19:18:08.6867518Z   4 * X / 3 ^ p % 3 = 2
+2026-12-02T19:18:08.6868171Z info: Arsenal/CardinalWorlds.lean:1199:0: modular_check_base (a : ℕ) (ha : 5 ≤ a) (ha500 : a ≤ 500) : hasTernaryTwo (4 ^ a) = true
+2026-12-02T19:18:08.6869023Z info: Arsenal/CardinalWorlds.lean:1200:0: four_pow_mod81 (m : ℕ) : 4 ^ m % 81 = 4 ^ (m % 27) % 81
+2026-12-02T19:18:08.6869878Z info: Arsenal/CardinalWorlds.lean:1201:0: no_two_false_digit_witness (n : ℕ) (h : noTernaryTwo n = false) : ∃ p, gstDigit n p = 2
+2026-12-02T19:18:08.6870830Z info: Arsenal/CardinalWorlds.lean:1202:0: omega_shadow_kill_all_of_even_conjecture (hConj : ∀ (K : ℕ), 8 ≤ K → noTernaryTwo (4 ^ K) = false) (K : ℕ) :
+2026-12-02T19:18:08.6871461Z   8 ≤ K → ∃ p, 4 ^ K / 3 ^ p % 3 = 2
+2026-12-02T19:18:08.6872143Z info: Arsenal/CardinalWorlds.lean:1203:0: erdos_even_conjecture_of_kill_all (hKill : ∀ (K : ℕ), 8 ≤ K → ∃ p, 4 ^ K / 3 ^ p % 3 = 2) (K : ℕ) :
+2026-12-02T19:18:08.6872967Z   8 ≤ K → noTernaryTwo (4 ^ K) = false
+2026-12-02T19:18:08.6873482Z info: Arsenal/CardinalWorlds.lean:1204:0: erdos_even_verdict_iff_digit_witness :
+2026-12-02T19:18:08.6874114Z   (∀ (K : ℕ), 8 ≤ K → noTernaryTwo (4 ^ K) = false) ↔ ∀ (K : ℕ), 8 ≤ K → ∃ p, 4 ^ K / 3 ^ p % 3 = 2
+2026-12-02T19:18:08.6874790Z info: Arsenal/CardinalWorlds.lean:1205:0: gst_three_world_factor_rawS (j : ℕ) : 6 ^ j = 2 ^ j * 3 ^ j
+2026-12-02T19:18:08.6875816Z info: Arsenal/CardinalWorlds.lean:1206:0: gstThreeWorldPacketMul (A B : GSTThreeWorldExponentialPacketS) : GSTThreeWorldExponentialPacketS
+2026-12-02T19:18:08.6876637Z info: Arsenal/CardinalWorlds.lean:1207:0: gstThreeWorldPacket_add (j k : ℕ) :
+2026-12-02T19:18:08.6877123Z   gstThreeWorldExponentialPacketS (j + k) =
+2026-12-02T19:18:08.6877716Z     gstThreeWorldPacketMul (gstThreeWorldExponentialPacketS j) (gstThreeWorldExponentialPacketS k)
+2026-12-02T19:18:08.6878413Z info: Arsenal/CardinalWorlds.lean:1208:0: gstThreeWorldPacket_mixed_exact (j : ℕ) :
+2026-12-02T19:18:08.6878921Z   (gstThreeWorldExponentialPacketS j).mixed =
+2026-12-02T19:18:08.6879452Z     (gstThreeWorldExponentialPacketS j).binary * (gstThreeWorldExponentialPacketS j).ternary
+2026-12-02T19:18:08.6880419Z info: Arsenal/CardinalWorlds.lean:1209:0: gst_handwritten_three_world_joined_prefix_closedS (K : ℕ) : gstHandwrittenThreeWorldJoinedPrefixS K = 6 ^ K - 1
+2026-12-02T19:18:08.6881259Z info: Arsenal/CardinalWorlds.lean:1211:0: 'd_identity' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6881924Z info: Arsenal/CardinalWorlds.lean:1212:0: 'bridge_sig_even' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6882828Z info: Arsenal/CardinalWorlds.lean:1213:0: 'bridge_sig_j_mod6_3' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6883545Z info: Arsenal/CardinalWorlds.lean:1214:0: 'four_mul_preserves_digit' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6884301Z info: Arsenal/CardinalWorlds.lean:1215:0: 'carry_manifold_survives' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6885072Z info: Arsenal/CardinalWorlds.lean:1216:0: 'modular_check_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-02T19:18:08.6885760Z info: Arsenal/CardinalWorlds.lean:1217:0: 'four_pow_mod81' depends on axioms: [propext]
+2026-12-02T19:18:08.6886575Z info: Arsenal/CardinalWorlds.lean:1218:0: 'no_two_false_digit_witness' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6887386Z info: Arsenal/CardinalWorlds.lean:1219:0: 'omega_shadow_kill_all_of_even_conjecture' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6888152Z info: Arsenal/CardinalWorlds.lean:1220:0: 'erdos_even_conjecture_of_kill_all' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6888936Z info: Arsenal/CardinalWorlds.lean:1221:0: 'erdos_even_verdict_iff_digit_witness' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:08.6889653Z info: Arsenal/CardinalWorlds.lean:1222:0: 'gst_three_world_factor_rawS' depends on axioms: [propext]
+2026-12-02T19:18:08.6890324Z info: Arsenal/CardinalWorlds.lean:1223:0: 'gstThreeWorldPacket_add' depends on axioms: [propext]
+2026-12-02T19:18:08.6890994Z info: Arsenal/CardinalWorlds.lean:1224:0: 'gstThreeWorldPacket_mixed_exact' depends on axioms: [propext]
+2026-12-02T19:18:08.6891898Z info: Arsenal/CardinalWorlds.lean:1225:0: 'gst_handwritten_three_world_joined_prefix_closedS' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-02T19:18:11.8889152Z ℹ [8699/8699] Built Arsenal.CardinalWorldsV2 (3.0s)
+2026-12-02T19:18:11.8890366Z info: Arsenal/CardinalWorldsV2.lean:140:0: CardinalWorldsV2.has_two_iff_no_two_false (n : ℕ) : hasTernaryTwo n = true ↔ noTernaryTwo n = false
+2026-12-02T19:18:11.8891038Z info: Arsenal/CardinalWorldsV2.lean:141:0: CardinalWorldsV2.has_two_iff_first_signature (n : ℕ) :
+2026-12-02T19:18:11.8891620Z   hasTernaryTwo n = true ↔ ∃ q, n / 3 ^ q % 3 = 2 ∧ ∀ p < q, n / 3 ^ p % 3 ≠ 2
+2026-12-02T19:18:11.8892315Z info: Arsenal/CardinalWorldsV2.lean:142:0: CardinalWorldsV2.no_two_false_iff_digit_witness (n : ℕ) : noTernaryTwo n = false ↔ ∃ p, gstDigit n p = 2
+2026-12-02T19:18:11.8893375Z info: Arsenal/CardinalWorldsV2.lean:143:0: CardinalWorldsV2.carryAtPos_one_exact (R : ℕ) : carryAtPos R 1 = R % 3
+2026-12-02T19:18:11.8894220Z info: Arsenal/CardinalWorldsV2.lean:144:0: CardinalWorldsV2.first_carry_two_iff (R : ℕ) : carryAtPos R 1 = 2 ↔ R % 3 = 2
+2026-12-02T19:18:11.8895063Z info: Arsenal/CardinalWorldsV2.lean:145:0: CardinalWorldsV2.v2r_ternary_scaling (a c : ℕ) : v2r (3 ^ a * c) = v2r c
+2026-12-02T19:18:11.8896287Z info: Arsenal/CardinalWorldsV2.lean:146:0: CardinalWorldsV2.packet_add (j k : ℕ) :
+2026-12-02T19:18:11.8896793Z   gstThreeWorldExponentialPacketS (j + k) =
+2026-12-02T19:18:11.8897289Z     packetMul (gstThreeWorldExponentialPacketS j) (gstThreeWorldExponentialPacketS k)
+2026-12-02T19:18:11.8898025Z info: Arsenal/CardinalWorldsV2.lean:147:0: CardinalWorldsV2.packetMul_assoc (A B C : GSTThreeWorldExponentialPacketS) :
+2026-12-02T19:18:11.8898631Z   packetMul (packetMul A B) C = packetMul A (packetMul B C)
+2026-12-02T19:18:11.8899224Z info: Arsenal/CardinalWorldsV2.lean:148:0: CardinalWorldsV2.packet_mixed_reconstruct (j : ℕ) :
+2026-12-02T19:18:11.8899748Z   (gstThreeWorldExponentialPacketS j).mixed =
+2026-12-02T19:18:11.8900231Z     (gstThreeWorldExponentialPacketS j).binary * (gstThreeWorldExponentialPacketS j).ternary
+2026-12-02T19:18:11.8900929Z info: Arsenal/CardinalWorldsV2.lean:149:0: CardinalWorldsV2.joined_prefix_succ (K : ℕ) :
+2026-12-02T19:18:11.8901596Z   gstHandwrittenThreeWorldJoinedPrefixS (K + 1) = gstHandwrittenThreeWorldJoinedPrefixS K + 5 * 6 ^ K
+2026-12-02T19:18:11.8902215Z info: Arsenal/CardinalWorldsV2.lean:150:0: CardinalWorldsV2.cardinal_worlds_v2_crown :
+2026-12-02T19:18:11.8903018Z   (∀ (n : ℕ), hasTernaryTwo n = true ↔ noTernaryTwo n = false) ∧
+2026-12-02T19:18:11.8903428Z     (∀ (R : ℕ), carryAtPos R 1 = R % 3) ∧
+2026-12-02T19:18:11.8903803Z       (∀ (a c : ℕ), v2r (3 ^ a * c) = v2r c) ∧
+2026-12-02T19:18:11.8904131Z         ∀ (j k : ℕ),
+2026-12-02T19:18:11.8904419Z           gstThreeWorldExponentialPacketS (j + k) =
+2026-12-02T19:18:11.8904959Z             packetMul (gstThreeWorldExponentialPacketS j) (gstThreeWorldExponentialPacketS k)
+2026-12-02T19:18:11.8905693Z info: Arsenal/CardinalWorldsV2.lean:152:0: 'CardinalWorldsV2.has_two_iff_no_two_false' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:11.8906754Z info: Arsenal/CardinalWorldsV2.lean:153:0: 'CardinalWorldsV2.has_two_iff_first_signature' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:11.8907554Z info: Arsenal/CardinalWorldsV2.lean:154:0: 'CardinalWorldsV2.carryAtPos_one_exact' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:11.8908272Z info: Arsenal/CardinalWorldsV2.lean:155:0: 'CardinalWorldsV2.packet_add' depends on axioms: [propext]
+2026-12-02T19:18:11.8909097Z info: Arsenal/CardinalWorldsV2.lean:156:0: 'CardinalWorldsV2.cardinal_worlds_v2_crown' depends on axioms: [propext, Quot.sound]
+2026-12-02T19:18:11.9109933Z Build completed successfully (8699 jobs).
+2026-12-02T19:18:15.3024373Z problem406-ternary-powers/SustainLaw406.lean:95:25: error: don't know how to synthesize placeholder for argument `right`
+2026-12-02T19:18:15.3025943Z context:
+2026-12-02T19:18:15.3026675Z ⊢ pos256.Nodup
+2026-12-02T19:18:15.3027347Z problem406-ternary-powers/SustainLaw406.lean:95:22: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3028285Z context:
+2026-12-02T19:18:15.3031514Z ⊢ 0 ∈ pos256
+2026-12-02T19:18:15.3032158Z problem406-ternary-powers/SustainLaw406.lean:95:19: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3032995Z context:
+2026-12-02T19:18:15.3033450Z ⊢ 256 % 3 = 1
+2026-12-02T19:18:15.3033979Z problem406-ternary-powers/SustainLaw406.lean:95:16: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3034619Z context:
+2026-12-02T19:18:15.3034953Z ⊢ ternaryLog3 256 = 5
+2026-12-02T19:18:15.3035570Z problem406-ternary-powers/SustainLaw406.lean:95:13: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3036206Z context:
+2026-12-02T19:18:15.3036495Z ⊢ v2r 256 = 8
+2026-12-02T19:18:15.3037034Z problem406-ternary-powers/SustainLaw406.lean:95:10: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3037715Z context:
+2026-12-02T19:18:15.3038023Z ⊢ powSum pos256 = 256
+2026-12-02T19:18:15.3038507Z problem406-ternary-powers/SustainLaw406.lean:94:37: error: unsolved goals
+2026-12-02T19:18:15.3039681Z ⊢ powSum pos256 = 256 ∧ v2r 256 = 8 ∧ ternaryLog3 256 = 5 ∧ 256 % 3 = 1 ∧ 0 ∈ pos256 ∧ pos256.Nodup
+2026-12-02T19:18:15.3040596Z problem406-ternary-powers/SustainLaw406.lean:99:2: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3041323Z   v2r (powSum pos256) - ternaryLog3 (powSum pos256) = 3
+2026-12-02T19:18:15.3041773Z because its `Decidable` instance
+2026-12-02T19:18:15.3042246Z   instDecidableEqNat (v2r (powSum pos256) - ternaryLog3 (powSum pos256)) 3
+2026-12-02T19:18:15.3042971Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3043222Z 
+2026-12-02T19:18:15.3043686Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3044464Z   match h : (v2r (powSum pos256) - ternaryLog3 (powSum pos256)).beq 3 with
+2026-12-02T19:18:15.3045012Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3045339Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3045973Z problem406-ternary-powers/SustainLaw406.lean:108:25: error: don't know how to synthesize placeholder for argument `right`
+2026-12-02T19:18:15.3046599Z context:
+2026-12-02T19:18:15.3046934Z ⊢ posStar4.Nodup
+2026-12-02T19:18:15.3047492Z problem406-ternary-powers/SustainLaw406.lean:108:22: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3048083Z context:
+2026-12-02T19:18:15.3048447Z ⊢ 0 ∈ posStar4
+2026-12-02T19:18:15.3049031Z problem406-ternary-powers/SustainLaw406.lean:108:19: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3049672Z context:
+2026-12-02T19:18:15.3049975Z ⊢ 711830699769856 % 3 = 1
+2026-12-02T19:18:15.3050523Z problem406-ternary-powers/SustainLaw406.lean:108:16: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3051152Z context:
+2026-12-02T19:18:15.3051768Z ⊢ ternaryLog3 711830699769856 = 31
+2026-12-02T19:18:15.3052643Z problem406-ternary-powers/SustainLaw406.lean:108:13: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3053277Z context:
+2026-12-02T19:18:15.3053624Z ⊢ v2r 711830699769856 = 35
+2026-12-02T19:18:15.3054197Z problem406-ternary-powers/SustainLaw406.lean:108:10: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3054686Z context:
+2026-12-02T19:18:15.3054992Z ⊢ powSum posStar4 = 711830699769856
+2026-12-02T19:18:15.3055471Z problem406-ternary-powers/SustainLaw406.lean:107:41: error: unsolved goals
+2026-12-02T19:18:15.3056021Z ⊢ powSum posStar4 = 711830699769856 ∧
+2026-12-02T19:18:15.3056414Z     v2r 711830699769856 = 35 ∧
+2026-12-02T19:18:15.3056995Z       ternaryLog3 711830699769856 = 31 ∧ 711830699769856 % 3 = 1 ∧ 0 ∈ posStar4 ∧ posStar4.Nodup
+2026-12-02T19:18:15.3057784Z problem406-ternary-powers/SustainLaw406.lean:112:2: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3058482Z   v2r (powSum posStar4) - ternaryLog3 (powSum posStar4) = 4
+2026-12-02T19:18:15.3058919Z because its `Decidable` instance
+2026-12-02T19:18:15.3059427Z   instDecidableEqNat (v2r (powSum posStar4) - ternaryLog3 (powSum posStar4)) 4
+2026-12-02T19:18:15.3059876Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3060124Z 
+2026-12-02T19:18:15.3060466Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3061251Z   match h : (v2r (powSum posStar4) - ternaryLog3 (powSum posStar4)).beq 4 with
+2026-12-02T19:18:15.3061794Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3062130Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3063128Z problem406-ternary-powers/SustainLaw406.lean:120:12: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3063660Z   v2r (2 ^ 0) = 0
+2026-12-02T19:18:15.3064040Z because its `Decidable` instance
+2026-12-02T19:18:15.3064398Z   instDecidableEqNat (v2r (2 ^ 0)) 0
+2026-12-02T19:18:15.3064783Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3065087Z 
+2026-12-02T19:18:15.3065504Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3066390Z   match h : (v2r (2 ^ 0)).beq 0 with
+2026-12-02T19:18:15.3066840Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3067139Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3067587Z problem406-ternary-powers/SustainLaw406.lean:121:14: error: unsolved goals
+2026-12-02T19:18:15.3068064Z case succ
+2026-12-02T19:18:15.3068380Z k : ℕ
+2026-12-02T19:18:15.3068666Z ih : v2r (2 ^ k) = k
+2026-12-02T19:18:15.3069090Z hne : 2 ^ (k + 1) ≠ 0
+2026-12-02T19:18:15.3069982Z heven : 2 ^ (k + 1) % 2 = 0
+2026-12-02T19:18:15.3070323Z hdiv : 2 ^ (k + 1) / 2 = 2 ^ k
+2026-12-02T19:18:15.3070703Z ⊢ 1 + k = k + 1
+2026-12-02T19:18:15.3160789Z problem406-ternary-powers/SustainLaw406.lean:139:45: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3161499Z   v2r (powSum posStar4) = 35
+2026-12-02T19:18:15.3162111Z because its `Decidable` instance
+2026-12-02T19:18:15.3162664Z   instDecidableEqNat (v2r (powSum posStar4)) 35
+2026-12-02T19:18:15.3163113Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3163384Z 
+2026-12-02T19:18:15.3163836Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3164504Z   match h : (v2r (powSum posStar4)).beq 35 with
+2026-12-02T19:18:15.3165038Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3165412Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3166043Z problem406-ternary-powers/SustainLaw406.lean:150:25: error: don't know how to synthesize placeholder for argument `right`
+2026-12-02T19:18:15.3166718Z context:
+2026-12-02T19:18:15.3167071Z ⊢ posMonster.Nodup
+2026-12-02T19:18:15.3167714Z problem406-ternary-powers/SustainLaw406.lean:150:22: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3168384Z context:
+2026-12-02T19:18:15.3168899Z ⊢ 0 ∈ posMonster
+2026-12-02T19:18:15.3169519Z problem406-ternary-powers/SustainLaw406.lean:150:19: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3170244Z context:
+2026-12-02T19:18:15.3170622Z ⊢ 667799382246031360 % 3 = 1
+2026-12-02T19:18:15.3171268Z problem406-ternary-powers/SustainLaw406.lean:150:16: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3171930Z context:
+2026-12-02T19:18:15.3172298Z ⊢ ternaryLog3 667799382246031360 = 37
+2026-12-02T19:18:15.3173191Z problem406-ternary-powers/SustainLaw406.lean:150:13: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3173853Z context:
+2026-12-02T19:18:15.3174220Z ⊢ v2r 667799382246031360 = 47
+2026-12-02T19:18:15.3174869Z problem406-ternary-powers/SustainLaw406.lean:150:10: error: don't know how to synthesize placeholder for argument `left`
+2026-12-02T19:18:15.3175527Z context:
+2026-12-02T19:18:15.3175873Z ⊢ powSum posMonster = 667799382246031360
+2026-12-02T19:18:15.3176407Z problem406-ternary-powers/SustainLaw406.lean:149:45: error: unsolved goals
+2026-12-02T19:18:15.3177013Z ⊢ powSum posMonster = 667799382246031360 ∧
+2026-12-02T19:18:15.3177406Z     v2r 667799382246031360 = 47 ∧
+2026-12-02T19:18:15.3178102Z       ternaryLog3 667799382246031360 = 37 ∧ 667799382246031360 % 3 = 1 ∧ 0 ∈ posMonster ∧ posMonster.Nodup
+2026-12-02T19:18:15.3178928Z problem406-ternary-powers/SustainLaw406.lean:154:2: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3179668Z   v2r (powSum posMonster) - ternaryLog3 (powSum posMonster) = 10
+2026-12-02T19:18:15.3180169Z because its `Decidable` instance
+2026-12-02T19:18:15.3180687Z   instDecidableEqNat (v2r (powSum posMonster) - ternaryLog3 (powSum posMonster)) 10
+2026-12-02T19:18:15.3181240Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3181513Z 
+2026-12-02T19:18:15.3181910Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3182921Z   match h : (v2r (powSum posMonster) - ternaryLog3 (powSum posMonster)).beq 10 with
+2026-12-02T19:18:15.3183490Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3183852Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3184559Z problem406-ternary-powers/SustainLaw406.lean:160:47: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3185194Z   v2r (powSum posMonster) = 47
+2026-12-02T19:18:15.3185576Z because its `Decidable` instance
+2026-12-02T19:18:15.3185979Z   instDecidableEqNat (v2r (powSum posMonster)) 47
+2026-12-02T19:18:15.3186396Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3186652Z 
+2026-12-02T19:18:15.3187036Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3187769Z   match h : (v2r (powSum posMonster)).beq 47 with
+2026-12-02T19:18:15.3188226Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3188564Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3189174Z problem406-ternary-powers/SustainLaw406.lean:173:46: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3189760Z   v2r 667799382246031360 = 47
+2026-12-02T19:18:15.3190160Z because its `Decidable` instance
+2026-12-02T19:18:15.3190587Z   instDecidableEqNat (v2r 667799382246031360) 47
+2026-12-02T19:18:15.3191004Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3191275Z 
+2026-12-02T19:18:15.3191656Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3192334Z   match h : (v2r 667799382246031360).beq 47 with
+2026-12-02T19:18:15.3192989Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3193308Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3193863Z problem406-ternary-powers/SustainLaw406.lean:174:54: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3194476Z   ternaryLog3 667799382246031360 = 37
+2026-12-02T19:18:15.3194840Z because its `Decidable` instance
+2026-12-02T19:18:15.3195281Z   instDecidableEqNat (ternaryLog3 667799382246031360) 37
+2026-12-02T19:18:15.3195871Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3196126Z 
+2026-12-02T19:18:15.3196563Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3197257Z   match h : (ternaryLog3 667799382246031360).beq 37 with
+2026-12-02T19:18:15.3197662Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3198014Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3198557Z problem406-ternary-powers/SustainLaw406.lean:184:46: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3199162Z   v2r 667799382246031360 = 47
+2026-12-02T19:18:15.3199517Z because its `Decidable` instance
+2026-12-02T19:18:15.3199892Z   instDecidableEqNat (v2r 667799382246031360) 47
+2026-12-02T19:18:15.3200319Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3200659Z 
+2026-12-02T19:18:15.3201090Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3201744Z   match h : (v2r 667799382246031360).beq 47 with
+2026-12-02T19:18:15.3202173Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3202692Z   | false => isFalse ⋯
+2026-12-02T19:18:15.3358892Z problem406-ternary-powers/SustainLaw406.lean:185:54: error: Tactic `decide` failed for proposition
+2026-12-02T19:18:15.3359452Z   ternaryLog3 667799382246031360 = 37
+2026-12-02T19:18:15.3359753Z because its `Decidable` instance
+2026-12-02T19:18:15.3360215Z   instDecidableEqNat (ternaryLog3 667799382246031360) 37
+2026-12-02T19:18:15.3360556Z did not reduce to `isTrue` or `isFalse`.
+2026-12-02T19:18:15.3360724Z 
+2026-12-02T19:18:15.3361052Z After unfolding the instances `instDecidableEqNat` and `Nat.decEq`, reduction got stuck at the `Decidable` instance
+2026-12-02T19:18:15.3361581Z   match h : (ternaryLog3 667799382246031360).beq 37 with
+2026-12-02T19:18:15.3362052Z   | true => isTrue ⋯
+2026-12-02T19:18:15.3362341Z   | false => isFalse ⋯
+2026-12-02T19:18:15.5092683Z SUSTAIN_BUILD_FAILED_RC=1
+2026-12-02T19:18:15.5103978Z ##[error]Process completed with exit code 1.
+2026-12-02T19:18:15.5174084Z ##[group]Run actions/upload-artifact@v4
+2026-12-02T19:18:15.5174441Z with:
+2026-12-02T19:18:15.5174693Z   name: kernel406sustain-log
+2026-12-02T19:18:15.5174953Z   path: kernel406sustain.log
+2026-12-02T19:18:15.5175457Z   retention-days: 30
+2026-12-02T19:18:15.5175758Z   if-no-files-found: warn
+2026-12-02T19:18:15.5176039Z   compression-level: 6
+2026-12-02T19:18:15.5176275Z   overwrite: false
+2026-12-02T19:18:15.5176500Z   include-hidden-files: false
+2026-12-02T19:18:15.5176753Z ##[endgroup]
+2026-12-02T19:18:15.6488728Z (node:3043) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T19:18:15.6489322Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T19:18:15.6540124Z With the provided path, there will be 1 file uploaded
+2026-12-02T19:18:15.6541043Z Artifact name is valid!
+2026-12-02T19:18:15.6541479Z Root directory input is valid!
+2026-12-02T19:18:16.5364327Z Beginning upload of artifact content to blob storage
+2026-12-02T19:18:16.5501524Z (node:3043) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-02T19:18:16.8778876Z Uploaded bytes 1131
+2026-12-02T19:18:16.9674674Z Finished uploading artifact content to blob storage!
+2026-12-02T19:18:16.9675335Z SHA256 digest of uploaded artifact zip is 35abaacbee9ba30cb0a0655c98b651cd1c66693a4404c1faebd52d2f9b875c1c
+2026-12-02T19:18:16.9676088Z Finalizing artifact upload
+2026-12-02T19:18:18.0760896Z Artifact kernel406sustain-log.zip successfully finalized. Artifact ID 15643815693
+2026-12-02T19:18:18.0761738Z Artifact kernel406sustain-log has been successfully uploaded! Final size is 1131 bytes. Artifact ID is 15643815693
+2026-12-02T19:18:18.0766611Z Artifact download URL: https://github.com/ker07-dev/erdos-weak-problems/actions/runs/46947444985/artifacts/15643815693
+2026-12-02T19:18:18.0935780Z Post job cleanup.
+2026-12-02T19:18:18.1603405Z [command]/usr/bin/git version
+2026-12-02T19:18:18.1632300Z git version 2.56.1
+2026-12-02T19:18:18.1658078Z Temporarily overriding HOME='/home/runner/work/_temp/f096dbe3-ebcc-42b2-9af0-ed3f4b94f3db' before making global git config changes
+2026-12-02T19:18:18.1659173Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T19:18:18.1660108Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/erdos-weak-problems/erdos-weak-problems
+2026-12-02T19:18:18.1693465Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T19:18:18.1714357Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T19:18:18.1886488Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T19:18:18.1917067Z http.https://github.com/.extraheader
+2026-12-02T19:18:18.1931840Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T19:18:18.1936875Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T19:18:18.2128603Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T19:18:18.2153735Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T19:18:18.2458054Z Cleaning up orphan processes
+2026-12-02T19:18:18.2720710Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

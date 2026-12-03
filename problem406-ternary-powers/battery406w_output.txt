@@ -1,0 +1,67 @@
+[    0.0s] T1 — ENGINE CERTIFICATION (Method N vs P vs D + landmarks):
+  three-way grid (M=10..12 x t=4..12): OK
+  M=16 survivor row vs CI-certified T2: BYTE-EXACT
+  landmarks count(38,47)=1, count(44,48/50/52/56)=0: OK
+  t_max ladder 17..35 vs CI-certified T4: BYTE-EXACT
+  the monster re-extraction at (38,47): BYTE-EXACT (positions + value)
+
+[    1.1s] T2 — THE CAP-HOLD LAW (gap-11 hunts, EVERY window 2..50):
+[    1.1s] T3 — THE MONSTER UNIQUENESS (gap-10 hunts, w in 2..50\38):
+  w    count(w,w+9)   count(w,w+10)   [tier tail 36..50]
+  36         0             0
+  37         0             0
+  38         1             0
+  39         0             0
+  40         0             0
+  41         0             0
+  42         0             0
+  43         0             0
+  44         0             0
+  45         0             0
+  46         0             0
+  47         0             0
+  48         0             0
+  49         0             0
+  50         0             0
+  w=38 handled by the landmark receipt count(38,47)=1 (the monster).
+
+[   17.1s] T4 — THE THAW COHORT (every deep survivor, two-method):
+  count(38, 47) = 1
+  count(49, 47) = 4
+  count(49, 48) = 2
+  count(49, 49) = 0
+  count(50, 47) = 6
+  count(50, 48) = 3
+  count(50, 50) = 1
+  count(50, 51) = 0
+  the distinct witnesses:
+    V=113974425357213761536
+      v2r=47  tl3=42  gap=5  |W|=22  birth=43  TWO-METHOD: ALL GREEN
+    V=319545530582496748503040
+      v2r=47  tl3=49  gap=-2  |W|=26  birth=50  TWO-METHOD: ALL GREEN
+    V=355613138074937023528960
+      v2r=50  tl3=49  gap=1  |W|=26  birth=50  TWO-METHOD: ALL GREEN
+    V=80096575949254590201856
+      v2r=48  tl3=48  gap=0  |W|=26  birth=49  TWO-METHOD: ALL GREEN
+    V=667799382246031360
+      v2r=47  tl3=37  gap=10  |W|=22  birth=38  TWO-METHOD: ALL GREEN
+    V=84156863184354918006784
+      v2r=48  tl3=48  gap=0  |W|=22  birth=49  TWO-METHOD: ALL GREEN
+  t_max(49)=48 receipt: count(49,48)=2 > 0 and count(49,49)=0 (checked above)
+
+[   46.9s] T5 — THE HALVING+4 LAW on the tier survivor tables:
+  N(48, t) t=45..55:    5    2    2    0    0    0    0    0    0    0    0
+    HALVING+4 at M=48: HOLDS
+  N(50, t) t=44..60:   34   18    8    6    3    1    1    0    0    0    0    0    0    0    0    0    0
+    HALVING+4 at M=50: HOLDS
+
+=== BATTERY406W FINAL GATE ===
+  T1 engine certification: GREEN
+  T2 cap-hold (no gap-11 birth <= 50): GREEN
+  T3 monster uniqueness (no other gap-10 <= 50): GREEN
+  T4 thaw cohort (6 witnesses certified): GREEN
+  T5 halving+4 on tier tables: GREEN
+BATTERY406W100_ALL_GREEN
+THE CAP-WAVE LAW: gap sequence 3 -> 4 -> 10 STOPS at 10 through 3^50;
+the monster is the unique gap-10; the depth frontier THAWED (47 -> 48 -> 50, five new
+deep survivors, all gap in {-2,0,1,5}) — THE DEPTH-GAP DECOUPLING.

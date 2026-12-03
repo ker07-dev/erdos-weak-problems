@@ -39,3 +39,42 @@
    unbounded exclusion; (c) the k=2 unbounded gapped exclusion (the parity
    obstruction on the cross-multiplied identity).
 6. NEXT: CI verdict on Erdos289.lean (Kernel 64).
+
+---
+
+# T7 (Round-012 wave) — THE 2-ADIC TOWER CELL — LANDED
+
+The queue's named next cell ("P289 2-adic" / "P289 2-adic tower") struck on
+the certified cascade spine. Full writeup `TOWER289_COMPLETE_PROOF.md`;
+kernel `Erdos289Tower.lean` (namespace E289T, zero sorry, receipt constant
+`E289T_TOWER_GREEN` — the CI grep target for the next push); batteries
+`battery289tower.py` (fresh this round: `BATTERY289TOWER_ALL_GREEN`, 1.7 s)
++ `tower289_crosscheck.py` (independent second head:
+`TOWER289_CROSSCHECK_ALL_GREEN`); lane `SUBMISSION.md` minted (4-part law
+structure). THE 4-PART TOWER LAW, all unconditional in Lean:
+
+- PART A — THE D-TOWER: v₂(d_n) = v₂(n+1) (parity law → addition law →
+  DOUBLING LAW d_{2k+3} = 2·d_{k+1}·(3d_{k+1} − d_k), odd cofactor →
+  half-index descent; rungs d_{2^a−1} = 2^a·odd, decide rows a ≤ 4, python
+  band a ≤ 7).
+- PART B — THE M-TOWER: v₂(m_n) = v₂(n+1) + v₂(n+2) (split core as pure
+  valuation transfer; block champions of [m_n, m_n+1]).
+- PART C — THE CHAMPION LAWS: between-lemma → champion uniqueness → WINDOW
+  TOWER LAW v₂(inum) + v₂(champion) = v₂(iprod) → INTEGER LAW (Kürschák) →
+  THE k=1 KILL (UNCONDITIONAL, all bounds — the #289 k=1 lane is dead,
+  upgrading the M=240 engine census) → THE ODD-d WINDOW-TERMINAL KILL (every
+  odd d — including every even-indexed cascade node — dead for single-window
+  terminals).
+- PART D — THE TERMINAL VALUATION LAW (window terminal forces
+  v₂(inum) + v₂(d) = v₂(iprod), v₂(d) ≥ 1) + THE MULTI-BLOCK TIE/FILTER
+  LAWS (L1–L4; TERMINAL FILTER: total 1/d forces v₂(d) ≤ M*; at node d_n
+  the family must reach valuation depth v₂(n+1)) + THE CASCADE FAMILY
+  CHAMPION LAW (M*(k) = ⌊log₂(k+1)⌋; tie multiplicity 2 unless k+1 is a
+  power of 2; EQ rows exactly k = 1, 3, 7). Tie laws writeup-derived +
+  dual-certified (4000 random families + cascade profile); Lean
+  kernelization named follow-up.
+
+NEXT-ROUND PATHS: CI verdict on Erdos289Tower.lean (push the kernel step);
+the k=2 unbounded exclusion lane (Part C's template — the parity
+obstruction); terminal-war shapes under the 2-adic filter; kernelization of
+the multi-block tie laws.

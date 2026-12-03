@@ -1,3 +1,35 @@
+#306 STATUS — round-3 JUNCTURE COMPLETE (T10/W100), branch campaign.
+
+- LANDED (round 3, T10 — THE JUNCTURE CELL): Erdos306Juncture.lean — 1067
+  lines, namespace E306J, 214 theorems, receipt `E306J_JUNCTURE_GREEN` +
+  122 `#print axioms` lines, zero sorry (core Lean 4 + vendored Arsenal,
+  no local lake run per NO-OOM).
+- THE JUNCTURE VERDICT: 277 reduced cells 0 < m/n < 1, n <= 30, partition
+  EXACTLY 181 REPRESENTED + 96 IMPOSSIBLE + 0 OPEN — representable <=> n
+  squarefree at the sweep window (e306j_sweep_complete: valid board ∧
+  invalid board). Invalid side: the p-adic kill laws at P ∈ {2,3,5} for
+  ARBITRARY lists and term counts (no_rep_two/three/five_adic) + the 11
+  invalid boards (invalid_n4..n28, 96 kills) + 12 seed corollaries.
+- THE PARENT NO: quarter_kill_any — 1/4 is not representable at ANY term
+  count (unconditional counterexample under the fixed interpretation).
+- THE JUNCTURE SEPARATION: mass flip at window exactly 31 (mass_23/29/31
+  decide literals: 6166988769 < 6469693230, then 201097530280 >
+  200560490130); the <=31 unit cell exhaustively negative (2^11 complement
+  enumeration, dual MITM hash join).
+- ENGINES: juncture306.py (r2: J1-J3 + 128-cell board, 53 open) ->
+  strike306juncture.py (r3: three-mode closure — direct / decomposition /
+  general split, exhaustive MITM; 125s, rerun this round byte-identical;
+  STRIKE306_DONE, 0 open). Records: juncture306_results.json,
+  strike306_results.json, juncture306_complete.json (181 witnesses).
+- BATTERY: battery306juncture.py — 6 groups / 20 gates ALL GREEN (live
+  20.2s this round), marker BATTERY306JUNCTURE_ALL_GREEN.
+- WRITEUP: JUNCTURE306_W100.md (full derivation, complete tables, dual
+  receipts); SUBMISSION.md (4-part law structure).
+- FOLLOW-UPS (labeled): F1 p-adic law at arbitrary P >= 7; F2 general
+  sufficiency beyond n <= 30; F3 the unit cell beyond window <= 31 (mass
+  passes at 31, exact fails); F4 the bridge as a named kernel lemma; F5
+  the descriptive front beyond 0 < m/n < 1.
+
 #306 STATUS — round-1 kernel (W56-2), branch campaign.
 
 - LANDED: problem306-semiprime-egyptian/Erdos306.lean — 747 lines, namespace

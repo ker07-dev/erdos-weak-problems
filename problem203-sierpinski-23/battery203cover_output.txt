@@ -1,0 +1,38 @@
+[setup] SPF sieve to 1000000 (0s)
+
+=== T1  BANKED BACK-AGREEMENT + ORDER DUAL (Method B census) ===
+   banked palette203.txt rows: 1003
+   Method-B census of primes 5..300000: scanned 25995 primes, found 1003 with h<=4998 (3s)
+   PASS: Method-B census == banked 1003 rows EXACTLY (set equality; banked window census complete and dual-confirmed)
+   tier-2 rows on file: 1855
+   PASS: all 1855 tier-2 rows re-derived by Method B (0 mismatches)
+
+=== T2  BUDGET ARITHMETIC DUAL (Fraction vs cross-multiplied integer) ===
+   PASS: file-recomputed budget == engine exact budget (2.262850)
+   PASS: cross-multiplied encoding sum(D/h)/D == budget exactly (3813-bit integer sum, D 3812 bits)
+   PASS: TIER-2 PALETTE BUDGET 2.262850 >= 1 (exact 3813-bit numerator)
+   PASS: banked 1003-row budget reproduced exactly 2.144382 (THE_CORE 2.1444)
+   PASS: growth slices monotone: 2.248223 2.259981 2.262046 2.262850
+
+=== T3  THE SIX TORUS-TIER VERDICTS (kernel `bud` mirror) ===
+   PASS: L= 27720: n=42  bud= 29284 >= L  budget=7321/6930 = 1.056421
+   PASS: L= 55440: n=53  bud= 64473 >= L  budget=21491/18480 = 1.162933
+   PASS: L=110880: n=57  bud=130556 >= L  budget=32639/27720 = 1.177453
+   PASS: L=221760: n=60  bud=262157 >= L  budget=37451/31680 = 1.182165
+   PASS: L=360360: n=70  bud=410755 >= L  budget=82151/72072 = 1.139846
+   PASS: L=720720: n=84  bud=899700 >= L  budget=14995/12012 = 1.248335
+   PASS: all family members cross-checked against palette203_tier2.txt
+   PASS: append mono receipt: bud(banked41)=29281 <= bud(+[9240])=29284; budget 1.056313 + 1/9240 == 1.056421
+
+=== T4  SPOT-CHECKS (sympy, BFS closure, pow receipts, exclusion grid) ===
+   PASS: sympy.n_order agrees on 49 rows (40 random + 9 named)
+   PASS: Lemma A BFS closure == lcm(o2,o3) on all 366 family primes (13s)
+   PASS: q=18481: 2^9240 = 3^9240 = 1 mod q (h=9240 divides 9240)
+   PASS: q=53: 2^52 = 3^52 = 1 mod q (h=52 divides 52)
+   PASS: q=79: 2^78 = 3^78 = 1 mod q (h=78 divides 78)
+   PASS: q=6553: 2^117 = 3^117 = 1 mod q (h=117 divides 117)
+   PASS: q=316201: 2^1860 = 3^1860 = 1 mod q (h=1860 divides 1860)
+   PASS: gem order receipts (q=5,13,23,47,431) — least positive exponents agree with the Lean kernel gem theorems
+   PASS: exclusion spot grid — 300 random primes outside the palette all have h > 9996
+
+BATTERY203COVER_ALL_GREEN  (13s; sections T1-T4 all dual-passed)

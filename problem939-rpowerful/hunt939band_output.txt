@@ -1,0 +1,237 @@
+hunt939band start (phases ['CAL', 'R3CAL', 'BOX']); python 3.12.16
+=== PHASE CAL: validation battery ===
+[A] gen4(1e4) == K60 Lean census row (excl. 1): True
+[A] gen4_alt(1e6) == gen4(1e6): True (116 values)
+[A] brute trial-division census at 2e6 == gen4(2e6): True (146 values)
+[A] 2-adic class identity A4(1e13) = Aodd + sum_g (1 + Aodd(1e13/2^g)): True (|L|=11653, odd=3086, class-sum=8567)
+[brute] all-lane (a<b) box <= 1e+07: |L|=235, sum-hits 213
+[brute]   625 + 50000 = 50625  lane=EO gcd=625
+[brute]   1296 + 2592 = 3888  lane=EE gcd=1296
+[brute]   1296 + 3888 = 5184  lane=EE gcd=1296
+[brute]   1296 + 10368 = 11664  lane=EE gcd=1296
+[brute]   2592 + 5184 = 7776  lane=EE gcd=2592
+[brute]   2592 + 7776 = 10368  lane=EE gcd=2592
+[brute]   2592 + 20736 = 23328  lane=EE gcd=2592
+[brute]   3125 + 250000 = 253125  lane=EO gcd=3125
+[brute] coprime among them: 0
+[A] bucketed lanes == brute (EO+OO mixed/odd sum-hits) at 1e7: True (25 vs 25)
+[brute] all-lane (a<b) box <= 1e+10: |L|=1741, sum-hits 3599
+[brute] sum-hits c in [1e8, 1e9): 939  by-lane {'EE': 826, 'EO': 63, 'OO': 50}
+[brute] sum-hits c in [1e9, 1e10): 2101  by-lane {'EE': 1889, 'EO': 121, 'OO': 91}
+[brute]   625 + 50000 = 50625  lane=EO gcd=625
+[brute]   1296 + 2592 = 3888  lane=EE gcd=1296
+[brute]   1296 + 3888 = 5184  lane=EE gcd=1296
+[brute]   1296 + 10368 = 11664  lane=EE gcd=1296
+[brute]   2592 + 5184 = 7776  lane=EE gcd=2592
+[brute]   2592 + 7776 = 10368  lane=EE gcd=2592
+[brute]   2592 + 20736 = 23328  lane=EE gcd=2592
+[brute]   3125 + 250000 = 253125  lane=EO gcd=3125
+[brute] coprime among them: 0
+[A] G_4 = prod_p (1 + p^-5/4 + p^-3/2 + p^-7/4) ~ 9.7119 (primes to 1e5 + integral tail)
+[A] CAL done (2.4s)
+=== R3CAL: r=3 box c <= 1e+09: |L|=3720 (E=2562, O=1159) ===
+[R3] 3-powerful mod-8 buckets: 1:325 3:291 5:274 7:269
+[R3] EO=168292 OO=145884 checks; sum-hits 2037
+[R3]   sum-hit: 216 + 27 = 243  gcd=27
+[R3]   sum-hit: 648 + 81 = 729  gcd=81
+[R3]   sum-hit: 10000 + 125 = 10125  gcd=125
+[R3]   sum-hit: 1944 + 243 = 2187  gcd=243
+[R3]   sum-hit: 50000 + 625 = 50625  gcd=625
+[R3]   sum-hit: 5832 + 729 = 6561  gcd=729
+[R3]   sum-hit: 17496 + 2187 = 19683  gcd=2187
+[R3]   sum-hit: 250000 + 3125 = 253125  gcd=3125
+[R3]   sum-hit: 27000 + 3375 = 30375  gcd=3375
+[R3]   sum-hit: 81000 + 3375 = 84375  gcd=3375
+[R3]   sum-hit: 270000 + 3375 = 273375  gcd=3375
+[R3]   sum-hit: 8100000 + 3375 = 8103375  gcd=3375
+[R3]   sum-hit: 78608 + 4913 = 83521  gcd=4913
+[R3]   sum-hit: 52488 + 6561 = 59049  gcd=6561
+[R3]   sum-hit: 3511808 + 6859 = 3518667  gcd=6859
+[R3]   sum-hit: 864 + 9261 = 10125  gcd=27
+[R3]   sum-hit: 74088 + 9261 = 83349  gcd=9261
+[R3]   sum-hit: 444528 + 9261 = 453789  gcd=9261
+[R3]   sum-hit: 81000 + 10125 = 91125  gcd=10125
+[R3]   sum-hit: 243000 + 10125 = 253125  gcd=10125
+[R3] coprime triples found: 1
+[R3] CALIBRATION TARGET 271^3 + 2^3*3^5*73^3 = 919^3: 19902511 + 756249048 = 776151559  found=True
+[R3] *** WITNESS (756249048, 19902511, 776151559) ***
+  VERIFY[R3CAL] a=756249048 b=19902511 c=776151559
+    M1 (sympy): a={2: 3, 3: 5, 73: 3} b={271: 3} c={919: 3}
+    M2 (trial div to n^(1/4)): a={2: 3, 3: 5, 73: 3} b={271: 3} c={919: 3}  agree=True
+    a+b==c:True  m1:True m2:True  pairwise-coprime:True
+    *** WITNESS R3CAL VERIFIED ***
+[R3] r3cal done (0.1s)
+=== BOX[15]: TRUE box c <= 1e15: |L|=40048 (E=29645 even, O=10404 odd incl. 1) ===
+[B15] odd mod-16 buckets: 1:3589 3:1291 5:890 7:810 9:1453 11:1042 13:758 15:571
+[B15] EO heartbeat 0/10404 (0s)
+[B15] EO lane: 10041488 (o,c) pair-checks; sum-hits so far 9634
+[B15] OO heartbeat 0/10404 (0s)
+[B15] OO lane: 4709819 (a,b) pair-checks; total sum-hits 16351
+[B15] sum-hit census: 16351 total; 0 COPRIME (witnesses); 16351 rejected (gcd > 1). First 12:
+[B15]   sum-hit: 50000 + 625 = 50625  (gcd = 625)
+[B15]   sum-hit: 250000 + 3125 = 253125  (gcd = 3125)
+[B15]   sum-hit: 1250000 + 15625 = 1265625  (gcd = 15625)
+[B15]   sum-hit: 4050000 + 50625 = 4100625  (gcd = 50625)
+[B15]   sum-hit: 121500000 + 50625 = 121550625  (gcd = 50625)
+[B15]   sum-hit: 6250000 + 78125 = 6328125  (gcd = 78125)
+[B15]   sum-hit: 1336336 + 83521 = 1419857  (gcd = 83521)
+[B15]   sum-hit: 76832 + 117649 = 194481  (gcd = 2401)
+[B15]   sum-hit: 12150000 + 151875 = 12301875  (gcd = 151875)
+[B15]   sum-hit: 364500000 + 151875 = 364651875  (gcd = 151875)
+[B15]   sum-hit: 9335088 + 194481 = 9529569  (gcd = 194481)
+[B15]   sum-hit: 20250000 + 253125 = 20503125  (gcd = 253125)
+[B15] bracket: largest 4-powerful <= 1e15 = 1000000000000000; smallest above = 1000096704617472
+[ckpt] BAND939 TIER 15: LIMIT=1e15 |L|=40048 E=29645 O=10404 EO_checks=10041488 OO_checks=4709819 sumhits=16351 coprime_witnesses=0 bracket=[1000000000000000,1000096704617472] t=1.9s
+=== BOX[16]: TRUE box c <= 1e16: |L|=73698 (E=54720 even, O=18979 odd incl. 1) ===
+[B16] odd mod-16 buckets: 1:6450 3:2361 5:1647 7:1487 9:2653 11:1912 13:1399 15:1070
+[B16] EO heartbeat 0/18979 (0s)
+[B16] EO lane: 32938937 (o,c) pair-checks; sum-hits so far 19226
+[B16] OO heartbeat 0/18979 (0s)
+[B16] OO lane: 15921934 (a,b) pair-checks; total sum-hits 32544
+[B16] sum-hit census: 32544 total; 0 COPRIME (witnesses); 32544 rejected (gcd > 1). First 12:
+[B16]   sum-hit: 50000 + 625 = 50625  (gcd = 625)
+[B16]   sum-hit: 250000 + 3125 = 253125  (gcd = 3125)
+[B16]   sum-hit: 1250000 + 15625 = 1265625  (gcd = 15625)
+[B16]   sum-hit: 4050000 + 50625 = 4100625  (gcd = 50625)
+[B16]   sum-hit: 121500000 + 50625 = 121550625  (gcd = 50625)
+[B16]   sum-hit: 6250000 + 78125 = 6328125  (gcd = 78125)
+[B16]   sum-hit: 1336336 + 83521 = 1419857  (gcd = 83521)
+[B16]   sum-hit: 76832 + 117649 = 194481  (gcd = 2401)
+[B16]   sum-hit: 12150000 + 151875 = 12301875  (gcd = 151875)
+[B16]   sum-hit: 364500000 + 151875 = 364651875  (gcd = 151875)
+[B16]   sum-hit: 9335088 + 194481 = 9529569  (gcd = 194481)
+[B16]   sum-hit: 20250000 + 253125 = 20503125  (gcd = 253125)
+[B16] bracket: largest 4-powerful <= 1e16 = 10000000000000000; smallest above = 10000168186414464
+[ckpt] BAND939 TIER 16: LIMIT=1e16 |L|=73698 E=54720 O=18979 EO_checks=32938937 OO_checks=15921934 sumhits=32544 coprime_witnesses=0 bracket=[10000000000000000,10000168186414464] t=7.2s
+hunt939band total 11.6s
+hunt939band start (phases ['BOX']); python 3.12.16
+=== BOX[17]: TRUE box c <= 1e17: |L|=135058 (E=100537 even, O=34522 odd incl. 1) ===
+[B17] odd mod-16 buckets: 1:11573 3:4297 5:3013 7:2740 9:4824 11:3503 13:2585 15:1987
+[B17] EO heartbeat 0/34522 (0s)
+[B17] EO heartbeat 20000/34522 (14s)
+[B17] EO lane: 107561082 (o,c) pair-checks; sum-hits so far 38257
+[B17] OO heartbeat 0/34522 (0s)
+[B17] OO heartbeat 20000/34522 (7s)
+[B17] OO lane: 53293760 (a,b) pair-checks; total sum-hits 64433
+[B17] sum-hit census: 64433 total; 0 COPRIME (witnesses); 64433 rejected (gcd > 1). First 12:
+[B17]   sum-hit: 50000 + 625 = 50625  (gcd = 625)
+[B17]   sum-hit: 250000 + 3125 = 253125  (gcd = 3125)
+[B17]   sum-hit: 1250000 + 15625 = 1265625  (gcd = 15625)
+[B17]   sum-hit: 4050000 + 50625 = 4100625  (gcd = 50625)
+[B17]   sum-hit: 121500000 + 50625 = 121550625  (gcd = 50625)
+[B17]   sum-hit: 6250000 + 78125 = 6328125  (gcd = 78125)
+[B17]   sum-hit: 1336336 + 83521 = 1419857  (gcd = 83521)
+[B17]   sum-hit: 76832 + 117649 = 194481  (gcd = 2401)
+[B17]   sum-hit: 12150000 + 151875 = 12301875  (gcd = 151875)
+[B17]   sum-hit: 364500000 + 151875 = 364651875  (gcd = 151875)
+[B17]   sum-hit: 9335088 + 194481 = 9529569  (gcd = 194481)
+[B17]   sum-hit: 20250000 + 253125 = 20503125  (gcd = 253125)
+[B17] bracket: largest 4-powerful <= 1e17 = 100000000000000000; smallest above = 100003579087230625
+[ckpt] BAND939 TIER 17: LIMIT=1e17 |L|=135058 E=100537 O=34522 EO_checks=107561082 OO_checks=53293760 sumhits=64433 coprime_witnesses=0 bracket=[100000000000000000,100003579087230625] t=26.7s
+=== BOX[18]: TRUE box c <= 1e18: |L|=246652 (E=184012 even, O=62641 odd incl. 1) ===
+[B18] odd mod-16 buckets: 1:20755 3:7798 5:5510 7:5016 9:8727 11:6402 13:4746 15:3687
+[B18] EO heartbeat 0/62641 (0s)
+[B18] EO heartbeat 20000/62641 (25s)
+[B18] EO heartbeat 40000/62641 (41s)
+[B18] EO heartbeat 60000/62641 (48s)
+[B18] EO lane: 350150581 (o,c) pair-checks; sum-hits so far 75442
+[B18] OO heartbeat 0/62641 (0s)
+[B18] OO heartbeat 20000/62641 (15s)
+[B18] OO heartbeat 40000/62641 (23s)
+[B18] OO heartbeat 60000/62641 (25s)
+[B18] OO lane: 177488943 (a,b) pair-checks; total sum-hits 126511
+[B18] sum-hit census: 126511 total; 0 COPRIME (witnesses); 126511 rejected (gcd > 1). First 12:
+[B18]   sum-hit: 50000 + 625 = 50625  (gcd = 625)
+[B18]   sum-hit: 250000 + 3125 = 253125  (gcd = 3125)
+[B18]   sum-hit: 1250000 + 15625 = 1265625  (gcd = 15625)
+[B18]   sum-hit: 4050000 + 50625 = 4100625  (gcd = 50625)
+[B18]   sum-hit: 121500000 + 50625 = 121550625  (gcd = 50625)
+[B18]   sum-hit: 6250000 + 78125 = 6328125  (gcd = 78125)
+[B18]   sum-hit: 1336336 + 83521 = 1419857  (gcd = 83521)
+[B18]   sum-hit: 76832 + 117649 = 194481  (gcd = 2401)
+[B18]   sum-hit: 12150000 + 151875 = 12301875  (gcd = 151875)
+[B18]   sum-hit: 364500000 + 151875 = 364651875  (gcd = 151875)
+[B18]   sum-hit: 9335088 + 194481 = 9529569  (gcd = 194481)
+[B18]   sum-hit: 20250000 + 253125 = 20503125  (gcd = 253125)
+[B18] bracket: largest 4-powerful <= 1e18 = 1000000000000000000; smallest above = 1000028258199628641
+[ckpt] BAND939 TIER 18: LIMIT=1e18 |L|=246652 E=184012 O=62641 EO_checks=350150581 OO_checks=177488943 sumhits=126511 coprime_witnesses=0 bracket=[1000000000000000000,1000028258199628641] t=75.0s
+hunt939band total 101.7s
+hunt939band start (phases ['BOX', 'CEN']); python 3.12.16
+=== BOX[19]: TRUE box c <= 1e19: |L|=449087 (E=335682 even, O=113406 odd incl. 1) ===
+[B19] odd mod-16 buckets: 1:37173 3:14126 5:10053 7:9174 9:15809 11:11612 13:8671 15:6788
+[B19] EO heartbeat 0/113406 (0s)
+[B19] EO heartbeat 20000/113406 (65s)
+[B19] EO heartbeat 40000/113406 (128s)
+[B19] EO heartbeat 60000/113406 (180s)
+[B19] EO heartbeat 80000/113406 (214s)
+[B19] EO heartbeat 100000/113406 (238s)
+[B19] EO lane: 1136256847 (o,c) pair-checks; sum-hits so far 147264
+[B19] OO heartbeat 0/113406 (0s)
+[B19] OO heartbeat 20000/113406 (53s)
+[B19] OO heartbeat 40000/113406 (95s)
+[B19] OO heartbeat 60000/113406 (118s)
+[B19] OO heartbeat 80000/113406 (128s)
+[B19] OO heartbeat 100000/113406 (131s)
+[B19] OO lane: 587176776 (a,b) pair-checks; total sum-hits 246243
+[B19] sum-hit census: 246243 total; 0 COPRIME (witnesses); 246243 rejected (gcd > 1). First 12:
+[B19]   sum-hit: 50000 + 625 = 50625  (gcd = 625)
+[B19]   sum-hit: 250000 + 3125 = 253125  (gcd = 3125)
+[B19]   sum-hit: 1250000 + 15625 = 1265625  (gcd = 15625)
+[B19]   sum-hit: 4050000 + 50625 = 4100625  (gcd = 50625)
+[B19]   sum-hit: 121500000 + 50625 = 121550625  (gcd = 50625)
+[B19]   sum-hit: 6250000 + 78125 = 6328125  (gcd = 78125)
+[B19]   sum-hit: 1336336 + 83521 = 1419857  (gcd = 83521)
+[B19]   sum-hit: 76832 + 117649 = 194481  (gcd = 2401)
+[B19]   sum-hit: 12150000 + 151875 = 12301875  (gcd = 151875)
+[B19]   sum-hit: 364500000 + 151875 = 364651875  (gcd = 151875)
+[B19]   sum-hit: 9335088 + 194481 = 9529569  (gcd = 194481)
+[B19]   sum-hit: 20250000 + 253125 = 20503125  (gcd = 253125)
+[B19] bracket: largest 4-powerful <= 1e19 = 10000000000000000000; smallest above = 10000016183478687961
+[ckpt] BAND939 TIER 19: LIMIT=1e19 |L|=449087 E=335682 O=113406 EO_checks=1136256847 OO_checks=587176776 sumhits=246243 coprime_witnesses=0 bracket=[10000000000000000000,10000016183478687961] t=378.5s
+[CEN] 4-powerful <= 1e13: 11653  (gen4_alt agrees: True; W62 back-agreement: True) (0.1s)
+[CEN] 4-powerful <= 1e15: 40048  (gen4_alt agrees: True; W62 back-agreement: True) (0.2s)
+[CEN] 4-powerful <= 1e16: 73698  (gen4_alt agrees: True; W62 back-agreement: True) (0.5s)
+[CEN] 4-powerful <= 1e17: 135058  (gen4_alt agrees: None; W62 back-agreement: True) (0.3s)
+[CEN] 4-powerful <= 1e18: 246652  (gen4_alt agrees: None; W62 back-agreement: True) (0.5s)
+[CEN] 4-powerful <= 1e19: 449087  (gen4_alt agrees: None; W62 back-agreement: True) (1.1s)
+[CEN] 4-powerful <= 1e20 (count-only): 815513
+hunt939band total 382.5s
+hunt939band start (phases ['CEN2', 'BOX']); python 3.12.16
+=== BOX[16]: TRUE box c <= 1e16: |L|=73698 (E=54720 even, O=18979 odd incl. 1) ===
+[B16] odd mod-16 buckets: 1:6450 3:2361 5:1647 7:1487 9:2653 11:1912 13:1399 15:1070
+[B16] EO heartbeat 0/18979 (0s)
+[B16] EO lane: 32938937 (o,c) pair-checks; sum-hits so far 19226
+[B16] OO heartbeat 0/18979 (0s)
+[B16] OO lane: 15921934 (a,b) pair-checks; total sum-hits 32544
+[B16] sum-hit census: 32544 total; 0 COPRIME (witnesses); 32544 rejected (gcd > 1). First 12:
+[B16]   sum-hit: 50000 + 625 = 50625  (gcd = 625)
+[B16]   sum-hit: 250000 + 3125 = 253125  (gcd = 3125)
+[B16]   sum-hit: 1250000 + 15625 = 1265625  (gcd = 15625)
+[B16]   sum-hit: 4050000 + 50625 = 4100625  (gcd = 50625)
+[B16]   sum-hit: 121500000 + 50625 = 121550625  (gcd = 50625)
+[B16]   sum-hit: 6250000 + 78125 = 6328125  (gcd = 78125)
+[B16]   sum-hit: 1336336 + 83521 = 1419857  (gcd = 83521)
+[B16]   sum-hit: 76832 + 117649 = 194481  (gcd = 2401)
+[B16]   sum-hit: 12150000 + 151875 = 12301875  (gcd = 151875)
+[B16]   sum-hit: 364500000 + 151875 = 364651875  (gcd = 151875)
+[B16]   sum-hit: 9335088 + 194481 = 9529569  (gcd = 194481)
+[B16]   sum-hit: 20250000 + 253125 = 20503125  (gcd = 253125)
+[B16] bracket: largest 4-powerful <= 1e16 = 10000000000000000; smallest above = 10000168186414464
+[ckpt] BAND939 TIER 16: LIMIT=1e16 |L|=73698 E=54720 O=18979 EO_checks=32938937 OO_checks=15921934 sumhits=32544 coprime_witnesses=0 bracket=[10000000000000000,10000168186414464] t=2.7s
+[CEN2] 4-powerful <= 1e19: 449087  dual gen4==gen4_alt: True (1.4s)
+[CEN2] 4-powerful <= 1e20: 815513  dual gen4==gen4_alt: True (2.6s)
+[CEN2] 4-powerful <= 1e21: 1477440  dual gen4==gen4_alt: True (4.9s)
+[CEN2] 4-powerful <= 1e22 (count-only frontier): 2671045  (1.5s)
+[CEN2] 4-powerful <= 1e23 (count-only frontier): 4820168  (2.7s)
+[CEN2] effective constant trend A4(1e{k})/10^(k/4) (density law calibration; target G_4 ~ 9.712):
+[CEN2]   k=13: A4=11653  A4/10^(k/4) = 6.5530
+[CEN2]   k=15: A4=40048  A4/10^(k/4) = 7.1217
+[CEN2]   k=16: A4=73698  A4/10^(k/4) = 7.3698
+[CEN2]   k=17: A4=135058  A4/10^(k/4) = 7.5949
+[CEN2]   k=18: A4=246652  A4/10^(k/4) = 7.7998
+[CEN2]   k=19: A4=449087  A4/10^(k/4) = 7.9860
+[CEN2]   k=20: A4=815513  A4/10^(k/4) = 8.1551
+[CEN2]   k=21: A4=1477440  A4/10^(k/4) = 8.3083
+[CEN2]   k=22: A4=2671045  A4/10^(k/4) = 8.4466
+[CEN2]   k=23: A4=4820168  A4/10^(k/4) = 8.5716
+hunt939band total 16.1s

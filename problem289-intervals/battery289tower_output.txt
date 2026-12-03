@@ -1,0 +1,12 @@
+=== battery289tower.py — THE P289 2-ADIC TOWER battery ===
+[1] cascade back-agreement + 4 laws n<=39: GREEN
+[2] D-TOWER v2(d_n)=v2(n+1) n<=39: A=True B=True | DOUBLING k<=20: True | parity: True
+[3] M-TOWER v2(m_n)=v2(n+1)+v2(n+2) n<=39: A=True B=True (+ split-core transfer + block parity)
+[4] WINDOW LAW band a<=200, len<=12: Fraction=True raw=True
+[5a] k=1 KILL band (a<=400, len 2..10): hits=0 (0 required)
+[5b] ODD-d KILL band (odd d<=61 + 35 + 1189; a<=2000, len 2..8): hits=0 (0 required)
+[5c] CHAMPION-UNIQUENESS band (a<=100, len<=16): violations=0 (0 required)
+[6] RUNGS (n=2^a-1, a=1..5): [(1, 6, 1), (2, 204, 2), (3, 235416, 3), (4, 313506783024, 4), (5, 555992422174934068969056, 5)]
+    d_15 = 16*19594173939 (odd part odd) | d_31/2^5 odd | m_14 = 16*8116172589 | m_15 v2=4: True
+elapsed: 1.7s
+BATTERY289TOWER_ALL_GREEN

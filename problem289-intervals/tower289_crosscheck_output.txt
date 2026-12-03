@@ -1,0 +1,9 @@
+[X1] D-TOWER n<=200: True
+[X2] M-TOWER n<=200: True
+[X3] DOUBLING k<=60 (both forms): True
+[X4] WINDOW LAW 3000 random windows (a<=5000, len<=40): reduced=True raw=True agree=True
+[X5] FAMILY TIE LAWS 4000 random families: L1=True L2(unique)=True L3=True L4(filter)=True (tied-at-M* families seen: 508)
+[X6] RUNGS d_(2^a-1) a=1..7 + m-side: True
+[X7] CASCADE BLOCK CHAMPIONS n<=60: True | family champion (M*, index, multiplicity) k=5/7/9: (2, 2, 2), (3, 6, 1), (3, 6, 2)
+
+TOWER289_CROSSCHECK_ALL_GREEN

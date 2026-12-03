@@ -1,0 +1,5 @@
+new denominators certified: [58, 62, 74, 87, 93, 111, 145, 155, 185, 203, 217, 259, 319, 341, 377, 403, 407, 437, 481, 493, 527, 551, 589, 629, 667, 703, 713, 851, 899, 1073, 1147]
+new primes certified: [29, 31, 37]
+valid groups: 18 (181 cells); invalid groups: 11 (96 cells)
+kernel: 1067 lines, 67 new theorems
+GEN306SWEEP_DONE

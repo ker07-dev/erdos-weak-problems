@@ -1,0 +1,42 @@
+[    0.0s] W100 WITNESS EXTRACTION — the depth-thaw cohort at the tier
+
+[    0.0s] SELF-TEST — the monster at (38, 47) must re-derive byte-exact:
+[    0.1s] window 38: depth 47: 1 pair(s) (count check: 1)
+  monster re-derivation: BYTE-EXACT
+  V = 667799382246031360 (CI value 667799382246031360) MATCH
+
+[    0.2s] THE THAW COHORT — all deep survivors (v2r >= 47):
+  window 49 (t=47, 48):
+[    4.2s] window 49: depth 47: 4 pair(s) (count check: 4)
+[   11.4s] window 49: depth 48: 2 pair(s) (count check: 2)
+  window 50 (t=47, 48, 50, 51 — the 51 confirms t_max=50):
+[   28.8s] window 50: depth 47: 6 pair(s) (count check: 6)
+[   40.4s] window 50: depth 48: 3 pair(s) (count check: 3)
+[   50.8s] window 50: depth 50: 1 pair(s) (count check: 1)
+[   61.9s] window 50: depth 51: 0 pair(s) (count check: 0)
+
+[   85.7s] CERTIFICATION of every distinct witness:
+  THAW01: V=113974425357213761536
+    v2r=47 (loop==bits OK)  maxpos=42  tl3=42  gap=5  |W|=22  birth window=43
+    TWO-METHOD WITNESS LAW: ALL GREEN
+  THAW02: V=319545530582496748503040
+    v2r=47 (loop==bits OK)  maxpos=49  tl3=49  gap=-2  |W|=26  birth window=50
+    TWO-METHOD WITNESS LAW: ALL GREEN
+  THAW03: V=355613138074937023528960
+    v2r=50 (loop==bits OK)  maxpos=49  tl3=49  gap=1  |W|=26  birth window=50
+    TWO-METHOD WITNESS LAW: ALL GREEN
+  THAW04: V=80096575949254590201856
+    v2r=48 (loop==bits OK)  maxpos=48  tl3=48  gap=0  |W|=26  birth window=49
+    TWO-METHOD WITNESS LAW: ALL GREEN
+  THAW05: V=667799382246031360
+    v2r=47 (loop==bits OK)  maxpos=37  tl3=37  gap=10  |W|=22  birth window=38
+    TWO-METHOD WITNESS LAW: ALL GREEN
+  THAW06: V=84156863184354918006784
+    v2r=48 (loop==bits OK)  maxpos=48  tl3=48  gap=0  |W|=22  birth window=49
+    TWO-METHOD WITNESS LAW: ALL GREEN
+
+[   85.7s] THE TIER CLASSIFICATION:
+  distinct gaps among the deep cohort: [-2, 0, 1, 5, 10]
+  monster gap 10 present: True
+  max gap in cohort: 10
+  all certified: YES

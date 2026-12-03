@@ -227,3 +227,44 @@ theorem rung_nesting (V t : Nat) (h : 2 ^ (t + 1) ∣ V) : 2 ^ t ∣ V := by
   exact ⟨2 * k, by rw [hk]; ring⟩
 
 end SustainLaw406
+
+/-! ## §7 THE RECEIPTS (the S098 CI gate's own cure — W100, T6 / ROUND-012).
+
+The `kernel-406sustain` job greps the compile log for
+`'SustainLaw406.${SYM}' depends on axioms` over the 14 symbols below
+(runs 46957078976 @ abea1db and 46970230299 @ 3155617 both died on
+`SUSTAIN_RECEIPT_MISSING: witness256` with an otherwise CLEAN compile and
+an ALL-GREEN battery — see `CI_RECEIPTS_W100.md`).  The file as pushed
+emitted zero `#print axioms` lines; this block emits exactly the 14
+receipts the gate requires.  Pure `#print` commands — zero sorry, zero
+new theorems, the compile surface is unchanged. -/
+
+#check SustainLaw406.witness256
+#check SustainLaw406.gap256
+#check SustainLaw406.witness_star4
+#check SustainLaw406.gap_star4
+#check SustainLaw406.v2r_two_pow
+#check SustainLaw406.v2r_four_pow
+#check SustainLaw406.star4_not_rider
+#check SustainLaw406.witness_monster
+#check SustainLaw406.gap_monster
+#check SustainLaw406.monster_not_rider
+#check SustainLaw406.cap_floor_ten
+#check SustainLaw406.cap_three_refuted
+#check SustainLaw406.deep_witness_gap_four
+#check SustainLaw406.rung_nesting
+
+#print axioms SustainLaw406.witness256
+#print axioms SustainLaw406.gap256
+#print axioms SustainLaw406.witness_star4
+#print axioms SustainLaw406.gap_star4
+#print axioms SustainLaw406.v2r_two_pow
+#print axioms SustainLaw406.v2r_four_pow
+#print axioms SustainLaw406.star4_not_rider
+#print axioms SustainLaw406.witness_monster
+#print axioms SustainLaw406.gap_monster
+#print axioms SustainLaw406.monster_not_rider
+#print axioms SustainLaw406.cap_floor_ten
+#print axioms SustainLaw406.cap_three_refuted
+#print axioms SustainLaw406.deep_witness_gap_four
+#print axioms SustainLaw406.rung_nesting
