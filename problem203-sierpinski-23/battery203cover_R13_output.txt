@@ -1,0 +1,67 @@
+==============================================================================
+R13-I BATTERY 203-COVER  (Erdos #203 S043, covering-system front)
+Problem (verbatim, engine203_tree.py): find m, (m,6)=1, with
+2^k 3^l m + 1 composite for ALL k,l >= 0.
+==============================================================================
+
+[S1] palette pal_dlog_full.json: 1004 entries [q,h,U,V,o2,o3]
+[S1] verified prime + ord2/ord3/h=lcm + (U,V) necessary conditions: 1004/1004
+[S1] full-palette budget sum(1/h) = 2.1449 (exact 32611158215120653951835137870623337962055676472743226174324484891652907164329111860529488385185771258082435092060449339778907057823520337445095435816680538948286976842001669816970127812222803685751782261308621387951382409188381309860649215786264008524481953791815583418353666340007900944318255506560266973784088641392094572386827085631533268387968415596066653011071933018127037220391015775781769370971495830766963551329724179393107399298523781499555907550412811410024527313847387996649686996078775227630354020990777150626481274665254676792326653326437406385897705619061170109832643969166652614628175839431019772631857/15203907665653990039603835089334507840845545342360349249170989393198030162710616250767908934301635492736407868301078705247608356006565060862525472163036628449467603369161500759845265493523036368755814145532256925370532025561670901149695464044472507509889098053206888640372249880087794893424584729602040261512472476744029299523260131849743860078817207890069769835875643837416298451105178391587293354093195260862784666191758262551765345110813420209799284279051735096347334004635134538165039703008343045619450657136608174106702857203763103036370781675764591600019570149630808086505997867125536850313457974652874445836800)
+
+[S2] TIER TABLE (palette = primes usable at torus N, i.e. o2|N and o3|N):
+  N=   720: palette=  15  budget B(N)=0.8903 dead(<1)
+  N=  1440: palette=  16  budget B(N)=0.9007 dead(<1)
+  N=  2880: palette=  17  budget B(N)=0.9024 dead(<1)
+  N=  5040: palette=  31  budget B(N)=1.0214 ALIVE(>=1)
+  N= 10080: palette=  32  budget B(N)=1.0318 ALIVE(>=1)
+  N= 11088: palette=  27  budget B(N)=0.9202 dead(<1)
+  N= 27720: palette=  41  budget B(N)=1.0563 ALIVE(>=1)
+  N= 55440: palette=  52  budget B(N)=1.1628 ALIVE(>=1)
+[S2] MONOTONE TIER LAW N|N' => B(N)<=B(N') : verified along full chain = True
+[S2] alive tiers (B>=1) on this 1004-prime palette: [5040, 10080, 27720, 55440]
+
+[S3] GREEDY LP-GUIDED EXACT-COVER ASSAULT at tier N=5040 (marginal histogram over all cosets per prime = exact LP guidance)
+[S3] greedy family: 31 primes, budget 1.0214
+    q=     5 h=   4 coset c=   0 marginal=6350400
+    q=     7 h=   6 coset c=   0 marginal=3175200
+    q=    11 h=  10 coset c=   0 marginal=1693440
+    q=    13 h=  12 coset c=   1 marginal=1234800
+    q=    17 h=  16 coset c=   3 marginal=1031940
+    q=    19 h=  18 coset c=   1 marginal=964320
+    q=    29 h=  28 coset c=   1 marginal=500640
+    q=    31 h=  30 coset c=   1 marginal=394548
+    q=    71 h=  35 coset c=   1 marginal=294312
+    q=    37 h=  36 coset c=   7 marginal=385696
+    q=    73 h=  36 coset c=   9 marginal=334608
+    q=    41 h=  40 coset c=  23 marginal=338688
+[S3] RESULT tier 5040: covered = 18181868 / 25401600, covered fraction = 0.715776, residual (uncovered) = 7219732 (28.42%)
+
+[S6] T1 COSET-LATTICE LAW check at N=5040: every coset of every palette
+     prime has EXACTLY N^2/h cells (fiber of (k,l)->Uk+Vl mod h is uniform)
+[S6] fiber equality verified for all 31 tier-5040 palette primes = True
+
+[S4] state27720all: 35 primes, budget 1.0539, torus-usable: True []
+[S4] M1-EXACT state27720all @N=27720: n=35 covered=549604092 residual=218794308 (28.47% uncovered)  t=8.5s
+[S4] banked bestres = 218794308  -> MATCH — conventions certified
+[S4] state55440: 52 primes, budget 1.1628, torus-usable: True []
+[S4] M1-EXACT state55440 @N=55440: n=52 covered=2193241169 residual=880352431 (28.64% uncovered)  t=12.2s
+
+[S5] M2 DIRECT INTEGER METHOD (construct m by CRT; test 2^k 3^l m + 1 = 0 mod q
+     by direct modular exponentiation — fully independent of M1's lattice path)
+[S5] state27720all: CRT witness class constructed, (m,6)=1, m has 76 digits, m > max q: True
+[S5] state27720all: M2 Monte-Carlo (SAMP=200000) coverage est = 0.715725 (+/- 0.00303 at 3 sigma)  t=12.4s
+[S5] DUAL-METHOD VERDICT @27720: M1 exact = 0.715259, M2 est = 0.715725, agreement = True
+[S5] state55440: CRT witness class constructed, (m,6)=1, m has 131 digits, m > max q: True
+[S5] state55440: M2 Monte-Carlo (SAMP=200000) coverage est = 0.716125 (+/- 0.00302 at 3 sigma)  t=12.7s
+[S5] M2-EXACT @5040 (direct modular arithmetic, no lattice data): covered=18181868 residual=7219732 (28.42% uncovered)
+[S5] DUAL-METHOD VERDICT @5040: M1 exact covered = 18181868, M2 exact covered = 18181868  -> MATCH — two independent methods identical
+
+==============================================================================
+BATTERY SUMMARY
+  palette verified: 1004/1004 | alive tiers (B>=1): [5040, 10080, 27720, 55440]
+  monotone tier law: verified | T1 fiber law: True
+  tier 5040 LP-guided greedy: covered 0.715776, residual 7219732/25401600 (28.42%)
+  tier 27720 banked family: M1 exact residual 218794308 (banked 218794308, match True)
+  covering CLOSED at any certified tier: NO — universal laws banked, seam = residual set
+  battery elapsed: 19.2s
+==============================================================================

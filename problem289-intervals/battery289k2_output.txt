@@ -1,0 +1,25 @@
+=== PART A: the k=1 spine — v2(sigma(W)) = -t(W), 48 windows, dual ===
+  A: 48 windows, v2(sigma(W)) = -t(W) < 0 dual-verified, none integral
+=== PART B: THE TWO-TOWER COLLISION LAW (t1 != t2 => v2 = -max), dual ===
+  B: 30 unequal-tower gapped pairs — v2(s1+s2) = -max(t1,t2) <= -1
+     => sigma1+sigma2 NEVER an integer => never 1.  COLLISION KILL.
+=== PART C: THE EQUAL-TOWER PACKAGE (t1 = t2 = t), dual ===
+  C: 30 equal-tower pairs — floor law, gap-shadow law
+     (x = n1+2^t, y = n2-2^t in gap, v2 >= t+1), and mod-4 seam law
+     (v2 >= 2-t  <=>  ind(v2(u1+u2)=1) + k_(t-1) even) all dual-verified.
+=== PART D: THE BANKED CASCADE TOWER LAW (n <= 40, dual generation) ===
+  D: v2(d_n)=v2(n+1), v2(m_n)=v2(n+1)+v2(n+2) for n <= 41 (dual generation:
+     recurrence vs Pell-matrix powers; division-loop vs bit v2);
+     champion bound v2(d_k) <= floor(log2(k+1)) and the banked family totals (k <= 8, dual) ALL GREEN.
+=== PART E (SECONDARY, bounded M=36): no gapped pair totals 1, dual ===
+  E: 46376 gapped pairs below 36, total==1 count = 0 (Fraction AND integer cross-mult) — secondary bounded re-cert only.
+=== PART F (SECONDARY): equal-tower 2-adic completers — honest scope ===
+  F: equal-tower gapped pairs (<= 80, len <= 8) with v2(total) = 0: 5640 (e.g. [(2, 3, 5, 7), (2, 3, 9, 10), (2, 3, 10, 11), (2, 3, 13, 15)])
+     [2,3]+[5,7] = 47/35  (2-adically complete, odd part != 1)
+     [2,3]+[9,10] = 47/45  (2-adically complete, odd part != 1)
+     [2,3]+[10,11] = 169/165  (2-adically complete, odd part != 1)
+     of these, 427 also pass the full Theorem-6 structural package: [(2, 4, 26, 28, Fraction(2935, 2457)), (2, 4, 35, 36, Fraction(359, 315)), (2, 4, 44, 46, Fraction(13093, 11385))]
+     => the valuation spine alone cannot close the equal-tower case; the
+        remaining core is the odd/prime-paving seam. HONEST SCOPE.
+============================================================
+BATTERY289K2 VERDICT: ALL GREEN  [0.3s]

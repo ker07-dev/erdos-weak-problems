@@ -1,0 +1,105 @@
+== LANE-939-ALGEBRAIC BATTERY: D = 1944 = 2^3*3^5 ; E: y^2 = x^3 - 2239488 ==
+D receipts: {2: 3, 3: 5} 3-powerful: True
+KB = 16*D^2/27 receipts: exact division: True factor: {2: 10, 3: 7}
+
+== §1 BIRATIONAL RECEIPT: C(X^3+1944Y^3=Z^3) <-> E(y^2=x^3- 2239488 ) ==
+to_E(271,73,919) = 292 , -4760
+on-curve exact check y^2 == x^3 - KB: True
+to_C(292,-4760) = (-271, -73, -919) (round trip = (271,73,919))
+witness identity replay: 271^3 + 1944*73^3 == 919^3: True
+
+== §2 NON-TORSION RECEIPTS ==
+P0 = (292,-4760);  y0^2 factor: {2: 6, 5: 2, 7: 2, 17: 2}
+4a^3+27b^2 = 27*KB^2 factor: {2: 20, 3: 17}
+LUTZ-NAGELL: y0^2 | 27*KB^2 ?: False | prime 5: v5(y0^2)=2 > v5(27KB^2)=0 -> NON-TORSION (y0=+-4760 != 0)
+multiples 1..17 all != O: True ; distinct x-coords: 17 / 17 -> with Mazur bound (#E(Q)_tors<=16): NON-TORSION
+2P0 x-coordinate: 48833569/354025 non-integral -> non-torsion (L-N integral clause): True
+  order of P0 mod 5 : 2
+  order of P0 mod 7 : 2
+  order of P0 mod 11 : 4
+  order of P0 mod 13 : 7
+  order of P0 mod 17 : 2
+(auxiliary; primary receipt is Lutz-Nagell above)
+
+== §3 THE FAMILY (n=1..8): primitive (X,Y,Z), X^3+1944Y^3=Z^3, triple (a,b,c) ==
+n=1: X=-271
+     Y=-73 Z=-919
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 8 9 9 ; sum form: 8d + 9d = 9d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=1, Z%2=1, Z%3=1)
+     M2 factorization replay: X:{271: 1} Y:{73: 1} Z:{919: 1}
+     M2 member tables: a=X^3 all exponents 3e>=3: {271: 3} True ; b=1944*Y^3: {2: 3, 3: 5, 73: 3} min>=3: True ; c=Z^3: {919: 3} True
+n=2: X=676702467503
+     Y=-58111947110 Z=-415280564497
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 36 35 36 ; sum form: 36d + 35d = 36d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=2, Z%2=1, Z%3=1)
+     M2 factorization replay: X:{919: 1, 2267: 1, 324811: 1} Y:{2: 1, 5: 1, 7: 1, 17: 1, 73: 1, 307: 1, 2179: 1} Z:{53: 1, 107: 1, 271: 1, 270217: 1}
+     M2 member tables: a=X^3 all exponents 3e>=3: {919: 3, 2267: 3, 324811: 3} True ; b=1944*Y^3: {2: 6, 3: 5, 5: 3, 7: 3, 17: 3, 73: 3, 307: 3, 2179: 3} min>=3: True ; c=Z^3: {53: 3, 107: 3, 271: 3, 270217: 3} True
+n=3: X=501694149677117725637840249
+     Y=-32035630440655714235939643 Z=396555654402741769996302881
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 80 80 81 ; sum form: 80d + 80d = 81d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=2, Z%2=1, Z%3=2)
+     M2 factorization replay: X:{6481: 1, 41959: 1, 185813: 1, 256609: 1, 38692243: 1} Y:{3: 1, 73: 1, 271: 1, 757: 1, 919: 1, 2269: 1, 125821: 1, 2717821: 1} Z:{54341117: 1, 7297524900026287093: 1}
+     M2 member tables: a=X^3 all exponents 3e>=3: {6481: 3, 41959: 3, 185813: 3, 256609: 3, 38692243: 3} True ; b=1944*Y^3: {2: 3, 3: 8, 73: 3, 271: 3, 757: 3, 919: 3, 2269: 3, 125821: 3, 2717821: 3} min>=3: True ; c=Z^3: {54341117: 3, 7297524900026287093: 3} True
+n=4: X=-287115867961610442391735...160950468281919(49d)
+     Y=-1384583246699389463...(48d) Z=-3066251732740664216...(49d)
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 143 142 143 ; sum form: 143d + 142d = 143d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=2, Z%2=1, Z%3=2)
+n=5: X=4674341244997734552694876...356843048098879(74d)
+     Y=-1315424293931259752...(75d) Z=-1628986042807564000...(76d)
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 222 223 223 ; sum form: 222d + 223d = 223d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=1, Z%2=1, Z%3=2)
+n=6: X=7542049765791650185230144...273003069004817(107d)
+     Y=-6043067795607830407...(107d) Z=-7791828859257602387...(106d)
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 321 315 321 ; sum form: 321d + 315d = 321d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=1, Z%2=1, Z%3=2)
+n=7: X=2926345336212698404751945...975771078361719(146d)
+     Y=-7152143854452811257...(145d) Z=28983949862505898700...(146d)
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 435 437 437 ; sum form: 435d + 437d = 437d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=1, Z%2=1, Z%3=1)
+n=8: X=-567517247315756435773083...103058473982721(191d)
+     Y=-7268665716002393373...(190d) Z=-9758676748035565120...(191d)
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 570 570 570 ; sum form: 570d + 570d = 570d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=1, Z%2=1, Z%3=1)
+n=9: X=2236983333801402623613261...173339767719569(241d)
+     Y=-2286731085182428099...(241d) Z=-2292703166892566751...(242d)
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 722 722 722 ; sum form: 722d + 722d = 722d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=2, Z%2=1, Z%3=1)
+n=10: X=7374311974838313292502817...585579984896943(297d)
+     Y=-5551798504585455148...(297d) Z=40888669234270781221...(297d)
+     identity X^3+1944*Y^3==Z^3: True; sign-relabel triple digits: 891 890 891 ; sum form: 891d + 890d = 891d
+     M1 cube/1944 replay: True; M3 coprime gcds (ab,bc,ac): 1 1 1 -> pairwise-coprime: True
+     COLLAR rad(D)=6 ∤ X: True (X%2=1, X%3=2, Z%2=1, Z%3=2)
+collar held at n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] ; pairwise-coprime at n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+growth law digits(a,b,c) vs n^2 (n=1..8): [(1, 8, 9, 9), (2, 36, 35, 36), (3, 80, 80, 81), (4, 143, 142, 143), (5, 222, 223, 223), (6, 321, 315, 321), (7, 435, 437, 437), (8, 570, 570, 570)]
+height law digits(c_n)/n^2 (n=2..10): [9.0, 9.0, 8.94, 8.92, 8.92, 8.92, 8.91, 8.91, 8.91] ~ constant (canonical height h(nP0)=n^2 h(P0): the family is a ~sqrt(log X) lane)
+
+== §4 LEAN WITNESS RECEIPTS (full factorization, direct r-powerful + coprimality) ==
+WITNESS1 (Erdos939.lean): True | a: {271: 3} b: {2: 3, 3: 5, 73: 3} c: {919: 3} | 3-powerful: True True True | coprime: True
+  primes: [271, 73, 919] distinct bases -> coprime law OK
+WITNESS2 (Erdos939.lean): True | a: {3: 4, 29: 3, 89: 3} b: {7: 3, 11: 3, 167: 3} c: {2: 7, 5: 4, 353: 3} | 3-powerful: True True True | coprime: True
+
+== §5 TORSION-TRAP FORENSIC (why small-D lanes can be dead) ==
+X^3+16*Y^3=Z^3 has the point (-2,1,2): -8+16=8: True
+its image on E_16: y^2=x^3-16*16^2/27: ( 16/3 , 0 ) y == 0 -> 2-TORSION: True -> trivial lane only (scaled (-2t,t,2t))
+
+== §6 THE DIMENSION LAW (diagonal lane X^r + D*Y^r = Z^r, smooth plane curve) ==
+  r=2: genus g=(r-1)(r-2)/2 = 0 -> rational/Pythagorean lane (g=0): trivially infinite, e.g. 16+9=25 pairwise-coprime
+  r=3: genus g=(r-1)(r-2)/2 = 1 -> GENUS 1 = THE CRITICAL DIMENSION: Mordell-Weil engine (this battery)
+  r=4: genus g=(r-1)(r-2)/2 = 3 -> genus 3 >= 3: Faltings-finite per fixed D -> algebraic engine DEAD
+  r=5: genus g=(r-1)(r-2)/2 = 6 -> genus 6 >= 3: Faltings-finite per fixed D -> algebraic engine DEAD
+  r=6: genus g=(r-1)(r-2)/2 = 10 -> genus 10 >= 3: Faltings-finite per fixed D -> algebraic engine DEAD
+
+== §7 VERDICT SUMMARY ==
+instances dual-method verified: 11 (n=1..10 of the 1944-family + witness2); pairwise-coprime: 10 / 10 of the family; collar rad(D)∤X held: 10 / 10
+infinitude of 3-powerful sum-triples (X^3, 1944*Y^3, Z^3): PROVED (Lutz-Nagell non-torsion)
+pairwise-coprime infinitude: collar law verified at n=1..10; general n = 2,3-adic collar question (OPEN)
+BATTERY939ALG_DONE 104 lines

@@ -1,0 +1,53 @@
+--- T1: the all-k all-n law (k=2..40, n in {1,2,3,5,10,37}) ---
+PASS T1 all-k all-n law (234 (k,n) cells, dual-method): 0 failures
+PASS T1b N(k) non-square for every k=2..40 (n=1 uniform witness)
+--- T2: the power ladder k=2^a, a=1..6 (dual method + closed recurrence) ---
+  a=1 k=2: L=6 m=7 n=1 N has 2 digits, m-n=6>=k:True, N_square:False
+  a=2 k=4: L=60 m=61 n=1 N has 6 digits, m-n=60>=k:True, N_square:False
+  a=3 k=8: L=2520 m=2521 n=1 N has 22 digits, m-n=2520>=k:True, N_square:False
+  a=4 k=16: L=12252240 m=12252241 n=1 N has 99 digits, m-n=12252240>=k:True, N_square:False
+  a=5 k=32: L=144403552893600 m=144403552893601 n=1 N has 417 digits, m-n=144403552893600>=k:True, N_square:False
+  a=6 k=64: L=1182266884102822267511361600 m=1182266884102822267511361601 n=1 N has 1642 digits, m-n=1182266884102822267511361600>=k:True, N_square:False
+PASS T2 power ladder k=2,4,8,16,32,64 (dual method + recurrence): 0 failures
+--- T3: the k=8 tower witness (m,n)=(2521,1) — the FIRST k=8 witness of #686 ---
+  run s=0: (2521,1) k=2-witness of N_s=1060501
+  run s=1: (2523,3) k=2-witness of N_s=318655
+  run s=2: (2525,5) k=2-witness of N_s=151981
+  run s=3: (2527,7) k=2-witness of N_s=88796
+PASS T3a the 4-run: each (2521+2s, 1+2s) a k=2-witness, N_s in Z>=2
+PASS T3b split law P8(2521) == P2(2521)P2(2523)P2(2525)P2(2527)
+PASS T3c split law P8(1) == P2(1)P2(3)P2(5)P2(7)
+PASS T3d THE k=8 WITNESS: P8(2521) == prod(N_s) * P8(1)
+PASS T3e sizes: 2521 >= 1+8 and N = prod(N_s) >= 2, N_square
+  N(8) = 4560521631311492951780
+  N(8) = (2*19*29)^2 * R  with  R = 5*13*79*97*101*281*421*631 (non-square)
+PASS T3f N(8) = 1102^2 * R, R non-square (factor receipt)
+--- T4: the composition law (the seam) + the banked witnesses ---
+PASS T4a split identity P_{a+b}(x)=P_a(x)P_b(x+a) (a,b<=8, 9 x-nodes incl. banked)
+PASS T4b (2378,1679,32): P4(1679) == 2378^2 * P4(32)
+PASS T4c split view: P4(1679) == P3(1679) * 1683
+PASS T4d interlock glue: P3(13)*1683 == 4*P4(32)
+PASS T4e interlock: P3(1679) == 1189^2 * P3(13)
+PASS T4f the six k=3 classes (N=9,16,4900,1413721,3232804,22619536): P3(m)=t^2 P3(n) (direct || isqrt) + split P3=P2*(m+3)
+PASS T4g k=3 chain composition: 4->13->1679 gives t=4756=4*1189 at (1679,4)
+PASS T4h the k=2 banked edges 99/980/2716/9701/10 (P2(m)=t^2 P2(n))
+--- T5: the double-witness table (composition law firing; 38+1 receipts) ---
+PASS T5a the 38 square-chain double-witnesses, each composed k=4 receipt verified (found 38)
+PASS T5b the non-square double-witness (74,18): 15 & 13 compose to the k=4 rep of 195
+PASS T5c featured: (241,1) k=4 rep of 29295189 = 99^2*2989 (y=10,j=2)
+PASS T5d featured: (47,2) k=4 rep of 16660 = 14^2*85 (y=14,j=1) — cross-k node 47
+PASS T5e honest: none of the 38 composed N2's is a square (no new k=4 SQUARE witness)
+  largest composed receipt: y=266 j=8 (m,n)=(1666554405254860960673,65) N1=t^2 t=25061676907306856265 N2=591944498225571896509134658832469837881
+--- T6: the unit-power ladder u^{2^a} (non-square N<=200, a=1..6) ---
+PASS T6a the squaring ladder (1116 (N,a) cells, dual: CF-unit || direct): 0 failures
+PASS T6b a=1 reproduces the landed j=2 witnesses: N=2->(19,13), N=3->(8,4), N=8->(31,10)
+PASS T6c the even-j law (every even j>=2 parity-valid), N<=60, j=2..12
+--- T7: square-channel honest hunts (boxed) ---
+PASS T7a square-double hunt (chain y<=2000, j<=10): 0 new k=4 square witnesses
+PASS T7b k=8 SQUARE census (t<=1000, n<=250, completeness m-bound): 0 witnesses
+PASS T7c k=16 SQUARE spot box (t<=60, n<=60): 0 witnesses
+--- T8: the fixed-k infinite c-family (k=4, n=1, c=1..8) ---
+PASS T8 the c-family at k=4 (c=1..8, dual method): 0 failures
+
+battery686allk.py finished in 2.6s
+BATTERY686ALLK_ALL_GREEN

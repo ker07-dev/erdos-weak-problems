@@ -1,0 +1,40 @@
+T1 :: banked witnesses -- full net, trichotomy || direct-Legendre
+  PASS :: banked n=208 k=2: 46 primes, tight=28, agree=True, >=0=True
+  PASS :: banked n=3475 k=3: 487 primes, tight=293, agree=True, >=0=True
+  PASS :: banked n=8174 k=3: 1026 primes, tight=614, agree=True, >=0=True
+  PASS :: banked n=8175 k=3: 1026 primes, tight=614, agree=True, >=0=True
+  PASS :: banked n=15195 k=3: 1774 primes, tight=1058, agree=True, >=0=True
+  PASS :: banked n=16168 k=3: 1879 primes, tight=1113, agree=True, >=0=True
+  PASS :: banked n=18682 k=3: 2133 primes, tight=1278, agree=True, >=0=True
+T2 :: NEW k=3 transport members (beyond the 10^6 census bank)
+  member: n0=3475 t=48 -> N=1008846936019  (N-n0 = t*L verified: True)
+  PASS :: member: n=1008846936019 k=3 window_primes=18 tight=4 trichotomy||direct agreement=True all>=0=True
+    cofactor law N+i=(n0+i)*(1+tL/(n0+i)) verified for i=1,2,3
+  member: n0=3475 t=97 -> N=2038711512991  (N-n0 = t*L verified: True)
+  PASS :: member: n=2038711512991 k=3 window_primes=17 tight=7 trichotomy||direct agreement=True all>=0=True
+    cofactor law N+i=(n0+i)*(1+tL/(n0+i)) verified for i=1,2,3
+  member: n0=3475 t=118 -> N=2480082045979  (N-n0 = t*L verified: True)
+  PASS :: member: n=2480082045979 k=3 window_primes=17 tight=5 trichotomy||direct agreement=True all>=0=True
+    cofactor law N+i=(n0+i)*(1+tL/(n0+i)) verified for i=1,2,3
+  member: n0=8174 t=136 -> N=74329558001774  (N-n0 = t*L verified: True)
+  PASS :: member: n=74329558001774 k=3 window_primes=17 tight=5 trichotomy||direct agreement=True all>=0=True
+    cofactor law N+i=(n0+i)*(1+tL/(n0+i)) verified for i=1,2,3
+T3 :: preservation law (the L-core AP invariance + exact decomposition)
+  PASS :: L-core: c_q(3475+tL)==c_q(3475) for ALL t in 0..20, all q|L
+  PASS :: decomposition identity Delta_p(N)=Delta_p(n0)+NEW_p, N=37400520199442420 (=20+7*lcm(1..40)), all p<=100
+T4 :: THE TOWER: N1 -> N2 = N1 + 5*L1 (2nd-generation witness)
+  N1 = 1008846936019; L1 = lcm(N1+1..N1+3) = 513388152664158869011216300848700620
+  N2 = N1 + 5*L1 = 2566940763320794345056082513090439119  (~2.57e36)
+  PASS :: tower-N2: n=2566940763320794345056082513090439119 k=3 window_primes=29 tight=7 trichotomy||direct agreement=True all>=0=True
+    tower window: N2+1 = 2^4*5*7^2*11*29*79*4909*40849*584412061*221726894161 (et al.)
+T5 :: k=2 member 834118 (full net + BIG-INT) and k=4 member
+  PASS :: k=2 member n=834118: FULL net 66471 primes, tight=40135, agree=True, >=0=True
+  PASS :: k=2 member BIG-INT: (834120)!^2 | (1668236)! exact = True, quotient 1668147 bits (~502162 digits), 37.6s
+  k=4 member: n0=8174 t=65 -> N=48420788165030174
+  PASS :: k4-member: n=48420788165030174 k=4 window_primes=21 tight=6 trichotomy||direct agreement=True all>=0=True
+T6 :: audits (window-free spot audit + firing sweep, labeled evidence)
+  PASS :: window-free audit at N1: 93 random non-window primes, c_q>=0 and dual-agree
+  [labeled evidence] transport firing sweep: 5 hits in t<=300 (rate 1.67%)
+
+TOTAL RUNTIME 38.0s
+BATTERY727INF_ALL_GREEN

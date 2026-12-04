@@ -1,0 +1,38 @@
+BATTERY708ALLN — R13-F2 — Erdos #708 — THE ALL-N LADDER LAW (g(n) >= n+1)
+lane: TO-PUBLISH/LAX/lane-06-ERDOS-708-product-divisibility/
+family: A(n;p,q) = {x <= M : p|x or q|x}, M(n;p,q) least M with f=n;
+        window I = {t+1..t+M}, t = CRT(clone/shift/2-offset); L1-L6 below.
+
+== SECTION A: banked regression rows (DP oracle) ==
+  A=[10, 12, 15, 20] t=50 -> minB=5 (banked 5) GREEN
+  A=[5, 10, 12, 15, 20] t=50 -> minB=6 (banked 6) GREEN
+  A=[5, 6, 9, 10, 12, 15] t=54 -> minB=7 (banked 7) GREEN
+  A=[3, 5, 6, 9, 10, 12, 15] t=54 -> minB=8 (banked 8) GREEN
+  SECTION A: GREEN
+
+== SECTION B: periodic laws f(t)=f(t+L) on the banked families ==
+  A=[5, 10, 12, 15, 20]: minB at [50, 180050, 360050] = [6, 6, 6] (hard 6) GREEN
+  A=[10, 12, 15, 20]: minB at [50, 36050, 72050] = [5, 5, 5] (hard 5) GREEN
+  A=[5, 6, 9, 10, 12, 15]: minB at [54, 486054, 972054] = [7, 7, 7] (hard 7) GREEN
+  SECTION B: GREEN
+
+== SECTION C: THE ALL-N OBSTRUCTION (targets n in {8..15, 20, 30, 50}) ==
+  n= 8 M= 18 clone-5/shift-3 r=1 c= 2 t=114050 | F=8 ep=8/s=8 eq=3/s=3 2gap=1 defs=[(2, 1)] | A:GREEN B:GREEN wit:9 dp=9  GREEN
+  n= 9 M= 20 clone-3/shift-5 r=2 c= 0 t=88128 | F=9 ep=8/s=8 eq=4/s=4 2gap=2 defs=[(2, 2)] | A:GREEN B:GREEN wit:10 dp=10  GREEN
+  n=10 M= 21 clone-5/shift-3 r=1 c= 2 t=114050 | F=10 ep=9/s=9 eq=4/s=4 2gap=2 defs=[(2, 2)] | A:GREEN B:GREEN wit:11 dp=11  GREEN
+  n=11 M= 24 clone-5/shift-3 r=1 c= 2 t=114050 | F=11 ep=10/s=10 eq=4/s=4 2gap=2 defs=[(2, 2)] | A:GREEN B:GREEN wit:12 dp=12  GREEN
+  n=12 M= 25 clone-3/shift-5 r=2 c= 0 t=88128 | F=12 ep=10/s=10 eq=6/s=6 2gap=1 defs=[(2, 1)] | A:GREEN B:GREEN wit:13 dp=13  GREEN
+  n=13 M= 30 clone-7/shift-3 r=2 c= 0 t=529984 | F=13 ep=14/s=14 eq=4/s=4 2gap=1 defs=[(2, 1)] | A:GREEN B:GREEN wit:14 dp=14  GREEN
+  n=14 M= 30 clone-3/shift-5 r=2 c= 0 t=88128 | F=14 ep=14/s=14 eq=7/s=7 2gap=1 defs=[(2, 1)] | A:GREEN B:GREEN wit:15 dp=15  GREEN
+  n=15 M= 39 clone-11/shift-3 r=1 c= 2 t=528770 | F=15 ep=18/s=18 eq=3/s=3 2gap=1 defs=[(2, 1)] | A:GREEN B:GREEN wit:16 dp=16  GREEN
+  n=20 M= 48 clone-7/shift-3 r=1 c= 0 t=1059968 | F=20 ep=22/s=22 eq=6/s=6 2gap=1 defs=[(2, 1)] | A:GREEN B:GREEN wit:21 dp=21  GREEN
+  n=30 M= 70 clone-3/shift-7 r=4 c= 6 t=45414918 | F=30 ep=32/s=32 eq=11/s=11 2gap=1 defs=[(2, 1)] | A:GREEN B:GREEN wit:31  GREEN
+  n=50 M=108 clone-5/shift-3 r=1 c= 0 t=6752000 | F=50 ep=53/s=53 eq=25/s=25 2gap=2 defs=[(2, 2)] | A:GREEN B:GREEN wit:51  GREEN
+  SECTION C: GREEN
+
+== SECTION D: THE SWEEP — structural certificate for every n in [8, N] ==
+  swept n in [8, 2000]: 1993 certified rows, 0 failures (none)
+  SECTION D: GREEN
+
+elapsed: 49.2s
+FINAL MARKER: BATTERY708ALLN_ALL_GREEN
