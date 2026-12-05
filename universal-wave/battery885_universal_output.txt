@@ -1,0 +1,11 @@
+PASS T0a row oracle == brute-force square search (C<3000) | violations=0
+PASS T0b boundary square identities (c odd / 4|c), exact for all tested | n=7500 checks, violations=0
+PASS T1 closed-form empty classes: exactly c=2 mod 4 when 4|m, else none | moduli=[2, 3, 4, 5, 7, 8, 9, 11, 13, 15, 16, 25, 27, 32, 45, 49, 64, 81, 121, 128, 225, 243, 256] (all agree)
+PASS T2 mod-16 branches (A16(8)=odd only; empty classes exactly 2 mod 4; rows 2mod4 -> cols {0,5,12,13}; rows 0mod4 -> {0,1,4,9}; odd rows -> cols in {0,3,7,8,11,15}, square-class 1 -> {0,3,8,15}, class 9 -> {0,7,8,11}, both present -> {0,8}; mixed even -> {0}) | A16(8)=[1, 3, 5, 7, 9, 11, 13, 15], empty=[2, 6, 10, 14], set24=[0, 5, 12, 13], set04=[0, 1, 4, 9], cls1=[0, 3, 8, 15], cls9=[0, 7, 8, 11], mixed=[0]
+PASS T3 complete 2-adic pair law holds for every square pair (s,C) | square pairs tested=9406, violations=0
+PASS T4 valuation bound: v2(C) odd => v2(rows) <= (e-3)/2; v3(C) odd => v3(rows) <= (e-1)/2 (every row of every tested column) | 2-adic: 8334 cols / 55854 rows, viol=0; 3-adic: 7500 cols / 27884 rows, viol=0
+PASS T5 U1 dual gate on frontier grids: rows inject into distinct same-parity pairs of every column difference; A5 symmetric direction re-verified | K44: 6 col-pairs + 6 row-pairs; K53: 3 + 10; K122: 1 + 66; all exact
+PASS T6 dual window law: direct common rows == pair-window parametrization (integer-exact, all tested column pairs and caps) | 8 column pairs x 3 caps, exact agreement
+PASS T7 seam profile (columns 720720*t): A_m(0)=all rows at every probed m; tau(C)>=12; universal anchor passes tau-gate at probed s1 classes | cols=[832431600, 3026303280, 14779805040, 983782800], tau(C)=[1080, 1440, 480, 1080], v2=[4, 4, 4, 4], moduli=17, anchors=32
+
+BATTERY885UNIVERSAL ALL_GREEN: 9/9 tests green, 6.6s

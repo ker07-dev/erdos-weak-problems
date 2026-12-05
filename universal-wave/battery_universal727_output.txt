@@ -1,0 +1,12 @@
+ALL GREEN: 10 tests
+  GREEN T1 master identity + bounds + trichotomy (10000 random triples)
+  GREEN T2 window-certificate equivalence (k=3,4,5, n<=400) + banked witnesses dual-verified
+  GREEN T3 D/E bite on k=3 non-witnesses (non-witnesses 4999, D-catches 1878, E-catches 4875)
+  GREEN T3b D/E necessary conditions hold on banked witnesses 3475(k=3), 8174(k=4)
+  GREEN T4 digit law (witnesses pass; formula identity 300 random)
+  GREEN T5 binomial reformulation equivalence (k=3,4, n<=250)
+  GREEN T6 Lemma L1 (C(n+k,k)|lcm) + Lemma L2 (unique max v2), 600 random
+  GREEN T7 size law (k>=n none) + ladder monotonicity on 8174/3475
+  GREEN T8 transport preservation + cofactor law + maxed-prime (k=3,4 seeds; k=5 non-witness seed)
+  GREEN T9 growth law G lower bound (k=3..6, t in {1,2,3,5})
+spot v_p(W) digit formula (Theorem R), 500 random: OK

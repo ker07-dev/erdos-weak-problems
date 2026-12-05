@@ -1,0 +1,184 @@
+== T1: U1 cross-check (elimination || PTE brute force) ==
+[PASS] T1a elimination even k=2..64: consistent iff {2,4}  consistent: [2, 4]
+[PASS] T1a odd k=3: no square form (degree parity)
+[PASS] T1a odd k=5: no square form (degree parity)
+[PASS] T1a odd k=7: no square form (degree parity)
+[PASS] T1a odd k=9: no square form (degree parity)
+[PASS] T1a odd k=33: no square form (degree parity)
+[PASS] T1a odd k=41: no square form (degree parity)
+[PASS] T1b l=1 (k=2): PTE partitions 2 == 2
+[PASS] T1b l=2 (k=4): PTE partitions 2 == 2
+[PASS] T1b l=3 (k=6): PTE partitions 0 == 0
+[PASS] T1b l=4 (k=8): PTE partitions 0 == 0
+[PASS] T1b l=5 (k=10): PTE partitions 0 == 0
+[PASS] T1b l=6 (k=12): PTE partitions 0 == 0
+[PASS] T1b l=7 (k=14): PTE partitions 0 == 0
+[PASS] T1b l=8 (k=16): PTE partitions 0 == 0
+[PASS] T1b l=9 (k=18): PTE partitions 0 == 0
+[PASS] T1b l=10 (k=20): PTE partitions 0 == 0
+
+== T2: U2b periodicity (matrix order || sequence period) ==
+[PASS] T2 m=3: pi(m)=4 <= m^2=9  pi=4
+[PASS] T2 m=3: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=4: pi(m)=4 <= m^2=16  pi=4
+[PASS] T2 m=4: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=5: pi(m)=6 <= m^2=25  pi=6
+[PASS] T2 m=5: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=7: pi(m)=3 <= m^2=49  pi=3
+[PASS] T2 m=7: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=8: pi(m)=8 <= m^2=64  pi=8
+[PASS] T2 m=8: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=9: pi(m)=12 <= m^2=81  pi=12
+[PASS] T2 m=9: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=11: pi(m)=12 <= m^2=121  pi=12
+[PASS] T2 m=11: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=13: pi(m)=14 <= m^2=169  pi=14
+[PASS] T2 m=13: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=16: pi(m)=16 <= m^2=256  pi=16
+[PASS] T2 m=16: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=17: pi(m)=8 <= m^2=289  pi=8
+[PASS] T2 m=17: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=19: pi(m)=20 <= m^2=361  pi=20
+[PASS] T2 m=19: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=23: pi(m)=11 <= m^2=529  pi=11
+[PASS] T2 m=23: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=25: pi(m)=30 <= m^2=625  pi=30
+[PASS] T2 m=25: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=29: pi(m)=10 <= m^2=841  pi=10
+[PASS] T2 m=29: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=31: pi(m)=15 <= m^2=961  pi=15
+[PASS] T2 m=31: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=32: pi(m)=32 <= m^2=1024  pi=32
+[PASS] T2 m=32: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=37: pi(m)=38 <= m^2=1369  pi=38
+[PASS] T2 m=37: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 m=41: pi(m)=5 <= m^2=1681  pi=5
+[PASS] T2 m=41: pair-sequence minimal period == pi (purely periodic)
+[PASS] T2 CRT: pi(28)=12 == lcm(pi(4),pi(7))=12
+[PASS] T2 CRT: pi(72)=24 == lcm(pi(8),pi(9))=24
+[PASS] T2 CRT: pi(35)=6 == lcm(pi(5),pi(7))=6
+[PASS] T2 CRT: pi(99)=12 == lcm(pi(9),pi(11))=12
+[PASS] T2 CRT: pi(272)=16 == lcm(pi(16),pi(17))=16
+[PASS] T2 CRT: pi(15)=12 == lcm(pi(3),pi(5))=12
+
+== T3: U2c/U2d sieve tables ==
+  m= 3: pi(m)=   4, Y-period=   4, |Q_m|= 2, J_m=[1, 3]
+[PASS] T3 m=3: class of j=5 survives (5 mod 4 in J_m)
+  m= 4: pi(m)=   4, Y-period=   4, |Q_m|= 2, J_m=[1, 3]
+[PASS] T3 m=4: class of j=5 survives (5 mod 4 in J_m)
+  m= 5: pi(m)=   6, Y-period=   6, |Q_m|= 3, J_m=[1, 2, 3, 4, 5, 6]
+[PASS] T3 m=5: class of j=5 survives (5 mod 6 in J_m)
+  m= 7: pi(m)=   3, Y-period=   3, |Q_m|= 4, J_m=[1, 2]
+[PASS] T3 m=7: class of j=5 survives (5 mod 3 in J_m)
+  m= 8: pi(m)=   8, Y-period=   8, |Q_m|= 4, J_m=[1, 3, 5, 7]
+[PASS] T3 m=8: class of j=5 survives (5 mod 8 in J_m)
+  m= 9: pi(m)=  12, Y-period=  12, |Q_m|= 4, J_m=[1, 3, 5, 7, 9, 11]
+[PASS] T3 m=9: class of j=5 survives (5 mod 12 in J_m)
+  m=11: pi(m)=  12, Y-period=  12, |Q_m|= 6, J_m=[1, 5, 6, 7, 8, 10, 11, 12]
+[PASS] T3 m=11: class of j=5 survives (5 mod 12 in J_m)
+  m=13: pi(m)=  14, Y-period=  14, |Q_m|= 7, J_m=[1, 2, 5, 6, 8, 13]
+[PASS] T3 m=13: class of j=5 survives (5 mod 14 in J_m)
+  m=16: pi(m)=  16, Y-period=  16, |Q_m|= 8, J_m=[1, 3, 5, 7, 9, 11, 13, 15]
+[PASS] T3 m=16: class of j=5 survives (5 mod 16 in J_m)
+  m=17: pi(m)=   8, Y-period=   8, |Q_m|= 9, J_m=[1, 3, 5, 6, 7]
+[PASS] T3 m=17: class of j=5 survives (5 mod 8 in J_m)
+  m=19: pi(m)=  20, Y-period=  20, |Q_m|=10, J_m=[1, 4, 5, 6, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19, 20]
+[PASS] T3 m=19: class of j=5 survives (5 mod 20 in J_m)
+  m=23: pi(m)=  11, Y-period=  11, |Q_m|=12, J_m=[1, 2, 4, 5, 8, 9, 10]
+[PASS] T3 m=23: class of j=5 survives (5 mod 11 in J_m)
+[PASS] T3 U2d(i) receipt: every J_4 class is odd  J_4=[1, 3]
+[PASS] T3 U2d(ii) receipt: J_7 excludes class 0 mod 3  J_7=[1, 2]
+  intersection over m in [3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23]: modulus L = 18480
+  surviving classes in [1,18480]: 1176 of L -> [1, 5, 13, 19, 41, 71, 85, 89, 97, 125, 131, 145, 169, 173, 181, 197, 211, 229, 239, 251, 257, 265, 299, 313, 349, 365, 379, 397, 419, 433, 439, 449]...
+[PASS] T3 intersection: j=5 survives all moduli
+[PASS] T3 intersection: every survivor is odd (U2d(i))
+[PASS] T3 intersection: no survivor == 0 mod 3 (U2d(ii))
+
+== T4: 4Y_j+5 = (2n+5)^2 with n>=1? (j<=60, BOUNDED evidence) ==
+[PASS] T4 witness hits == [(5, 1189, 32)] (only j=5 in band)  hits=[(5, 1189, 32)]
+[PASS] T4 ghosts are the negative-n solutions (n=-1 for j=1)  ghosts=[(1, 1, 3, -1)]
+
+== T5: U2e N=4 receipts ==
+  t=2: t^2-1=3, pair (1,3): d1+d2=4 divisible by 2t=4: True; U=1, V=1
+[PASS] T5 k=2: U=1 is not of the form 2m+3 with m>=1 (no k=2 witness for N=4)
+[PASS] T5 k=4: V=1 on parabola has no root n>=1  n-roots: [-4, -1]
+[PASS] T5 k=4: U=1 on parabola has no root m>=5  m-roots: [-4, -1]
+
+== T6: Kill IV receipts (prime q in (l/2, l); c_1 == 3; |R| <= l/2) ==
+[PASS] T6 l=8: exists prime q in (8//2, 8) with q>=5  primes=[5, 7]
+[PASS] T6 l=8, q=5: c_1 == 3  c1=3
+[PASS] T6 l=8, q=5: |R| <= l/2  |R|=3
+[PASS] T6 l=8, q=7: c_1 == 3  c1=3
+[PASS] T6 l=8, q=7: |R| <= l/2  |R|=4
+[PASS] T6 l=12: exists prime q in (12//2, 12) with q>=5  primes=[7, 11]
+[PASS] T6 l=12, q=7: c_1 == 3  c1=3
+[PASS] T6 l=12, q=7: |R| <= l/2  |R|=4
+[PASS] T6 l=12, q=11: c_1 == 3  c1=3
+[PASS] T6 l=12, q=11: |R| <= l/2  |R|=6
+[PASS] T6 l=16: exists prime q in (16//2, 16) with q>=5  primes=[11, 13]
+[PASS] T6 l=16, q=11: c_1 == 3  c1=3
+[PASS] T6 l=16, q=11: |R| <= l/2  |R|=6
+[PASS] T6 l=16, q=13: c_1 == 3  c1=3
+[PASS] T6 l=16, q=13: |R| <= l/2  |R|=7
+[PASS] T6 l=20: exists prime q in (20//2, 20) with q>=5  primes=[11, 13, 17, 19]
+[PASS] T6 l=20, q=11: c_1 == 3  c1=3
+[PASS] T6 l=20, q=11: |R| <= l/2  |R|=6
+[PASS] T6 l=20, q=13: c_1 == 3  c1=3
+[PASS] T6 l=20, q=13: |R| <= l/2  |R|=7
+[PASS] T6 l=20, q=17: c_1 == 3  c1=3
+[PASS] T6 l=20, q=17: |R| <= l/2  |R|=9
+[PASS] T6 l=20, q=19: c_1 == 3  c1=3
+[PASS] T6 l=20, q=19: |R| <= l/2  |R|=10
+[PASS] T6 l=24: exists prime q in (24//2, 24) with q>=5  primes=[13, 17, 19, 23]
+[PASS] T6 l=24, q=13: c_1 == 3  c1=3
+[PASS] T6 l=24, q=13: |R| <= l/2  |R|=7
+[PASS] T6 l=24, q=17: c_1 == 3  c1=3
+[PASS] T6 l=24, q=17: |R| <= l/2  |R|=9
+[PASS] T6 l=24, q=19: c_1 == 3  c1=3
+[PASS] T6 l=24, q=19: |R| <= l/2  |R|=10
+[PASS] T6 l=24, q=23: c_1 == 3  c1=3
+[PASS] T6 l=24, q=23: |R| <= l/2  |R|=12
+[PASS] T6 l=28: exists prime q in (28//2, 28) with q>=5  primes=[17, 19, 23]
+[PASS] T6 l=28, q=17: c_1 == 3  c1=3
+[PASS] T6 l=28, q=17: |R| <= l/2  |R|=9
+[PASS] T6 l=28, q=19: c_1 == 3  c1=3
+[PASS] T6 l=28, q=19: |R| <= l/2  |R|=10
+[PASS] T6 l=28, q=23: c_1 == 3  c1=3
+[PASS] T6 l=28, q=23: |R| <= l/2  |R|=12
+[PASS] T6 l=32: exists prime q in (32//2, 32) with q>=5  primes=[17, 19, 23, 29, 31]
+[PASS] T6 l=32, q=17: c_1 == 3  c1=3
+[PASS] T6 l=32, q=17: |R| <= l/2  |R|=9
+[PASS] T6 l=32, q=19: c_1 == 3  c1=3
+[PASS] T6 l=32, q=19: |R| <= l/2  |R|=10
+[PASS] T6 l=32, q=23: c_1 == 3  c1=3
+[PASS] T6 l=32, q=23: |R| <= l/2  |R|=12
+[PASS] T6 l=32, q=29: c_1 == 3  c1=3
+[PASS] T6 l=32, q=29: |R| <= l/2  |R|=15
+[PASS] T6 l=32, q=31: c_1 == 3  c1=3
+[PASS] T6 l=32, q=31: |R| <= l/2  |R|=16
+[PASS] T6 l=40: exists prime q in (40//2, 40) with q>=5  primes=[23, 29, 31, 37]
+[PASS] T6 l=40, q=23: c_1 == 3  c1=3
+[PASS] T6 l=40, q=23: |R| <= l/2  |R|=12
+[PASS] T6 l=40, q=29: c_1 == 3  c1=3
+[PASS] T6 l=40, q=29: |R| <= l/2  |R|=15
+[PASS] T6 l=40, q=31: c_1 == 3  c1=3
+[PASS] T6 l=40, q=31: |R| <= l/2  |R|=16
+[PASS] T6 l=40, q=37: c_1 == 3  c1=3
+[PASS] T6 l=40, q=37: |R| <= l/2  |R|=19
+
+== T7: Kill II receipts (no zero-sum l-subset of +-odds for odd l) ==
+[PASS] T7 l=3: zero-sum l-subsets == 0
+[PASS] T7 l=5: zero-sum l-subsets == 0
+[PASS] T7 l=7: zero-sum l-subsets == 0
+[PASS] T7 l=9: zero-sum l-subsets == 0
+[PASS] T7 l=11: zero-sum l-subsets == 0
+
+== T8: Kill III receipts (v2(l(l^2-1)) == 1 for l = 2 mod 4) ==
+[PASS] T8 l=6: v2(l(l^2-1)) == 1 (mod-8 obstruction fires)  v2=1
+[PASS] T8 l=10: v2(l(l^2-1)) == 1 (mod-8 obstruction fires)  v2=1
+[PASS] T8 l=14: v2(l(l^2-1)) == 1 (mod-8 obstruction fires)  v2=1
+[PASS] T8 l=18: v2(l(l^2-1)) == 1 (mod-8 obstruction fires)  v2=1
+[PASS] T8 l=22: v2(l(l^2-1)) == 1 (mod-8 obstruction fires)  v2=1
+[PASS] T8 l=26: v2(l(l^2-1)) == 1 (mod-8 obstruction fires)  v2=1
+
+BATTERY686UNIV_ALL_GREEN

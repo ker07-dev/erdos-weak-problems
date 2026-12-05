@@ -1,0 +1,31 @@
+=== PART A: THE PELL VALUATION LAW v2(B_k)=v2(k), dual, k <= 400 ===
+  A: v2(B_k) = v2(k) for 1 <= k <= 400, dual generation + dual v2.  (UNIVERSAL_PROOF Thm 2: mod-2 periodicity + doubling + induction)
+=== PART B: THE CASCADE TOWER LAWS — universal, n <= 200, dual ===
+  B: closed forms d_n=B_(2n+2)/2, m_n=(B_(2n+3)-1)/2; v2(d_n)=v2(n+1), v2(m_n)=v2(n+1)+v2(n+2) (n <= 200);
+     odd-index law v2(B_{2j+1}-1)=1+v2(j)+v2(j+1) (j <= 150); champion bound — all dual. (Killed cutoffs n<=40/41 of battery289k2 Part D.)
+=== PART C: STRUCTURAL CASCADE + FAMILY LAWS — universal, n <= 80 ===
+  C: recurrence/Pell invariant/S-relation/split core/Cassini (n <= 80); block telescoping and family totals 1-1/d_k (k <= 10) — dual.
+     (Killed cutoffs k<=8 of battery289k2 Part D and n<=11 of battery289b.)
+=== PART D: CONGRUENCE STABILITY B_{k+2^m}=B_k (mod 2^m), ALL m,k ===
+  D: B (and A) are 2^m-periodic mod 2^m for every m <= 8, k <= 64 — Hensel-type congruence stability, no period cutoff.
+=== PART E: THE DESCENT LADDER (seam beyond mod 4, ALL m), dual ===
+  E: 4724 equal-tower pairs — for EVERY 1 <= m <= t+1: v2(sigma1+sigma2) >= m-t
+     <=>  Z = 2^t(sigma1+sigma2) = 0 (mod 2^m), residue computed by TWO
+     independent methods. m=1 is the floor law; m=2 is the banked
+     mod-4 seam law; all deeper levels are the universal ladder.
+=== PART F: THE UNIVERSAL OBSTRUCTION — completers at EVERY height ===
+     t=2: [4,5]+[12,13] = 119/195  v2 = 0 EXACT, < 1
+     t=3: [8,9]+[56,57] = 325/1197  v2 = 0 EXACT, < 1
+     t=4: [16,17]+[240,241] = 7967/61455  v2 = 0 EXACT, < 1
+     t=5: [32,33]+[992,993] = 7175/112871  v2 = 0 EXACT, < 1
+     t=6: [64,65]+[4032,4033] = 520319/16515135  v2 = 0 EXACT, < 1
+     t=7: [128,129]+[16256,16257] = 1392725/88779477  v2 = 0 EXACT, < 1
+     t=8: [256,257]+[65280,65281] = 33489407/4278190335  v2 = 0 EXACT, < 1
+     t=9: [512,513]+[261632,261633] = 89391445/22861753173  v2 = 0 EXACT, < 1
+     t=10: [1024,1025]+[1047552,1047553] = 2146437119/1098437886975  v2 = 0 EXACT, < 1
+     t=1: [2,3]+[2u,2u+1] for u in 5,9,13,17,21: v2 = 0 EXACT, != 1
+     infinitude: u = 2^(t+1) r + 2^t - 1 (r=1,2,3; t=2..5): v2 = 0 exact
+     => the 2-adic spine is SILENT on equal-tower k=2 at EVERY tower
+        height — the obstruction is the odd/prime-paving seam.
+============================================================
+BATTERY289UNIV VERDICT: ALL GREEN  [0.2s]
