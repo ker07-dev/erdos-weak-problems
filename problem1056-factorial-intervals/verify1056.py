@@ -58,8 +58,11 @@ BATTERY = {
 WITNESS = {2:11, 3:17, 4:23, 5:109, 6:71, 7:673, 8:599, 9:3011, 10:27901, 11:52163, 12:778699}
 EXTRA11 = [(109379, 61812), (111641, 27555)]
 K12_WITNESS = 778699
-CENSUS_K12 = "census1056k12_200000_1000000.txt"
-CENSUS = "census1056.txt"
+# CI-safe __file__-relative census paths (S106 repair: the job runs from the repo root)
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+CENSUS_K12 = _os.path.join(_HERE, "census1056k12_200000_1000000.txt")
+CENSUS = _os.path.join(_HERE, "census1056.txt")
 
 def mode_A():
     ok = True
