@@ -12,6 +12,17 @@ set_option maxRecDepth 500000
 /-!
 # KERNEL S096 — THE STREAM SOCKET (the rider theory completed to every depth)
 
+REPAIR EDITION (R13-A, lane-406-sustain): the 13 CI-recorded errors of the
+kernel-406stream job (run 46957078976 @ abea1db) root-killed — see
+ERRORS_REPAIR.md for the documented diagnoses.  The three defect families:
+(1) EIGHT sites passed `GSTWorldtraceMahler.worldtraceHead` (a function
+`Nat → Nat`) where the APPLIED head `worldtraceHead u` (a `Nat`) is required
+— every rider/diagonal/W spine was malformed; (2) the two head-disjointness
+branch identities of `rider_head_unique` were SIGN-SWAPPED (`D a' u s − D a u s`
+was claimed equal to `2(a'−a)`; the truth is `2(a−a')`), so both `ring`
+closers failed; (3) one `Nat.le_of_lt hge` misapplication (hge is `≤`, not
+`<`).  All other content is verbatim from the S096 emission.
+
 BOSS's order: the S095 rider-class collapse left the remaining content of
 the #406 Mahler lane as six explicit residue streams that must be shown
 non-terminating.  This module completes that program with FOUR new
@@ -31,10 +42,10 @@ language, with no inverse, no Bezout, no p-adic object.
 ## §2 THE HEAD-DISJOINTNESS (the six classes never collide)
 
 `rider_head_unique`: at any depth `s ≥ 2` no natural rides two different
-admissible heads — the two cofactor divisibilities subtract to
-`3^(s+1) ∣ 2(a' − a)` with `|2(a' − a)| ≤ 14`, impossible under the
-modulus `≥ 27`.  The six admissible head-classes are pairwise disjoint
-at every depth `≥ 2`.
+admissible heads — the two cofactor divisibilities subtract to a difference
+`2(a − a')` whose magnitude is `≤ 14 < 27 ≤ 3^(s+1)`, impossible under the
+modulus.  The six admissible head-classes are pairwise disjoint at every
+depth `≥ 2`.
 
 ## §3 THE ELIGIBLE-HEAD SPECTRUM (six heads drop to three for the crown)
 
@@ -121,8 +132,10 @@ theorem rider_head_unique (a a' u s : Nat) (hs2 : 2 ≤ s)
     rw [h3] at hle
     exact hle
   rcases Nat.le_total a a' with hle | hge
-  · have hd : (3:ℤ)^(s+1) ∣ D a' u s - D a u s := h2.sub h1
-    have hEq : D a' u s - D a u s = ((2 * (a' - a) : ℕ) : ℤ) := by
+  · -- REPAIR (E9): the difference taken is `D a u s - D a' u s = 2(a' - a)`
+    -- (the original emission had the two branches' identities swapped).
+    have hd : (3:ℤ)^(s+1) ∣ D a u s - D a' u s := h1.sub h2
+    have hEq : D a u s - D a' u s = ((2 * (a' - a) : ℕ) : ℤ) := by
       unfold D
       have hbase : ((2 * (a' - a) : ℕ) : ℤ) = 2 * ((a':ℤ) - (a:ℤ)) := by
         push_cast [Int.ofNat_sub hle]
@@ -136,11 +149,14 @@ theorem rider_head_unique (a a' u s : Nat) (hs2 : 2 ≤ s)
     have hz : 2 * (a' - a) = 0 :=
       MahlerRider406.nat_eq_zero_of_dvd_of_lt hnat hlt
     omega
-  · have hd : (3:ℤ)^(s+1) ∣ D a u s - D a' u s := h1.sub h2
-    have hEq : D a u s - D a' u s = ((2 * (a - a') : ℕ) : ℤ) := by
+  · -- REPAIR (E10): the difference taken is `D a' u s - D a u s = 2(a - a')`;
+    -- REPAIR (E11): `Int.ofNat_sub hge` (hge : a' ≤ a is exactly the bound
+    -- the cast needs; the original passed `Nat.le_of_lt hge`, ill-typed).
+    have hd : (3:ℤ)^(s+1) ∣ D a' u s - D a u s := h2.sub h1
+    have hEq : D a' u s - D a u s = ((2 * (a - a') : ℕ) : ℤ) := by
       unfold D
       have hbase : ((2 * (a - a') : ℕ) : ℤ) = 2 * ((a:ℤ) - (a':ℤ)) := by
-        push_cast [Int.ofNat_sub (Nat.le_of_lt hge)]
+        push_cast [Int.ofNat_sub hge]
         ring
       rw [hbase]
       ring
@@ -174,9 +190,9 @@ core is a rider: lock → exact diagonal (the green diagonal-chain law)
 → divisibility at every depth (the green global pin). -/
 theorem relative_lock_to_riderGE (u : Nat) (hu : ¬ 3 ∣ u)
     (hlock : GSTWorldtraceMahler.RelativeLock u) :
-    RiderGE GSTWorldtraceMahler.worldtraceHead u u := by
+    RiderGE (GSTWorldtraceMahler.worldtraceHead u) u := by
   have hW : ∀ q : Nat, ∃ S : Nat, ∀ s : Nat, S ≤ s →
-      (3:ℤ)^(s+q) ∣ W GSTWorldtraceMahler.worldtraceHead u u s := by
+      (3:ℤ)^(s+q) ∣ W (GSTWorldtraceMahler.worldtraceHead u) u s := by
     intro q
     obtain ⟨S, hS⟩ := hlock q
     refine ⟨S, fun s hs => ?_⟩
@@ -187,8 +203,8 @@ theorem relative_lock_to_riderGE (u : Nat) (hu : ¬ 3 ∣ u)
     exact h1
   obtain ⟨S₀, hS₀⟩ :=
     MahlerDiagonal406.diagonal_chain_of_lock
-      GSTWorldtraceMahler.worldtraceHead u u hu hW
-  exact MahlerRider406.rider_global_pin GSTWorldtraceMahler.worldtraceHead u u
+      (GSTWorldtraceMahler.worldtraceHead u) u hu hW
+  exact MahlerRider406.rider_global_pin (GSTWorldtraceMahler.worldtraceHead u) u
     ⟨S₀, fun s hs => (hS₀ s hs).1⟩
 
 /-! ## §5 THE THREE-HEAD SOCKET — hypothesis to theorem, three heads -/
@@ -199,7 +215,7 @@ residual as a THEOREM. -/
 theorem the_last_hypothesis_of_compression_and_three_heads
     (HC : GSTWorldtraceMahler.WorldtraceScaledCompression)
     (H3 : ∀ u : Nat, ¬ 3 ∣ u → u % 3 = 1 →
-      ¬ RiderGE GSTWorldtraceMahler.worldtraceHead u u) :
+      ¬ RiderGE (GSTWorldtraceMahler.worldtraceHead u) u) :
     ¬ ∃ K : Nat, 8 ≤ K ∧ GSTClimbInfiniteFamily.CantorianPower K := by
   rintro ⟨K, hK8, hC⟩
   by_cases h500 : K ≤ 500
@@ -229,14 +245,14 @@ theorem the_last_hypothesis_of_compression_and_three_heads
 the new socket's arithmetic input is strictly weaker than MahlerSharp. -/
 theorem three_heads_of_mahler_sharp (H : GSTWorldtraceMahler.MahlerSharp) :
     ∀ u : Nat, ¬ 3 ∣ u → u % 3 = 1 →
-      ¬ RiderGE GSTWorldtraceMahler.worldtraceHead u u := by
+      ¬ RiderGE (GSTWorldtraceMahler.worldtraceHead u) u := by
   intro u hu _ hrge
   have hadm := GSTWorldtraceMahler.worldtraceHead_admissible u hu
   obtain ⟨S₀, hS₀⟩ := MahlerRider406.chain_of_riderGE
-    GSTWorldtraceMahler.worldtraceHead u u hu hrge
+    (GSTWorldtraceMahler.worldtraceHead u) u hu hrge
   exact H ⟨GSTWorldtraceMahler.worldtraceHead u, u, hadm, hu,
     MahlerDiagonal406.lock_of_diagonal_chain
-      GSTWorldtraceMahler.worldtraceHead u u ⟨S₀, fun s hs => (hS₀ s hs).1⟩⟩
+      (GSTWorldtraceMahler.worldtraceHead u) u ⟨S₀, fun s hs => (hS₀ s hs).1⟩⟩
 
 /-- The Mahler theory route recovered through the three-head socket —
 the corridor parity check against the green S104 crown. -/

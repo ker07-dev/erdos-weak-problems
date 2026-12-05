@@ -257,13 +257,13 @@ theorem erdos727k4_cascade_5_deep :
     ∧ (2*8174/3125 = 2*(8178/3125) + 1)
     ∧ (2*8174/15625 = 2*(8178/15625) + 1) := by
   have h1 : (2*8174/5) + 1 = 2*1635 :=
-    c4_penalty_sharp 5 1635 3 8174 (by decide) (by decide) (by decide) (by decide)
+    c4_penalty_sharp 5 1635 3 8174 (by decide) (by decide) (by decide) (by decide) (by decide)
   have h2 : (2*8174/25) + 1 = 2*327 :=
-    c4_penalty_sharp 25 327 3 8174 (by decide) (by decide) (by decide) (by decide)
+    c4_penalty_sharp 25 327 3 8174 (by decide) (by decide) (by decide) (by decide) (by decide)
   have h3 : 2*8174/125 = 2*65 :=
-    c4_safe 125 65 53 8174 (by decide) (by decide) (by decide) (by decide)
+    c4_safe 125 65 53 8174 (by decide) (by decide) (by decide) (by decide) (by decide)
   have h4 : 2*8174/625 = 2*13 :=
-    c4_safe 625 13 53 8174 (by decide) (by decide) (by decide) (by decide)
+    c4_safe 625 13 53 8174 (by decide) (by decide) (by decide) (by decide) (by decide)
   have h5 : 2*8174/3125 = 2*2 + 1 :=
     c4_bonus 3125 2 1928 8174 (by decide) (by decide) (by decide) (by decide)
   have h6 : 2*8174/15625 = 2*0 + 1 :=
