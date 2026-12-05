@@ -31,12 +31,18 @@ Tests (each dual-method; final marker BATTERY306JUNCTURE_ALL_GREEN):
      complete; agreement with the strike engine's records.
 """
 import sys, re, json, random, time
+import os
 from fractions import Fraction
 from math import gcd
 from itertools import combinations
 from collections import Counter
 from sympy import primerange, factorint
 import numpy as np
+
+# CI-safe __file__-relative paths (S106 repair: the CI job runs from repo root)
+HERE = os.path.dirname(os.path.abspath(__file__))
+def _p(name):
+    return os.path.join(HERE, name)
 
 sys.setrecursionlimit(100000)
 T0 = time.time()
@@ -62,10 +68,10 @@ def verify(dens, a, b):
             and all(is_semiprimeD(d) for d in dens))
 
 # the complete witness table (round-2 engine + round-1 Lean + round-3 strike)
-COMP = json.load(open("juncture306_complete.json"))
+COMP = json.load(open(_p("juncture306_complete.json")))
 WIT = {tuple(map(int, k.split("/"))): sorted(v)
        for k, v in COMP["witnesses"].items()}
-STR = json.load(open("strike306_results.json"))
+STR = json.load(open(_p("strike306_results.json")))
 
 # engines
 SEMIS = []
@@ -250,13 +256,13 @@ def parse_reps(src):
         assert sum(Fraction(D, x) for x in dens) == Fraction(a * D, b), name
         out[(a, b)] = dens
     return out
-r1 = parse_reps(open("Erdos306.lean").read())
-r2 = parse_reps(open("Erdos306Juncture.lean").read())
+r1 = parse_reps(open(_p("Erdos306.lean")).read())
+r2 = parse_reps(open(_p("Erdos306Juncture.lean")).read())
 assert len(r1) == 19 and len(r2) == 34
 ok("19 round-1 rep_* + 34 round-2 jrep_* Lean identities re-verified by "
    "independent Fraction arithmetic")
 # the completed valid board: parse ALL 181 identities from the kernel text
-leanJ = open("Erdos306Juncture.lean").read()
+leanJ = open(_p("Erdos306Juncture.lean")).read()
 groups = re.findall(r"theorem valid_n(\d+) : (.+?) := by\n  decide",
                     leanJ, re.S)
 ident_re = re.compile(

@@ -2,7 +2,7 @@
 
 === T1  BANKED BACK-AGREEMENT + ORDER DUAL (Method B census) ===
    banked palette203.txt rows: 1003
-   Method-B census of primes 5..300000: scanned 25995 primes, found 1003 with h<=4998 (3s)
+   Method-B census of primes 5..300000: scanned 25995 primes, found 1003 with h<=4998 (1s)
    PASS: Method-B census == banked 1003 rows EXACTLY (set equality; banked window census complete and dual-confirmed)
    tier-2 rows on file: 1855
    PASS: all 1855 tier-2 rows re-derived by Method B (0 mismatches)
@@ -26,7 +26,7 @@
 
 === T4  SPOT-CHECKS (sympy, BFS closure, pow receipts, exclusion grid) ===
    PASS: sympy.n_order agrees on 49 rows (40 random + 9 named)
-   PASS: Lemma A BFS closure == lcm(o2,o3) on all 366 family primes (13s)
+   PASS: Lemma A BFS closure == lcm(o2,o3) on all 366 family primes (3s)
    PASS: q=18481: 2^9240 = 3^9240 = 1 mod q (h=9240 divides 9240)
    PASS: q=53: 2^52 = 3^52 = 1 mod q (h=52 divides 52)
    PASS: q=79: 2^78 = 3^78 = 1 mod q (h=78 divides 78)
@@ -35,4 +35,4 @@
    PASS: gem order receipts (q=5,13,23,47,431) — least positive exponents agree with the Lean kernel gem theorems
    PASS: exclusion spot grid — 300 random primes outside the palette all have h > 9996
 
-BATTERY203COVER_ALL_GREEN  (13s; sections T1-T4 all dual-passed)
+BATTERY203COVER_ALL_GREEN  (3s; sections T1-T4 all dual-passed)

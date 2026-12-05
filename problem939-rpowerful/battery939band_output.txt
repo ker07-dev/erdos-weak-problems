@@ -23,6 +23,10 @@ battery939band start; python 3.12.16; ckpt rows: BOX tiers [15, 16, 17, 18, 19],
   [PASS] ckpt BOX TIER 16: coprime_witnesses == 0
   [PASS] ckpt BOX TIER 16 |L|=73698 re-derived by gen4_count  (re-derived 73698)
   [PASS] ckpt BOX TIER 16: coprime_witnesses == 0
+  [PASS] ckpt BOX TIER 16 |L|=73698 re-derived by gen4_count  (re-derived 73698)
+  [PASS] ckpt BOX TIER 16: coprime_witnesses == 0
+  [PASS] ckpt BOX TIER 16 |L|=73698 re-derived by gen4_count  (re-derived 73698)
+  [PASS] ckpt BOX TIER 16: coprime_witnesses == 0
   [PASS] ckpt BOX TIER 17 |L|=135058 re-derived by gen4_count  (re-derived 135058)
   [PASS] ckpt BOX TIER 17: coprime_witnesses == 0
   [PASS] ckpt BOX TIER 18 |L|=246652 re-derived by gen4_count  (re-derived 246652)
@@ -43,101 +47,3 @@ battery939band start; python 3.12.16; ckpt rows: BOX tiers [15, 16, 17, 18, 19],
 [BB16R] EO heartbeat 0/18979 (0s)
 [BB16R] EO lane: 32938937 (o,c) pair-checks; sum-hits so far 19226
 [BB16R] OO heartbeat 0/18979 (0s)
-[BB16R] OO lane: 15921934 (a,b) pair-checks; total sum-hits 32544
-[BB16R] sum-hit census: 32544 total; 0 COPRIME (witnesses); 32544 rejected (gcd > 1). First 12:
-[BB16R]   sum-hit: 50000 + 625 = 50625  (gcd = 625)
-[BB16R]   sum-hit: 250000 + 3125 = 253125  (gcd = 3125)
-[BB16R]   sum-hit: 1250000 + 15625 = 1265625  (gcd = 15625)
-[BB16R]   sum-hit: 4050000 + 50625 = 4100625  (gcd = 50625)
-[BB16R]   sum-hit: 121500000 + 50625 = 121550625  (gcd = 50625)
-[BB16R]   sum-hit: 6250000 + 78125 = 6328125  (gcd = 78125)
-[BB16R]   sum-hit: 1336336 + 83521 = 1419857  (gcd = 83521)
-[BB16R]   sum-hit: 76832 + 117649 = 194481  (gcd = 2401)
-[BB16R]   sum-hit: 12150000 + 151875 = 12301875  (gcd = 151875)
-[BB16R]   sum-hit: 364500000 + 151875 = 364651875  (gcd = 151875)
-[BB16R]   sum-hit: 9335088 + 194481 = 9529569  (gcd = 194481)
-[BB16R]   sum-hit: 20250000 + 253125 = 20503125  (gcd = 253125)
-[BB16R] bracket: largest 4-powerful <= 1e16 = 10000000000000000; smallest above = 10000168186414464
-[ckpt] BAND939 TIER 16: LIMIT=1e16 |L|=73698 E=54720 O=18979 EO_checks=32938937 OO_checks=15921934 sumhits=32544 coprime_witnesses=0 bracket=[10000000000000000,10000168186414464] t=2.6s
-  [PASS] BOX re-run at 1e16: ZERO coprime witnesses
-  [PASS] BOX determinism: every TIER 16 row (original + re-run) has sumhits=32544, EO=32938937, OO=15921934  (4 rows)
-=== R3CAL: r=3 box c <= 1e+09: |L|=3720 (E=2562, O=1159) ===
-[R3] 3-powerful mod-8 buckets: 1:325 3:291 5:274 7:269
-[R3] EO=168292 OO=145884 checks; sum-hits 2037
-[R3]   sum-hit: 216 + 27 = 243  gcd=27
-[R3]   sum-hit: 648 + 81 = 729  gcd=81
-[R3]   sum-hit: 10000 + 125 = 10125  gcd=125
-[R3]   sum-hit: 1944 + 243 = 2187  gcd=243
-[R3]   sum-hit: 50000 + 625 = 50625  gcd=625
-[R3]   sum-hit: 5832 + 729 = 6561  gcd=729
-[R3]   sum-hit: 17496 + 2187 = 19683  gcd=2187
-[R3]   sum-hit: 250000 + 3125 = 253125  gcd=3125
-[R3]   sum-hit: 27000 + 3375 = 30375  gcd=3375
-[R3]   sum-hit: 81000 + 3375 = 84375  gcd=3375
-[R3]   sum-hit: 270000 + 3375 = 273375  gcd=3375
-[R3]   sum-hit: 8100000 + 3375 = 8103375  gcd=3375
-[R3]   sum-hit: 78608 + 4913 = 83521  gcd=4913
-[R3]   sum-hit: 52488 + 6561 = 59049  gcd=6561
-[R3]   sum-hit: 3511808 + 6859 = 3518667  gcd=6859
-[R3]   sum-hit: 864 + 9261 = 10125  gcd=27
-[R3]   sum-hit: 74088 + 9261 = 83349  gcd=9261
-[R3]   sum-hit: 444528 + 9261 = 453789  gcd=9261
-[R3]   sum-hit: 81000 + 10125 = 91125  gcd=10125
-[R3]   sum-hit: 243000 + 10125 = 253125  gcd=10125
-[R3] coprime triples found: 1
-[R3] CALIBRATION TARGET 271^3 + 2^3*3^5*73^3 = 919^3: 19902511 + 756249048 = 776151559  found=True
-[R3] *** WITNESS (756249048, 19902511, 776151559) ***
-  VERIFY[R3CAL] a=756249048 b=19902511 c=776151559
-    M1 (sympy): a={2: 3, 3: 5, 73: 3} b={271: 3} c={919: 3}
-    M2 (trial div to n^(1/4)): a={2: 3, 3: 5, 73: 3} b={271: 3} c={919: 3}  agree=True
-    a+b==c:True  m1:True m2:True  pairwise-coprime:True
-    *** WITNESS R3CAL VERIFIED ***
-[R3] r3cal done (0.0s)
-  [PASS] R3CAL rediscovers the certified r=3 witness 271^3 + 2^3*3^5*73^3 = 919^3 (architecture soundness)
-=== T4: SPOT CHECKS (dual factorization: sympy vs trial-div to n^1/4) ===
-  [PASS] sum-hit 625+50000=50625: dual factorizations agree, all three 4-powerful, gcd=625 > 1 (the rejection reason)
-  [PASS] sum-hit 250000+3125=253125: dual factorizations agree, all three 4-powerful, gcd=3125 > 1 (the rejection reason)
-  [PASS] sum-hit 1336336+83521=1419857: dual factorizations agree, all three 4-powerful, gcd=83521 > 1 (the rejection reason)
-  [PASS] sum-hit 76832+117649=194481: dual factorizations agree, all three 4-powerful, gcd=2401 > 1 (the rejection reason)
-  [PASS] sum-hit 20250000+253125=20503125: dual factorizations agree, all three 4-powerful, gcd=253125 > 1 (the rejection reason)
-  [PASS] tier boundary 1e19 IS 4-powerful: 2^19 * 5^19 = 10^19 (exponents 19 >= 4)
-  [PASS] bracket value above 1e19 = 10000016183478687961 dual-factorized, 4-powerful  ({7: 4, 19: 6, 97: 4})
-  [PASS] bracket value above 1e16 = 10000168186414464 dual-factorized, 4-powerful  ({2: 7, 3: 12, 43: 5})
-  [PASS] engine bracket re-derivation at 1e19: below = 10^19, above = 7^4*19^6*97^4 = 10000016183478687961
-  [PASS] engine bracket re-derivation at 1e16: below = 10^16, above = 2^7*3^12*43^5 = 10000168186414464
-  [PASS] the EO lane law on the census: every even 4-powerful in the 1e4 census is 0 mod 16 (16, 32, ..., 10000)
-  [PASS] the OO lane law: 81 + 243 = 324 with 324 % 16 = 4 != 0 (blocked)
-  [PASS] character basis: p^4 == 1 (mod 16) for every odd prime p <= 500
-=== T5: THE DENSITY LAW CONSTANTS (the full derivation, numeric) ===
-  [PASS] G_4 arithmetic-path dual (direct product vs log-space): rel diff < 1e-12
-  [PASS] G_4 truncation dual (1e6 vs 2e6, both integral-tailed): rel diff < 0.5%  (G_4(1e6)=9.6868, G_4(2e6)=9.6829)
-  G_4 = prod_p (1+p^-5/4+p^-3/2+p^-7/4) ~ 9.6868  (engine quick value at 1e5: 9.7119; 2e6 route: 9.6829)
-  G_4^odd = G_4/(2*L~_2) = 2.3383;  G_4^even = 9.6868 - 2.3383 = 7.3485
-  [PASS] character machinery: Q_trivial(1/4) == 2*G_4^odd (the twisted-product algebra cross-check)  (Q00=4.676683, 2*Godd=4.676683)
-  [PASS] mu_r normalization: sum = 1
-  mu_r (asymptotic mod-16 measures, character products to 1e6):
-    1:0.3006  3:0.1246  5:0.0933  7:0.0865  9:0.1380  11:0.1056  13:0.0829  15:0.0684
-    mu_emp(1e16): 1:0.3398  3:0.1244  5:0.0868  7:0.0783  9:0.1398  11:0.1007  13:0.0737  15:0.0564   (nO=18979)
-    mu_emp(1e19): 1:0.3278  3:0.1246  5:0.0886  7:0.0809  9:0.1394  11:0.1024  13:0.0765  15:0.0599   (nO=113406)
-    mu_emp(1e21): 1:0.3220  3:0.1246  5:0.0896  7:0.0820  9:0.1391  11:0.1031  13:0.0779  15:0.0617   (nO=369613)
-  [PASS] mu_1 trends toward the asymptotic value from above (finite-x: 1e16 > 1e19 > 1e21 > asymp)  (0.3398 > 0.3278 > 0.3220 > 0.3006)
-  [PASS] asymptotic mu_r vs empirical mu_r(1e19): max class deviation < 0.03  (max dev = 0.0272)
-  M_16 = sum mu_r^2 + (1/2) sum mu_r mu_-r = 0.2165 (asymp), 0.2262 (emp at 1e19)  [uniform-classes value: 0.1875]
-  K_odd = prod_(p odd) (1 - pi_p^2) = 0.4800   (pi_2 = 0.7586, pi_3 = 0.5812, pi_5 = 0.3765)
-  B(1/4,1/4) = Gamma(1/4)^2/sqrt(pi) = 7.4163
-  Lambda_4 (asymptotic constants) = K*(G_e*G_o^2/16)*B*M = 1.9354
-  Lambda_4 (calibrated at the 1e19 census) = 1.2217 (G_e^emp=5.969, G_o^emp=2.017)
-  BAND LAW  E[1e15,1e19] = Lambda*(1e15^-1/4 - 1e19^-1/4): 3.097e-04 (asymp) / 1.955e-04 (emp)
-  TAIL LAW  E[1e19,inf] = Lambda*1e19^-1/4:                3.442e-05 (asymp) / 2.173e-05 (emp)
-  per-decade decay ratio 10^-1/4 = 0.5623 (each decade contributes 56% of the previous)
-  [PASS] the certified zero in [1e15,1e19] agrees with the law: expected count < 1e-3 in BOTH constant versions  (3.10e-04 / 1.96e-04)
-  [PASS] the tail beyond 1e19 < 1e-3 (the asymptotic lane is closed)  (3.44e-05 / 2.17e-05)
-=== T6: THE CRITICAL-DIMENSION ROWS + WITNESSES ===
-  [PASS] r=4 SUBCRITICAL: the band integrand exponent 3/4 - 2 = -5/4 < -1 (3 < 4)
-  [PASS] r=3 CRITICAL: 3/3 - 2 = -1 exactly (3 = 3; log-divergent witness scale)
-  [PASS] r=2 SUPERCRITICAL: 3/2 - 2 = -1/2 > -1 (3 > 2; power-law growth)
-  [PASS] r=2 witness re-verified: 1 + 8 = 9, all 2-powerful, pairwise coprime
-  [PASS] r=3 witness w1 re-verified: a+b=c, all 3-powerful (min exp >= 3), pairwise coprime
-  [PASS] r=3 witness w2 re-verified: a+b=c, all 3-powerful (min exp >= 3), pairwise coprime
-battery939band total 22.8s
-BATTERY939BAND_ALL_GREEN  (66/66 tests green)

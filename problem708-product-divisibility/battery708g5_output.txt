@@ -1,0 +1,60 @@
+=== #708 T3 THE g(5) MASTER VERIFICATION BATTERY (Erdos708G5.lean) ===
+(A) banked regression (census DP route):
+   A=[6, 10, 14, 15, 21]: worst over t=1..40 = 5 (banked 5) at t=1 [OK]
+   A=[6, 10, 14, 15, 21, 35]: worst over t=1..40 = 5 (banked 5) at t=1 [OK]
+   A=[10, 12, 15, 20]: worst over t=1..300 = 5 (banked 5) at t=50 [OK]
+   A=[5, 10, 12, 15, 20]: worst over t=1..300 = 6 (banked 6) at t=50 [OK]
+(A) GREEN
+
+(B) THE BOX CONSTRUCTION [2,16] x t=1..40 (3003 A's x 40 windows):
+    box705 = all 5-subsets of [2,16]: 3003 sets (C(15,5)=3003)
+    (i) coverExact(exactly-5 cover exists) over the whole box: 120120 instances, 0 failures [OK] (13.1s)
+    (ii) minB <= 5 via census DP (independent cross): 0 violations [OK] (47.7s)
+
+(C) THE BOX EXCLUSION + EXACT ROW A=[2,3,4,5,6] at t=1 (window {2..7}):
+    full enumeration: covering subsets = [(5, (2, 3, 4, 5, 6))] (min size 5)
+    coverFrom(<=4) = false (no 4-subset covers): True
+    census DP: minB = 5; sympy-route DP: minB = 5
+(C) GREEN
+
+(D) THE g(5) >= 6 KILL: A=[5,10,12,15,20] at t=50 (window {51..70}):
+    brute (full enumeration by size 0..6): minB = 6, witness [51, 52, 55, 60, 65, 70]
+    prod(A) = 180000; prod(B) = 39819780000; prod(A) | prod(B): True
+    coverFrom(<=5) = false (no <=5-subset covers): True (0.0s)
+    census DP: minB = 6; sympy-route DP: minB = 6
+(D) GREEN
+
+(E) THE LADDER ROWS (unboxed lower bounds):
+    A=[10, 12, 15, 20] t=50: brute=5 no-<=4-cover=True dp=5 sympy=5 witness=[51, 52, 55, 60, 70] [OK]  # g(4) >= 5 (the t=50 window escapes the t<=40 box)
+    A=[5, 6, 9, 10, 12, 15] t=54: brute=7 no-<=6-cover=True dp=7 sympy=7 witness=[55, 56, 57, 60, 63, 65, 66] [OK]  # g(6) >= 7 (3-axis composite)
+(E) GREEN
+
+(F) THE g(5) CENSUS CHECKPOINT RECOUNT (sympy route, all 3003 rows, [2,16] x t<=40):
+    rows recounted: 3003, mismatches: 0 [OK] (38.6s)
+    ckpt global claim: max=5 at [[2, 3, 4, 5, 6], 1]; rows global max: 5 (forcing-6 count: 0)
+
+(G) DP-vs-BRUTE equalities (random box sample + hard A's):
+    264 pairs, 0 mismatches [OK]
+
+(H) THE g(7) >= 8 LADDER ROW (round-2 strike, A=[3,5,6,9,10,12,15] t=54):
+    prod(A) = 1458000 = 2^4*3^6*5^3; brute (full enum 0..8): minB = 8, witness [55, 56, 57, 60, 63, 65, 66, 69]
+    coverFrom(<=7) = false (no <=7-subset covers): True
+    census DP: minB = 8; sympy-route DP: minB = 8
+    prod(witness) = 196437208968000; prod(A) | prod(B): True
+    3-axis ALL-FORCED check: 3-multiples [57, 60, 63, 66, 69] (v3 1,1,2,1,1 = 6 = 3^6 demand, ALL forced); 5-multiples [55, 60, 65] single-5, ALL forced
+(H) GREEN
+
+(I) THE PERIODIC-LAW CROSS-CERTIFICATION (periodic708_ckpt.json):
+    family A=[5, 10, 12, 15, 20] (L=180000, hard 6): 800 hard windows re-derived by sympy route (0 mismatches, 0.5s); class law mod 1800 exact: True
+    family A=[10, 12, 15, 20] (L=36000, hard 5): 160 hard windows re-derived by sympy route (0 mismatches, 0.1s); class law mod 1800 exact: True
+    family A=[5, 6, 9, 10, 12, 15] (L=486000, hard 7): 1440 hard windows re-derived by sympy route (0 mismatches, 0.8s); class law mod 5400 exact: True
+    class laws: A=[5, 10, 12, 15, 20]: mod 1800, 8 classes, hard 800; A=[10, 12, 15, 20]: mod 1800, 8 classes, hard 160; A=[5, 6, 9, 10, 12, 15]: mod 5400, 16 classes, hard 1440
+    (i) sympy re-derivation at ALL hard windows (all families): mismatches 0
+    (ii) class-law set equality over the full periods: True
+    (iii) sampled non-class windows (< hardval): 180 checked, 0 violations
+    (iv) periodicity boundary (t vs t+L, sympy, A5): 6 checked, 0 fails
+    (v) brute at far hard windows of A5 (t=3650, 1129, 179929): all minB = 6
+(I) GREEN
+
+BATTERY VERDICT: GREEN (A=True B=True C=True D=True E=True F=True G=True H=True I=True)
+BATTERY708G5_ALL_GREEN
