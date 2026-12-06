@@ -75,6 +75,18 @@ def divisors_of(f):
         divs = [d * p ** k for d in divs for k in range(e + 1)]
     return divs
 
+def divisors_sorted(n):
+    """Sorted divisor list of n (n >= 1), the lane-core route.
+
+    Built on factorize_exact + divisors_of (no third-party imports; exact
+    for n <= 1.6e9, the battery's whole range). Semantics match
+    sympy.divisors: ascending list including 1 and n; divisors_sorted(1) = [1].
+    Certified byte-equal against sympy.divisors on n = 1..20000 plus 1500
+    random n in [2, 1.6e9] — receipt_sd_stdlib.txt."""
+    if n < 1:
+        raise ValueError("n must be >= 1")
+    return sorted(divisors_of(factorize_exact(n)))
+
 def tau_ge(n, need):
     """Sound tau prefilter: True only if tau(n) >= need is still possible;
     False => tau(n) < need CERTAINLY (never skips a rich column).

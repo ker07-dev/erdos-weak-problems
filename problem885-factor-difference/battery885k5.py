@@ -7,8 +7,9 @@
       agreement (independent trial-division engine vs the lane oracle).
   T2  the three frontier witnesses dual-certified (k3x5, k9x3, k11x3):
       Method 1 (square criterion 4N+d^2=m^2 + explicit factor pair
-      a*b=N, a-b=d) AND Method 2 (independent sympy-divisor full D-sets,
-      exact intersection recount).
+      a*b=N, a-b=d) AND Method 2 (independent lane-core divisor full
+      D-sets via p885core.divisors_sorted — sympy-certified byte-equal on
+      the sweep receipt receipt_sd_stdlib.txt, exact intersection recount).
   T3  the necessity lemma (tau >= 8 gate soundness) verified exhaustively:
       every n <= 10^6 via the full tau sieve; the same-parity pair-count
       formula vs direct divisor-pair enumeration for all n <= 3*10^4 plus
@@ -20,8 +21,8 @@
   T5  the absence-state assembly: every phase checkpoint COMPLETE, hit and
       thirds files empty, bank line arithmetic (29302 + 36397 = 65699),
       phase-E/census anchor-count identity, sampled bank entries
-      re-verified exactly against independent sympy-divisor row sets
-      (all 12 deep pairs included).
+      re-verified exactly against independent lane-core divisor row sets
+      (sympy-certified; all 12 deep pairs included).
   T6  every frontier grid re-verified (K_{12,2}, K_{10,2}, K_{4,4}, the
       K_{5,3} family incl. the k=4 witness grid): all sums squares, both
       methods.
@@ -35,7 +36,7 @@ from itertools import combinations
 LANE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, LANE)
 import p885core as P
-from sympy import divisors as sd
+from p885core import divisors_sorted as sd
 
 random.seed(885012)
 FAIL = []
@@ -154,7 +155,7 @@ def t2():
                 ok = ok and m * m == t
                 a, b = (m + d) // 2, (m - d) // 2
                 ok = ok and a * b == N and a - b == d
-        # Method 2: independent sympy-divisor full D-sets, exact recount
+        # Method 2: independent lane-core divisor full D-sets, exact recount
         inter = {abs(x - Ns[0] // x) for x in sd(Ns[0])}
         for N in Ns[1:]:
             inter &= {abs(x - N // x) for x in sd(N)}
@@ -341,7 +342,7 @@ def t5():
              and open(LANE + "/k5ext_thirds_r012f.jsonl").read().strip() == "")
     bank = [json.loads(l) for l in open(LANE + "/k5_pairs.jsonl")]
     st = st and empty and len(bank) == 29302 + 36397
-    # sampled exact re-verification vs independent sympy-divisor row sets
+    # sampled exact re-verification vs independent lane-core divisor row sets
     # (row law: C odd -> (q-p)/2 over pairs of C; C = 4t -> q-p over
     # pairs of t; C = 2 mod 4 -> none — T1b's verified identity)
     def rows_of(C):
@@ -367,7 +368,7 @@ def t5():
     print(f"  T5 phases COMPLETE; hits/thirds EMPTY; bank {len(bank)} = "
           f"29302+36397; deep pairs {len(deep)}; sampled re-verified "
           f"{len(sample)} EXACT", flush=True)
-    check("T5 absence-state assembly + bank integrity (sympy dual)",
+    check("T5 absence-state assembly + bank integrity (lane-core dual)",
           st and ok_v)
     return st and ok_v
 

@@ -1,0 +1,2 @@
+p885core.divisors_sorted vs sympy.divisors: checked=21500 mismatches=0 verdict=CERT_GREEN
+sweep1: all n in [1, 20000]; sweep2: 1500 random n in [2, 1.6e9]; seed 885012; list equality (ascending, 1 and n included).
