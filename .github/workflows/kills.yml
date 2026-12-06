@@ -5,6 +5,7 @@ on:
     paths:
       - FC/**
       - comparator-official/**
+      - deepmind-comparator/**
       - bulldoze/problem271-stanley-a2/StanleyA2.lean
       - bulldoze/problem404-padic-kernel/KernelLaw.lean
       - bulldoze/problem261-two-solutions/**
@@ -100,6 +101,17 @@ jobs:
   # the whole board went red with zero jobs started (runs 44967816376+).
   # The five DM kernel bodies were already merged as steps of one job; that
   # job is now honestly named kernel-dm-w82.
+  kernel-dm-fidelity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: "Kernel DM-Fidelity (S109 G5) — the kernel-statement-fidelity gate: all twelve canonical DeepMind statements (deepmind-comparator/DM_*.lean) parsed (header + typed theorem declaration), provenance-classed (PINNED at e1528c85 / UNPINNED-HISTORICAL per gap log S108), upstream formal_proof attributes recorded (107/289/306), lane mounts byte-checked for drift (61/107/142 IDENTICAL; nine open mounts honestly listed) — the S108 gap-log G5 build"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 deepmind-comparator/fidelity_gate.py 2>&1 | tee fidelity_gate_ci.log || { echo "G5_GATE_EXIT_NONZERO"; tail -60 fidelity_gate_ci.log; exit 1; }
+          grep -qF "G5_KERNEL_STATEMENT_FIDELITY_GATE_GREEN" fidelity_gate_ci.log || { echo "G5_MARKER_MISSING"; exit 1; }
+          echo KERNEL_DM_FIDELITY_GREEN=1
   kernel-dm-w82:
     runs-on: ubuntu-24.04
     steps:
