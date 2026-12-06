@@ -1,0 +1,38 @@
+P1 SPLICE IDENTITY (universal): residual numerator == 8D^2(v^2-u^4-D) : True
+P2 INVERSE SPLICE (universal): residual numerator == 0 on E_D : True
+
+P4 CLASS TABLE (D <= 200):
+  IGNITED (non-torsion certified) : 32
+  REPR-BUT-SCREEN-UNKNOWN         : 6
+  NO y=1-REPRESENTATION (D mod 16 in the 8 excluded classes) : 162
+  IGNITED D's: [3, 8, 15, 19, 20, 24, 35, 40, 48, 51, 63, 73, 80, 84, 88, 99, 104, 105, 115, 120, 128, 129, 143, 144, 148, 159, 163, 168, 175, 180, 195, 200]
+  SCREEN-UNKNOWN D's: [9, 33, 65, 68, 153, 185]
+  NO-REPR count by residue class: {0: 8, 1: 10, 2: 13, 3: 5, 4: 8, 5: 13, 6: 13, 7: 13, 8: 5, 9: 7, 10: 12, 11: 12, 12: 12, 13: 12, 14: 12, 15: 7}
+
+  sample certificates (x, z, P, screen-point, doubling depth k):
+    D=3: (x,z)=(1,2) P=(6,12) screen-at 2^2P=(54,-396) on-curve=True
+    D=8: (x,z)=(1,3) P=(8,16) screen-at 2^1P=(9,-21) on-curve=True
+    D=15: (x,z)=(1,4) P=(10,20) screen-at 2^1P=(16,-56) on-curve=True
+    D=19: (x,z)=(3,10) P=(38,228) screen-at 2^0P=(38,228) on-curve=True
+    D=20: (x,z)=(2,6) P=(20,80) screen-at 2^1P=(9,-3) on-curve=True
+    D=24: (x,z)=(1,5) P=(12,24) screen-at 2^1P=(25,-115) on-curve=True
+    D=35: (x,z)=(1,6) P=(14,28) screen-at 2^1P=(36,-204) on-curve=True
+    D=40: (x,z)=(3,11) P=(40,240) screen-at 2^0P=(40,240) on-curve=True
+    D=48: (x,z)=(1,7) P=(16,32) screen-at 2^1P=(49,-329) on-curve=True
+    D=51: (x,z)=(5,26) P=(102,1020) screen-at 2^0P=(102,1020) on-curve=True
+    D=63: (x,z)=(1,8) P=(18,36) screen-at 2^1P=(64,-496) on-curve=True
+    D=73: (x,z)=(6,37) P=(146,1752) screen-at 2^0P=(146,1752) on-curve=True
+    D=80: (x,z)=(1,9) P=(20,40) screen-at 2^1P=(81,-711) on-curve=True
+    D=84: (x,z)=(2,10) P=(28,112) screen-at 2^1P=(25,-85) on-curve=True
+    D=88: (x,z)=(3,13) P=(44,264) screen-at 2^0P=(44,264) on-curve=True
+
+INFINITUDE SPOT-CHECK (evidence for the mechanism; D=15 = IT-15):
+  D=15: P=(10,20), 2P=(Fraction(16, 1), Fraction(-56, 1))  (sign-sibling (16,56) = banked IT-15 point)
+    1: 1^4 + 15*1^4 = 4^2   [check: True]
+    1: -7^4 + 15*4^4 = 79^2   [check: True]
+    1: 191^4 + 15*33^4 = 36724^2   [check: True]
+    1: 1439^4 + 15*4424^4 = 75829441^2   [check: True]
+    1: -1526209^4 + 15*530335^4 = 2571433591444^2   [check: True]
+    1: 656537273^4 + 15*231471372^4 = 478390155076490959^2   [check: True]
+
+DCLASS_S107_ALL_GREEN
