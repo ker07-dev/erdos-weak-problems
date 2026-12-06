@@ -686,7 +686,7 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos708g5.log; then echo "708-G5_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos708g5.log | head -40; exit 1; fi
           grep -qF "E708_G5_KERNEL_GREEN" erdos708g5.log
           grep -E "'E708G5.e708_composition_law' (does not depend on any axioms|depends on axioms)" erdos708g5.log
-          timeout 900 python3 problem708-product-divisibility/battery708g5.py 2>&1 | tee battery708g5_ci.log || { echo "BATTERY708G5_BATTERY_EXIT_NONZERO"; tail -80 battery708g5_ci.log; exit 1; }
+          timeout 1800 python3 problem708-product-divisibility/battery708g5.py 2>&1 | tee battery708g5_ci.log || { echo "BATTERY708G5_BATTERY_EXIT_NONZERO"; tail -80 battery708g5_ci.log; exit 1; }
           grep -qF "BATTERY708G5_ALL_GREEN" battery708g5_ci.log || { echo "BATTERY708G5_MARKER_MISSING"; tail -80 battery708g5_ci.log; exit 1; }
           echo 708-G5_KERNEL_GREEN=1
       - name: "Kernel 686-GK (S101 T4) - THE GENERAL-k MASTER ORACLE LAW (5 laws) + the FIRST k=4 WITNESS (t,m,n)=(2378,1679,32) + cross-k interlock at node 1679 + square-form scarcity k<=32"

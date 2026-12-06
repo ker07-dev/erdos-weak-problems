@@ -394,3 +394,39 @@ what the campaign records declare; this cell's unconditional complete
 strikes are the LOWER-bound ladder theorem g(n) ≥ n+1 for every n = 3..7
 (with exact witness rows) and the exact periodic laws of the three ladder
 families — stated as exactly that, no more.
+
+---
+
+## S109 CURE NOTE (2026-12-06) — the exact route is now dependency-free
+
+The "sympy route" mentions above are the HISTORICAL record of the certification
+instrument as it ran through S107 (where sympy was present locally).  In the
+kernel-a CI stance sympy is absent, and run 47636844733 on 2d61551 caught the
+third masked-bomb instance of the class live: battery phase (F) called
+`minB_sympy` unguarded and `factorint` was an undefined name there
+(`NameError: name 'factorint' is not defined`, battery708g5.py:70 via :264).
+
+THE S109 ROOT CURE (battery708g5.py, this commit):
+
+1. Route 2 is renamed `minB_exact` and factors with `factorint_exact` —
+   pure-Python sieved trial division, exact for every n < 1001^2 = 1,002,001
+   (any composite n below the bound has a prime factor <= sqrt(n) < 1001),
+   bound-checked defensively, call range n <= 486,015.  ZERO third-party
+   imports anywhere in the kernel-a battery chain — the masked-bomb CLASS is
+   dead, not just the instance.
+2. New phase (J): wherever sympy IS installed (local certification stance),
+   EVERY integer the battery factored this run — 29,204 distinct integers,
+   the exact real call range recorded in FACTORED — is re-factored by
+   sympy.factorint and compared: 0 mismatches.  In the CI stance correctness
+   rests on the exactness theorem above plus this local receipt.
+3. All route-2 phases that were sympy-gated (C/D/E columns, F recount, I
+   re-derivations, periodicity boundary) now RUN in CI instead of printing
+   None — the battery is STRONGER in CI than before the crash, not weaker.
+4. The 708 battery step timeout 900 -> 1800 (kills.yml): the now-live route-2
+   phases plus the already-800s box phase need the headroom.
+
+Verdicts, both stances, this commit: BATTERY708G5_ALL_GREEN —
+CI stance (sympy blocked) 185.2s local exit 0; sympy stance GREEN with the
+(J) 29,204-integer 0-mismatch certification.  The historical sympy-route
+rows above stay as the S107 record; every new receipt (battery708g5_output.txt)
+carries the exact-route labels and the (J) certification line.

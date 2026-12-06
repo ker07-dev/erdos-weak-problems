@@ -12,27 +12,37 @@ assembled from, by INDEPENDENT routes:
       census DP.  Zero failures required.
   (C) THE BOX EXCLUSION + EXACT ROW: minB([2,3,4,5,6], 1) = 5 EXACT —
       full enumeration of ALL subsets of the window {2..7} + the
-      coverFrom ≤4 exclusion mirror + DP + independent sympy route.
+      coverFrom ≤4 exclusion mirror + DP + the independent exact route.
   (D) THE g(5) >= 6 KILL: minB([5,10,12,15,20], 50) = 6 EXACT — full
       enumeration by size (0..6) of ALL subsets of the window {51..70} +
-      the coverFrom ≤5 exclusion mirror + DP + sympy route + the witness
+      the coverFrom ≤5 exclusion mirror + DP + exact route + the witness
       [51,52,55,60,65,70] divisibility recheck.
   (E) THE LADDER ROWS: minB([10,12,15,20], 50) = 5 (g(4) >= 5 unboxed)
       and minB([5,6,9,10,12,15], 54) = 7 (g(6) >= 7 unboxed) — same
-      quadruple routes (full enumeration + exclusion mirror + DP + sympy).
+      quadruple routes (full enumeration + exclusion mirror + DP + exact).
   (F) THE CENSUS CHECKPOINT RECOUNT: every row of g5_census_ckpt.json
-      (the 3003-row box census) re-derived with the INDEPENDENT sympy
-      factorint route — full row-by-row equality.
+      (the 3003-row box census) re-derived with the INDEPENDENT exact
+      factorization route — full row-by-row equality.
   (G) DP-vs-BRUTE equalities on a random box sample + the hard A's.
   (H) THE g(7) >= 8 LADDER ROW (round-2 strike): minB([3,5,6,9,10,12,15],
       54) = 8 — the quadruple routes + the 3-axis-ALL-FORCED witness
       [55,56,57,60,63,65,66,69] divisibility recheck.
   (I) THE PERIODIC-LAW CROSS-CERTIFICATION: the periodic708_ckpt.json
       records (A5/A4/A6 families) — every hard window re-derived by the
-      INDEPENDENT sympy route; the class laws (mod 1800 / mod 5400)
+      INDEPENDENT exact route; the class laws (mod 1800 / mod 5400)
       re-checked for consistency; sampled non-class windows; brute at
       far hard windows; periodicity boundary spot-checks.
+  (J) EXACT-ROUTE CROSS-CERTIFICATION: where sympy IS installed (local
+      certification stance), EVERY integer factored this run (the exact
+      real call range, recorded in FACTORED) is re-factored by
+      sympy.factorint and compared — full-agreement gate.  In the CI
+      stance (no sympy) correctness rests on the exactness theorem:
+      trial division by all sieved primes ≤ 1000 is exact for every
+      n < 1001² = 1,002,001, and the battery's call range is n ≤ 486,015
+      (the L=486,000 family's far window edge + max(A)).
 
+S109 ROOT CURE (the third masked-bomb instance of the class, killed at
+root): route 2 no longer touches sympy AT ALL — see factorint_exact.
 Output: battery708g5_output.txt (the receipt log).
 Final marker on full green: BATTERY708G5_ALL_GREEN.
 """
@@ -46,11 +56,64 @@ sys.path.insert(0, HERE)
 
 from engine708_g5 import minB_dp, minB_wf, window_factors, factorize
 
+# sympy is OPTIONAL from S109 on: used ONLY for the (J) cross-certification
+# of the exact route where it happens to be installed.  No battery phase
+# depends on it — the S109 class kill.
 try:
-    from sympy import factorint
+    import sympy
     SYMPY = True
 except ImportError:
     SYMPY = False
+
+# ------------------------------------------------- exact factorization route
+# S109 ROOT CURE, dependency-free: trial division by the sieved primes <=
+# 1000.  EXACT for every n < 1001**2 = 1,002,001 (any composite n below the
+# bound has a prime factor <= sqrt(n) < 1001); the defensive bound check
+# turns any out-of-range call into a loud failure, never a silent wrong
+# answer.  The battery's whole call range is n <= 486,015 (the L=486,000
+# family's far window edge + max(A)) << 1,002,001.
+# Every integer factored is recorded in FACTORED for the (J) certification.
+_SIEVE_N = 1000
+_sv = bytearray([1]) * (_SIEVE_N + 1)
+_sv[0] = _sv[1] = 0
+for _i in range(2, int(_SIEVE_N ** 0.5) + 1):
+    if _sv[_i]:
+        _sv[_i * _i:: _i] = bytearray(len(_sv[_i * _i:: _i]))
+PRIMES = [i for i in range(_SIEVE_N + 1) if _sv[i]]
+FACTORED = set()
+_fcache = {}
+
+
+def factorint_exact(n):
+    """Exact factorization dict {p: e} by sieved trial division.
+    Exact for n < 1001**2 (bound-checked defensively).  Records every
+    call for the (J) sympy cross-certification of the real call range."""
+    if n >= 2:
+        FACTORED.add(n)
+    f = _fcache.get(n)
+    if f is None:
+        if n < 2:
+            f = {}
+        elif n >= (_SIEVE_N + 1) ** 2:
+            raise RuntimeError(
+                f"factorint_exact: n={n} beyond the exactness bound "
+                f"{_SIEVE_N}**2 - 1 — refusing to guess")
+        else:
+            f = {}
+            m = n
+            for p in PRIMES:
+                if p * p > m:
+                    break
+                if m % p == 0:
+                    e = 0
+                    while m % p == 0:
+                        m //= p
+                        e += 1
+                    f[p] = e
+            if m > 1:
+                f[m] = f.get(m, 0) + 1
+        _fcache[n] = f
+    return f
 
 LOG = []
 
@@ -60,20 +123,22 @@ def log(s=""):
     LOG.append(s)
 
 
-# ---------------------------------------------------------------- route 2: sympy DP
-def minB_sympy(A, t):
-    """Independent route: sympy factorint factorization + exponent-demand DP."""
+# ------------------------------------------------- route 2: exact DP (S109)
+def minB_exact(A, t):
+    """Independent route: exact-factorization + exponent-demand DP.
+    Dependency-free since S109 (factorint_exact); sympy-certified on the
+    real call range by phase (J) wherever sympy is installed."""
     M = max(A)
     lo, hi = t + 1, t + M
     D = {}
     for a in A:
-        for p, e in factorint(a).items():
+        for p, e in factorint_exact(a).items():
             D[p] = D.get(p, 0) + e
     ps = sorted(D)
     k = len(ps)
     start = tuple(D[p] for p in ps)
     idx = {p: i for i, p in enumerate(ps)}
-    wf = [factorint(b) for b in range(lo, hi + 1)]
+    wf = [factorint_exact(b) for b in range(lo, hi + 1)]
     cur = {start: 0}
     zero = (0,) * k
     for fb in wf:
@@ -203,9 +268,9 @@ log(f"    full enumeration: covering subsets = {cov_c} "
 nocov4 = not coverFrom_mirror(P_c, win_c, 4, 1)
 log(f"    coverFrom(<=4) = false (no 4-subset covers): {nocov4}")
 s_dp = minB_wf(A_c, window_factors(6, 1))
-s_sy = minB_sympy(A_c, 1) if SYMPY else None
-log(f"    census DP: minB = {s_dp}; sympy-route DP: minB = {s_sy}")
-okC = (cov_c[0][0] == 5 and nocov4 and s_dp == 5 and (not SYMPY or s_sy == 5))
+s_sy = minB_exact(A_c, 1)
+log(f"    census DP: minB = {s_dp}; exact-route DP: minB = {s_sy}")
+okC = (cov_c[0][0] == 5 and nocov4 and s_dp == 5 and s_sy == 5)
 log(f"(C) {'GREEN' if okC else 'RED'}")
 
 # ---------------------------------------------------------------- (D) THE KILL
@@ -223,9 +288,9 @@ nocov5 = not coverFrom_mirror(P_d, win_d, 5, 1)
 log(f"    coverFrom(<=5) = false (no <=5-subset covers): {nocov5} "
     f"({time.time()-t0:.1f}s)")
 s_dp = minB_wf(A_d, window_factors(20, 50))
-s_sy = minB_sympy(A_d, 50) if SYMPY else None
-log(f"    census DP: minB = {s_dp}; sympy-route DP: minB = {s_sy}")
-okD = (s_br == 6 and nocov5 and s_dp == 6 and (not SYMPY or s_sy == 6))
+s_sy = minB_exact(A_d, 50)
+log(f"    census DP: minB = {s_dp}; exact-route DP: minB = {s_sy}")
+okD = (s_br == 6 and nocov5 and s_dp == 6 and s_sy == 6)
 log(f"(D) {'GREEN' if okD else 'RED'}")
 
 # ---------------------------------------------------------------- (E) ladder rows
@@ -242,17 +307,17 @@ for A, t, w, tag in [
     s_br, B_br = minB_brute(A, t, kmax=w)
     nocov = not coverFrom_mirror(P, win, w - 1, 1)
     s_dp = minB_wf(A, window_factors(M, t))
-    s_sy = minB_sympy(A, t) if SYMPY else None
-    st = "OK" if (s_br == w and nocov and s_dp == w and (not SYMPY or s_sy == w)) else "FAIL"
+    s_sy = minB_exact(A, t)
+    st = "OK" if (s_br == w and nocov and s_dp == w and s_sy == w) else "FAIL"
     if st == "FAIL":
         okE = False
     log(f"    A={A} t={t}: brute={s_br} no-<={w-1}-cover={nocov} dp={s_dp} "
-        f"sympy={s_sy} witness={B_br} [{st}]  # {tag}")
+        f"exact={s_sy} witness={B_br} [{st}]  # {tag}")
 log(f"(E) {'GREEN' if okE else 'RED'}")
 
 # ---------------------------------------------------------------- (F) census recount
 log("")
-log("(F) THE g(5) CENSUS CHECKPOINT RECOUNT (sympy route, all 3003 rows, [2,16] x t<=40):")
+log("(F) THE g(5) CENSUS CHECKPOINT RECOUNT (exact route, all 3003 rows, [2,16] x t<=40):")
 t0 = time.time()
 d = json.load(open(os.path.join(HERE, "g5_census_ckpt.json")))
 mism = 0
@@ -261,7 +326,7 @@ for r in d["rows"]:
     A = r["A"]
     worst = 0
     for t in range(1, 41):
-        worst = max(worst, minB_sympy(A, t))
+        worst = max(worst, minB_exact(A, t))
     n += 1
     if worst != r["worst"]:
         mism += 1
@@ -304,17 +369,17 @@ P_h = mprod(A_h)
 s_br, B_br = minB_brute(A_h, t_h, kmax=8)
 nocov7 = not coverFrom_mirror(P_h, win_h, 7, 1)
 s_dp_h = minB_wf(A_h, window_factors(M_h, t_h))
-s_sy_h = minB_sympy(A_h, t_h) if SYMPY else None
+s_sy_h = minB_exact(A_h, t_h)
 log(f"    prod(A) = {P_h} = 2^4*3^6*5^3; brute (full enum 0..8): minB = {s_br}, "
     f"witness {B_br}")
 log(f"    coverFrom(<=7) = false (no <=7-subset covers): {nocov7}")
-log(f"    census DP: minB = {s_dp_h}; sympy-route DP: minB = {s_sy_h}")
+log(f"    census DP: minB = {s_dp_h}; exact-route DP: minB = {s_sy_h}")
 log(f"    prod(witness) = {mprod(B_br)}; prod(A) | prod(B): {mprod(B_br) % P_h == 0}")
 m3 = [x for x in win_h if x % 3 == 0]
 m5 = [x for x in win_h if x % 5 == 0]
 log(f"    3-axis ALL-FORCED check: 3-multiples {m3} (v3 1,1,2,1,1 = 6 = "
     f"3^6 demand, ALL forced); 5-multiples {m5} single-5, ALL forced")
-okH = (s_br == 8 and nocov7 and s_dp_h == 8 and (not SYMPY or s_sy_h == 8)
+okH = (s_br == 8 and nocov7 and s_dp_h == 8 and s_sy_h == 8
        and mprod(B_br) % P_h == 0)
 log(f"(H) {'GREEN' if okH else 'RED'}")
 
@@ -338,47 +403,44 @@ for fam in ck["families"]:
     m, classes = cl["m"], set(cl["classes"])
     famnames.append(f"A={A}: mod {m}, {len(classes)} classes, hard {len(H)}")
     t0 = time.time()
-    # (i) every hard window re-derived by the independent sympy route
+    # (i) every hard window re-derived by the independent exact route
     mismI = 0
-    if SYMPY:
-        for t in H:
-            if minB_sympy(A, t) != hv:
-                mismI += 1
-                log(f"    !!! sympy-route MISMATCH at hard t={t} (A={A})")
+    for t in H:
+        if minB_exact(A, t) != hv:
+            mismI += 1
+            log(f"    !!! exact-route MISMATCH at hard t={t} (A={A})")
     mismI_tot += mismI
     # (ii) class-law consistency: H == {t in [0,L): t mod m in classes}
     Hre = set(t for t in range(L) if (t % m) in classes)
     cl_ok = (Hre == set(H)) and (len(H) == fam["hard_count"])
     cl_all = cl_all and cl_ok
-    # (iii) sampled non-class windows: minB < hardval (sympy route)
-    if SYMPY:
-        cands = [t for t in random.sample(range(L), 60) if (t % m) not in classes]
-        for t in cands:
-            if minB_sympy(A, t) >= hv:
-                bad3_tot += 1
-                log(f"    !!! non-class window t={t} has minB >= {hv} (A={A})")
-        noncls_tot += len(cands)
+    # (iii) sampled non-class windows: minB < hardval (exact route)
+    cands = [t for t in random.sample(range(L), 60) if (t % m) not in classes]
+    for t in cands:
+        if minB_exact(A, t) >= hv:
+            bad3_tot += 1
+            log(f"    !!! non-class window t={t} has minB >= {hv} (A={A})")
+    noncls_tot += len(cands)
     log(f"    family A={A} (L={L}, hard {hv}): {len(H)} hard windows re-derived "
-        f"by sympy route ({mismI} mismatches, {time.time()-t0:.1f}s); "
+        f"by exact route ({mismI} mismatches, {time.time()-t0:.1f}s); "
         f"class law mod {m} exact: {cl_ok}")
-# (iv) periodicity boundary: minB(t) == minB(t+L) at samples (sympy)
+# (iv) periodicity boundary: minB(t) == minB(t+L) at samples (exact route)
 bad4 = 0
 n4 = 0
-if SYMPY:
-    A5f = [5, 10, 12, 15, 20]
-    L5 = 180000
-    for t in [50, 51, 1128, 1729, 90000, 179000]:
-        if minB_sympy(A5f, t) != minB_sympy(A5f, t + L5):
-            bad4 += 1
-            log(f"    !!! periodicity spot FAIL at t={t}")
-        n4 += 1
+A5f = [5, 10, 12, 15, 20]
+L5 = 180000
+for t in [50, 51, 1128, 1729, 90000, 179000]:
+    if minB_exact(A5f, t) != minB_exact(A5f, t + L5):
+        bad4 += 1
+        log(f"    !!! periodicity spot FAIL at t={t}")
+    n4 += 1
 log("    class laws: " + "; ".join(famnames))
-log(f"    (i) sympy re-derivation at ALL hard windows (all families): "
+log(f"    (i) exact re-derivation at ALL hard windows (all families): "
     f"mismatches {mismI_tot}")
 log(f"    (ii) class-law set equality over the full periods: {cl_all}")
 log(f"    (iii) sampled non-class windows (< hardval): {noncls_tot} checked, "
     f"{bad3_tot} violations")
-log(f"    (iv) periodicity boundary (t vs t+L, sympy, A5): {n4} checked, {bad4} fails")
+log(f"    (iv) periodicity boundary (t vs t+L, exact route, A5): {n4} checked, {bad4} fails")
 # (v) brute at far hard windows of A5
 far_ok = True
 A5f = [5, 10, 12, 15, 20]
@@ -393,11 +455,35 @@ if not (mismI_tot == 0 and cl_all and bad3_tot == 0 and bad4 == 0 and far_ok):
     okI = False
 log(f"(I) {'GREEN' if okI else 'RED'}")
 
+# ------------------------------------------------- (J) exact-route certification
+log("")
+log("(J) EXACT-ROUTE CROSS-CERTIFICATION (real call range, recorded in FACTORED):")
+cert_n = 0
+cert_bad = 0
+if SYMPY:
+    from sympy import factorint
+    t0 = time.time()
+    for n in sorted(FACTORED):
+        if dict(factorint(n)) != _fcache[n]:
+            cert_bad += 1
+            if cert_bad <= 5:
+                log(f"    !!! factorization MISMATCH at n={n}: "
+                    f"exact={_fcache[n]} sympy={dict(factorint(n))}")
+    cert_n = len(FACTORED)
+    log(f"    {cert_n} distinct integers factored this run, all cross-checked "
+        f"against sympy.factorint ({cert_bad} mismatches) "
+        f"({time.time()-t0:.1f}s)")
+okJ = (cert_bad == 0) if SYMPY else True
+log(f"    CI stance (no sympy): correctness rests on the exactness theorem "
+    f"(sieved primes <= 1000 exact for n < 1001^2; call range n <= 486,015) "
+    f"+ the (J) local certification receipt.")
+log(f"(J) {'GREEN' if okJ else 'RED'} (sympy {'present' if SYMPY else 'ABSENT'})")
+
 # ---------------------------------------------------------------- verdict
 log("")
-verdict = all([okA, okB, okC, okD, okE, okF, okG, okH, okI])
+verdict = all([okA, okB, okC, okD, okE, okF, okG, okH, okI, okJ])
 log(f"BATTERY VERDICT: {'GREEN' if verdict else 'RED'} "
-    f"(A={okA} B={okB} C={okC} D={okD} E={okE} F={okF} G={okG} H={okH} I={okI})")
+    f"(A={okA} B={okB} C={okC} D={okD} E={okE} F={okF} G={okG} H={okH} I={okI} J={okJ})")
 log("BATTERY708G5_ALL_" + ("GREEN" if verdict else "RED"))
 
 with open(os.path.join(HERE, "battery708g5_output.txt"), "w") as f:
