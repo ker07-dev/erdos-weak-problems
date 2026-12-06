@@ -1,0 +1,143 @@
+== S109 #203: the large-prime seam — extended-palette scan + structural verification ==
+scan range: primes q in [20000, 10000000); tiers [65520, 110880, 138600]
+[setup 9.0s]
+
+tier 65520: G_N = gcd(2^N-1, 3^N-1) has 153 digits
+  HIT: q = 21841 divides G_65520
+  HIT: q = 24571 divides G_65520
+  HIT: q = 26209 divides G_65520
+  HIT: q = 65521 divides G_65520
+  HIT: q = 131041 divides G_65520
+  scanned 662317 primes in 3.1s; palette-eligible hits in [20000,10000000): 5
+
+tier 110880: G_N = gcd(2^N-1, 3^N-1) has 164 digits
+  HIT: q = 20161 divides G_110880
+  HIT: q = 55441 divides G_110880
+  HIT: q = 110881 divides G_110880
+  HIT: q = 332641 divides G_110880
+  scanned 662317 primes in 0.6s; palette-eligible hits in [20000,10000000): 4
+
+tier 138600: G_N = gcd(2^N-1, 3^N-1) has 178 digits
+  HIT: q = 34651 divides G_138600
+  HIT: q = 55441 divides G_138600
+  HIT: q = 92401 divides G_138600
+  HIT: q = 110251 divides G_138600
+  scanned 662317 primes in 0.7s; palette-eligible hits in [20000,10000000): 4
+
+== structural verification of every new row (banked standard, v1-v4) ==
+  q = 21841: h = 2184 (recomputed 2184) | 65520: True; exists-g certificate (alpha,beta)=(14,1853) in image: True  -> row VERIFIED
+  q = 24571: h = 8190 (recomputed 8190) | 65520: True; exists-g certificate (alpha,beta)=(6143,4873) in image: True  -> row VERIFIED
+  q = 26209: h = 6552 (recomputed 6552) | 65520: True; exists-g certificate (alpha,beta)=(4101,3583) in image: True  -> row VERIFIED
+  q = 65521: h = 16380 (recomputed 16380) | 65520: True; exists-g certificate (alpha,beta)=(14294,14901) in image: True  -> row VERIFIED
+  q = 131041: h = 32760 (recomputed 32760) | 65520: True; exists-g certificate (alpha,beta)=(7092,2051) in image: True  -> row VERIFIED
+  q = 20161: h = 10080 (recomputed 10080) | 110880: True; exists-g certificate (alpha,beta)=(4763,1835) in image: True  -> row VERIFIED
+  q = 55441: h = 4620 (recomputed 4620) | 110880: True; exists-g certificate (alpha,beta)=(2064,3901) in image: True  -> row VERIFIED
+  q = 110881: h = 11088 (recomputed 11088) | 110880: True; exists-g certificate (alpha,beta)=(10881,3847) in image: True  -> row VERIFIED
+  q = 332641: h = 55440 (recomputed 55440) | 110880: True; exists-g certificate (alpha,beta)=(34602,7943) in image: True  -> row VERIFIED
+  q = 34651: h = 34650 (recomputed 34650) | 138600: True; exists-g certificate (alpha,beta)=(7753,625) in image: True  -> row VERIFIED
+  q = 55441: h = 4620 (recomputed 4620) | 138600: True; exists-g certificate (alpha,beta)=(2064,3901) in image: True  -> row VERIFIED
+  q = 92401: h = 46200 (recomputed 46200) | 138600: True; exists-g certificate (alpha,beta)=(10411,10728) in image: True  -> row VERIFIED
+  q = 110251: h = 3150 (recomputed 3150) | 138600: True; exists-g certificate (alpha,beta)=(1899,1649) in image: True  -> row VERIFIED
+
+extension bank written: /home/z/my-project/TO-PUBLISH/LAX/lane-203-cover/pal_dlog_ext_S109.json (13 verified rows)
+[bank + verify done 14.0s]
+
+== v5: bank-integrity re-read ==
+v5 bank-integrity re-read: PASS (13 rows)
+
+== consequence runs on the EXTENDED palette ==
+
+tier 65520: workspace palette 51 primes, B = 6023/5460 = 1.103114
+  extended palette 56 primes (+5 from [20000,10000000)), B_ext = 2411/2184 = 1.103938 (delta 0.000824)
+  extended rows present: re-running T16 on the extended palette (guard 6M)
+    core [5, 7, 11, 13, 17]: room 2880, fine 5, tuples 46080
+
+==============================================================================
+TIER N=65520   [tag S109 ext 65520 core5]   base core C0 = [5, 7, 11, 13, 17]
+==============================================================================
+exact palette: 56 primes; B = 2411/2184 = 1.103938; B-1 = 0.103938
+room |im(psi_C0)| = 2880
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 17]
+coarse primes: 50
+fine max coverage maxU = 1529 of 2880  (EXACT inclusion-exclusion over 46080 tuples; argmin target tuple (0, 0, 0, 1, 3))
+M_min (exact min missed) = 1351  = 0.469097 of the room
+B(fine) = 53/80 = 0.662500;  B(tail) = 9641/21840 = 0.441438
+TC(M_min) = 555742/455 = 1221.410989   [room-units 1221.410989010989 of 2880]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 50})
+Criterion M_min > TC(M_min): 1351 > 1221.4110 ?  -> KILLED
+  kill factor = 614705/555742 = 1.1061
+kappa histogram (coarse): {3: 3, 7: 4, 5: 3, 13: 4, 35: 4, 4: 1, 14: 1, 21: 1, 65: 4, 15: 1, 10: 1, 91: 3, 12: 1, 105: 2, 28: 1, 455: 3, 39: 2, 42: 1, 195: 1, 26: 1, 78: 1, 84: 1, 364: 1, 140: 1, 1365: 2, 546: 1, 273: 1}
+    core [5, 7, 11, 13, 17, 19]: room 8640, fine 6, tuples 829440
+
+==============================================================================
+TIER N=65520   [tag S109 ext 65520 core6]   base core C0 = [5, 7, 11, 13, 17, 19]
+==============================================================================
+exact palette: 56 primes; B = 2411/2184 = 1.103938; B-1 = 0.103938
+room |im(psi_C0)| = 8640
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 17, 19]
+coarse primes: 49
+fine max coverage maxU = 4915 of 8640  (EXACT inclusion-exclusion over 829440 tuples; argmin target tuple (0, 0, 0, 1, 3, 1))
+M_min (exact min missed) = 3725  = 0.431134 of the room
+B(fine) = 517/720 = 0.718056;  B(tail) = 25283/65520 = 0.385882
+TC(M_min) = 288322/91 = 3168.373626   [room-units 3168.3736263736264 of 8640]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 49})
+Criterion M_min > TC(M_min): 3725 > 3168.3736 ?  -> KILLED
+  kill factor = 338975/288322 = 1.1757
+kappa histogram (coarse): {7: 4, 5: 3, 3: 2, 13: 4, 35: 5, 4: 1, 14: 1, 21: 1, 65: 4, 15: 1, 10: 1, 91: 3, 12: 1, 105: 1, 28: 1, 455: 3, 39: 2, 42: 1, 195: 1, 26: 2, 84: 1, 364: 1, 140: 1, 1365: 2, 546: 1, 273: 1}
+
+tier 110880: workspace palette 56 primes, B = 8159/6930 = 1.177345
+  extended palette 61 primes (+5 from [20000,10000000)), B_ext = 26123/22176 = 1.177985 (delta 0.000640)
+  extended rows present: re-running T16 on the extended palette (guard 6M)
+    core [5, 7, 11, 23, 13]: room 7920, fine 5, tuples 31680
+
+==============================================================================
+TIER N=110880   [tag S109 ext 110880 core5]   base core C0 = [5, 7, 11, 23, 13]
+==============================================================================
+exact palette: 61 primes; B = 26123/22176 = 1.177985; B-1 = 0.177985
+room |im(psi_C0)| = 7920
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 23]
+coarse primes: 54
+fine max coverage maxU = 4250 of 7920  (EXACT inclusion-exclusion over 31680 tuples; argmin target tuple (0, 0, 0, 1, 0))
+M_min (exact min missed) = 3670  = 0.463384 of the room
+B(fine) = 38/55 = 0.690909;  B(tail) = 54007/110880 = 0.487076
+TC(M_min) = 52259/14 = 3732.785714   [room-units 3732.785714285714 of 7920]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 54})
+Criterion M_min > TC(M_min): 3670 > 3732.7857 ?  -> NOT killed by this criterion
+kappa histogram (coarse): {4: 2, 3: 4, 7: 3, 5: 2, 10: 2, 11: 1, 35: 2, 22: 1, 28: 2, 21: 1, 15: 1, 8: 1, 70: 1, 55: 3, 14: 1, 88: 2, 33: 2, 77: 3, 12: 1, 154: 3, 105: 2, 220: 2, 165: 1, 42: 1, 84: 1, 132: 1, 140: 2, 264: 1, 385: 2, 840: 1, 924: 1, 420: 1}
+    core [5, 7, 11, 23, 13, 17]: room 31680, fine 6, tuples 506880
+
+==============================================================================
+TIER N=110880   [tag S109 ext 110880 core6]   base core C0 = [5, 7, 11, 23, 13, 17]
+==============================================================================
+exact palette: 61 primes; B = 26123/22176 = 1.177985; B-1 = 0.177985
+room |im(psi_C0)| = 31680
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 17, 23]
+coarse primes: 53
+fine max coverage maxU = 18170 of 31680  (EXACT inclusion-exclusion over 506880 tuples; argmin target tuple (0, 0, 0, 1, 3, 0))
+M_min (exact min missed) = 13510  = 0.426452 of the room
+B(fine) = 663/880 = 0.753409;  B(tail) = 47077/110880 = 0.424576
+TC(M_min) = 90424/7 = 12917.714286   [room-units 12917.714285714286 of 31680]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 53})
+Criterion M_min > TC(M_min): 13510 > 12917.7143 ?  -> KILLED
+  kill factor = 47285/45212 = 1.0459
+kappa histogram (coarse): {3: 4, 7: 4, 5: 3, 11: 2, 35: 4, 4: 1, 14: 1, 21: 1, 15: 1, 8: 1, 10: 1, 55: 3, 44: 2, 33: 2, 77: 4, 12: 1, 105: 3, 28: 1, 110: 1, 165: 1, 42: 1, 84: 1, 132: 1, 154: 2, 220: 1, 264: 1, 385: 2, 140: 1, 840: 1, 924: 1}
+
+tier 138600: workspace palette 55 primes, B = 151981/138600 = 1.096544
+  extended palette 60 primes (+5 from [20000,10000000)), B_ext = 38023/34650 = 1.097345 (delta 0.000801)
+  extended rows present: re-running T16 on the extended palette (guard 6M)
+    core [5, 7, 11, 23, 13]: room 7920, fine 5, tuples 31680
+
+==============================================================================
+TIER N=138600   [tag S109 ext 138600 core5]   base core C0 = [5, 7, 11, 23, 13]
+==============================================================================
+exact palette: 60 primes; B = 38023/34650 = 1.097345; B-1 = 0.097345
+room |im(psi_C0)| = 7920
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 23]
+coarse primes: 52
+fine max coverage maxU = 4250 of 7920  (EXACT inclusion-exclusion over 31680 tuples; argmin target tuple (0, 0, 0, 1, 0))
+M_min (exact min missed) = 3670  = 0.463384 of the room
+B(fine) = 38/55 = 0.690909;  B(tail) = 14083/34650 = 0.406436
+TC(M_min) = 1190208/385 = 3091.449351   [room-units 3091.4493506493504 of 7920]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 52})
+Criterion M_min > TC(M_min): 3670 > 3091.4494 ?  -> KILLED
+  kill factor = 706475/595104 = 1.1871
+kappa histogram (coarse): {3: 4, 7: 3, 5: 2, 10: 2, 11: 1, 35: 2, 22: 1, 25: 4, 21: 1, 15: 2, 70: 1, 55: 3, 14: 1, 33: 2, 77: 3, 154: 3, 105: 2, 175: 4, 165: 1, 42: 1, 275: 1, 1925: 1, 825: 1, 385: 3, 5775: 1, 770: 1, 525: 1}
+    core [5, 7, 11, 23, 13, 19]: room 23760, fine 7, tuples 112907520
+    SKIPPED on the 6M-tuple guard (recorded verbatim)
+
+[elapsed 292.1s] DONE S109 203 engine — verification-first, kills only on verified rows

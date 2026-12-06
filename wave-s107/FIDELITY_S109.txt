@@ -1,0 +1,98 @@
+== G5 KERNEL-STATEMENT-FIDELITY GATE (S109) ==
+canonical set: 12 files in deepmind-comparator/
+provenance pin: e1528c85e79cbeb98f16943eeef9079c068c79e7 (2026-12-06, per gap log S108)
+
+DM_61.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_61); formal_proof attribute present: False
+  sha256: 5153aa684b59e09c…
+  canonical statement: theorem erdos_61 : ∀ {α : Type*} [Fintype α] [DecidableEq α] (H : SimpleGraph α), ∃ c > (0 : ℝ), IsErdosHajnalLowerBound H (fun n : ℕ => (n : ℝ) ^ c) := by sorry /-- Erdő
+  M lane mount: IDENTICAL (problem61-erdos-hajnal/DM_61.lean)
+
+DM_107.lean  [UNPINNED-HISTORICAL]
+  C canonical: OK (header True, theorem erdos_107); formal_proof attribute present: True
+  sha256: 43f42ea2429d2d75…
+  canonical statement: theorem erdos_107 : ∀ n ≥ 3, f n = 2^(n - 2) + 1 := by sorry set_option linter.style.formal_proof_palomar false in /-- For every $n ≥ 3$, there exists $N$ such that any $
+  M lane mount: IDENTICAL (problem107-happy-ending/DM_107.lean)
+
+DM_142.lean  [UNPINNED-HISTORICAL]
+  C canonical: OK (header True, theorem erdos_142); formal_proof attribute present: False
+  sha256: 333a54afa93a43a9…
+  canonical statement: theorem erdos_142 (k : ℕ) : (fun N => (r k N : ℝ)) ~[atTop] erdos_142.answer := by sorry /-- Show that $r_k(N) = o_k(N / \log N)$, where $r_k(N)$ the largest possible siz
+  M lane mount: IDENTICAL (problem142-ap-free/DM_142.lean)
+
+DM_203.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_203); formal_proof attribute present: False
+  sha256: 95bd5e27309b519e…
+  canonical statement: theorem erdos_203 : ∃ m, m.Coprime 6 ∧ ∀ k l, ¬ (2^k * 3^l * m + 1).Prime := by sorry -- TODO(rdivyanshu): add statements about covering system and odd integers `m` such 
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_289.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_289); formal_proof attribute present: True
+  sha256: 514b99b07849ccc6…
+  canonical statement: theorem erdos_289 : (∀ᶠ k : ℕ in atTop, ∃ I : Fin k → ℕ × ℕ, (∀ i, (I i).1 < (I i).2) ∧ (∀ i j, i ≠ j → (I i).2 + 1 < (I j).1 ∨ (I j).2 + 1 < (I i).1) ∧ ∑ i, ∑ n ∈ .Icc (
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_306.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_306); formal_proof attribute present: True
+  sha256: 7a5d90ac5eef1608…
+  canonical statement: theorem erdos_306 : ∀ (q : ℚ), 0 < q → Squarefree q.den → ∃ k : ℕ, ∃ (n : Fin (k + 1) → ℕ), n 0 = 1 ∧ StrictMono n ∧ (∀ i ∈ Finset.Icc 1 (Fin.last k), ω (n i) = 2 ∧ Ω (n 
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_406.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_406); formal_proof attribute present: False
+  sha256: c46c2984a3ce4d88…
+  canonical statement: theorem erdos_406 : { n | n.isPowerOfTwo ∧ Nat.digits 3 n ⊆ [0, 1] }.Finite := by sorry /-- If we only allow the digits $1$ and $2$ then $2^{15}$ seems to be the largest 
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_686.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_686); formal_proof attribute present: False
+  sha256: edca997d47e3773a…
+  canonical statement: theorem erdos_686 : ∀ N ≥ (2 : ℕ), ∃ᵉ (k ≥ 2) (n : ℕ) (m ≥ n + k), (N : ℚ) = (∏ i ∈ Finset.Icc 1 k, (m + i)) / (∏ i ∈ Finset.Icc 1 k, (n + i)) := by sorry /-- Can every s
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_727.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_727); formal_proof attribute present: False
+  sha256: 6a5dd25646dc313b…
+  canonical statement: theorem erdos_727 : ∀ k ≥ 2, Set.Infinite {n : ℕ | (Nat.factorial (n + k)) ^ 2 ∣ Nat.factorial (2 * n)} := by sorry /-- It is open even for $k = 2$. Let $k = 2$. Does $((
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_885.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_885); formal_proof attribute present: False
+  sha256: e656e948f8f036c6…
+  canonical statement: theorem erdos_885 : ∀ k ≥ 1, ∃ Ns : Finset ℕ, (∀ n ∈ Ns, 1 ≤ n) ∧ Ns.card = k ∧ (⋂ n ∈ Ns, factorDifferenceSet n).ncard ≥ k := by sorry /-- Erdős and Rosenfeld [ErRo97] p
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_939.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_939); formal_proof attribute present: False
+  sha256: d0be86b6940893ff…
+  canonical statement: theorem erdos_939 : ∀ r ≥ 4, (Erdos939Sums r).Nonempty := by sorry /-- If $r≥4$, are there at most finitely many sums of $r-2$ coprime $r$-powerful numbers that are thems
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+DM_1056.lean  [PINNED]
+  C canonical: OK (header True, theorem erdos_1056); formal_proof attribute present: False
+  sha256: 85edda291ce75626…
+  canonical statement: theorem erdos_1056 : ∀ k ≥ 2, ∃ (p : ℕ) (_ : p.Prime) (boundaries : Fin (k + 1) → ℕ) (_ : StrictMono boundaries), AllModProdEqualsOne p boundaries := by sorry /-- This is
+  M lane mount: ABSENT (no lane-side DM_<n>.lean — open mount)
+
+== GATE SUMMARY ==
+    n  canonical provenance           formal_proof mount      mount_path
+   61  OK        PINNED               False        IDENTICAL  problem61-erdos-hajnal/DM_61.lean
+  107  OK        UNPINNED-HISTORICAL  True         IDENTICAL  problem107-happy-ending/DM_107.lean
+  142  OK        UNPINNED-HISTORICAL  False        IDENTICAL  problem142-ap-free/DM_142.lean
+  203  OK        PINNED               False        ABSENT     -
+  289  OK        PINNED               True         ABSENT     -
+  306  OK        PINNED               True         ABSENT     -
+  406  OK        PINNED               False        ABSENT     -
+  686  OK        PINNED               False        ABSENT     -
+  727  OK        PINNED               False        ABSENT     -
+  885  OK        PINNED               False        ABSENT     -
+  939  OK        PINNED               False        ABSENT     -
+ 1056  OK        PINNED               False        ABSENT     -
+
+canonicals OK: 12/12
+mounts IDENTICAL: 3; DIFFERS: none; ABSENT(open): [203, 289, 306, 406, 686, 727, 885, 939, 1056]
+formal_proof attributes seen upstream: [107, 289, 306]
+
+GATE VERDICT: GREEN — every canonical parses and no lane mount drifts from its pinned bytes
+(ABSENT mounts are open mounts, honestly listed — the next mount TODO, not drift)
+G5_KERNEL_STATEMENT_FIDELITY_GATE_GREEN

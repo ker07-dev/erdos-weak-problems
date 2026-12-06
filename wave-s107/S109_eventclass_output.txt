@@ -1,0 +1,48 @@
+== S109 #1056: the event-class reconstruction (plain channel) ==
+primes < 20000: 2262 (2260 checked, p >= 5)
+
+== (R1) the reconstruction identity: mult_chain(1) = 3 + 2A+ + B+ + B- + c ==
+    primes checked: 2260; decomposition mismatches: 0
+    mirror-law violations (P1/P2 + dual-method walk): 0
+
+== (R2) the census reproduced (constraints from banked S108 T-D) ==
+    mult histogram:  {3: 782, 4: 707, 5: 427, 6: 213, 7: 96, 8: 24, 9: 7, 10: 3, 11: 1}
+    extras computed: {0: 782, 1: 707, 2: 427, 3: 213, 4: 96, 5: 24, 6: 7, 7: 3, 8: 1}
+    extras banked:   {0: 782, 1: 707, 2: 427, 3: 213, 4: 96, 5: 24, 6: 7, 7: 3, 8: 1}
+    census reproduced EXACTLY: True
+
+== (R3) the classes, per residue split (banked T-D tables) ==
+    p ≡ 1 mod 4 extras: {0: 527, 1: 280, 2: 186, 3: 81, 4: 35, 5: 11, 6: 4, 7: 1} == banked: True
+    p ≡ 3 mod 4 extras: {0: 255, 1: 427, 2: 241, 3: 132, 4: 61, 5: 13, 6: 3, 7: 2, 8: 1} == banked: True
+    midpoint event c(p): 582 primes carry m! ≡ +1 (banked T-B: 582) — match: True
+
+== (R4) the reconstructed event classes (histograms over 2260 primes) ==
+    A+ (odd pairs, worth 2 chain hits each):      {0: 1783, 1: 425, 2: 49, 3: 2, 4: 1}
+    A- (odd -1-carriers, worth 0 chain hits):     {0: 1779, 1: 422, 2: 54, 3: 5}
+    B+ (even +1 singles, worth 1 chain hit):      {0: 1750, 1: 453, 2: 55, 3: 1, 4: 1}
+    B- (even -1-carriers, worth 1 chain hit):     {0: 1773, 1: 426, 2: 53, 3: 7, 4: 1}
+    (the first draft shipped without B-; 487 mismatches caught it PRE-artifact —
+     the pairing identity FORCES the class: even j! ≡ -1 mirrors to a +1 hit)
+
+== (R5) carrier forensics (banked T-D spot facts) ==
+    smallest extra carrier: p=17 (A+=1 B+=0 B-=0 c=0), extras at [5, 11]
+    banked: p=17, extras at j=[5, 11] — S109 reading: ONE odd pair {5, 11} (A+=1):
+    5 odd below m=8, mirror 11 forced by (P1) — reconstruction explains it EXACTLY
+    heaviest: extras=8 at p=3011 (A+=4 B+=0 B-=0 c=0), extras [611, 723, 749, 805, 2205, 2261, 2287, 2399]
+    banked: p=3011, 8 extras
+
+== (R6) the PCL/EMM gate (re-mount ONLY if definitions rebuilt) ==
+    plain-channel extras >= 3 (would violate the register's identity max 4 under
+    ANY identification with the register's classes): 344 primes < 20000
+    best shape-reading of the register law (base 2 = the forced Wilson pair
+    {1, p-2}) still falsified: 2A+Bp+Bm+c reaches 8 — the register's channel
+    is NOT the plain chain under any reading; no surviving file defines it
+    VERDICT: register event classes stay definition-blocked — PCL/EMM stay
+    UN-MOUNTED (no fabrication), disjunction A.1 stays exactly as banked.
+
+S109 RECONSTRUCTION VERDICT: GREEN 
+    (identity exact 2260/2260, mirror law 0 violations, census + residue tables
+    + midpoint count reproduced byte-exact)
+P1056_S109_EVENT_CLASSES_RECONSTRUCTED_GREEN
+
+[elapsed 42.1s] DONE S109 1056 engine

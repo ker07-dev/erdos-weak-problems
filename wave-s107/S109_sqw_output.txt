@@ -1,0 +1,75 @@
+== S109 #939: order-based non-torsion certificates + the square-w filter ==
+certification primes (all > 12, Mazur torsion bound): [13, 17, 19, 23, 29, 31, 37, 41]
+square-w filter window: n = 2..120 per lane, digit cap 120000
+
+---------- lane D = 243, generator P = (54, 324) on E: Y^2 = X^3 - 972X ----------
+  P on E over Q: True
+  good primes used: [13, 17, 19, 23, 29, 31, 37, 41]
+  #E(F_p): [20, 26, 20, 24, 26, 32, 40, 34]
+  ord of P mod p: [10, 26, 10, 12, 13, 32, 20, 34]
+  G = gcd(N_p) = 2  (any torsion order m <= 12 must divide G)
+  divisors of G up to 12: [1, 2]
+  VERDICT (A): kP != O for EVERY divisor k <= 12 of G — P is NON-TORSION. Certificate: Mazur torsion bound 12 + injective reduction at all 8 good primes > 12 + exact-Q arithmetic. UNCONDITIONAL.
+  ---- Part B: the square-w filter over nP, n = 2..120 ----
+    rows accepted (exact solutions of x^4 + 243 z^4 = w^2): 119
+    square-w hits (c-seam rows): 0
+    max coordinate digits reached: 3919
+    VERDICT (B): NO square-w row in n = 2..120 — FINITE-RANGE negative evidence, NOT a proof of absence (the per-D square-w sub-family is Faltings-finite by the banked dimension law; absence in a finite window settles nothing at infinity).
+
+---------- lane D = 729, generator P = (162, 1944) on E: Y^2 = X^3 - 2916X ----------
+  P on E over Q: True
+  good primes used: [13, 17, 19, 23, 29, 31, 37, 41]
+  #E(F_p): [20, 20, 20, 24, 40, 32, 36, 52]
+  ord of P mod p: [10, 10, 10, 6, 20, 16, 6, 26]
+  G = gcd(N_p) = 4  (any torsion order m <= 12 must divide G)
+  divisors of G up to 12: [1, 2, 4]
+  VERDICT (A): kP != O for EVERY divisor k <= 12 of G — P is NON-TORSION. Certificate: Mazur torsion bound 12 + injective reduction at all 8 good primes > 12 + exact-Q arithmetic. UNCONDITIONAL.
+  ---- Part B: the square-w filter over nP, n = 2..120 ----
+    rows accepted (exact solutions of x^4 + 729 z^4 = w^2): 119
+    square-w hits (c-seam rows): 0
+    max coordinate digits reached: 13894
+    VERDICT (B): NO square-w row in n = 2..120 — FINITE-RANGE negative evidence, NOT a proof of absence (the per-D square-w sub-family is Faltings-finite by the banked dimension law; absence in a finite window settles nothing at infinity).
+
+---------- lane D = 3125, generator P = (125, 625) on E: Y^2 = X^3 - 12500X ----------
+  P on E over Q: True
+  good primes used: [13, 17, 19, 23, 29, 31, 37, 41]
+  #E(F_p): [10, 26, 20, 24, 40, 32, 26, 52]
+  ord of P mod p: [10, 26, 5, 24, 10, 16, 26, 13]
+  G = gcd(N_p) = 2  (any torsion order m <= 12 must divide G)
+  divisors of G up to 12: [1, 2]
+  VERDICT (A): kP != O for EVERY divisor k <= 12 of G — P is NON-TORSION. Certificate: Mazur torsion bound 12 + injective reduction at all 8 good primes > 12 + exact-Q arithmetic. UNCONDITIONAL.
+  ---- Part B: the square-w filter over nP, n = 2..120 ----
+    rows accepted (exact solutions of x^4 + 3125 z^4 = w^2): 119
+    square-w hits (c-seam rows): 0
+    max coordinate digits reached: 17543
+    VERDICT (B): NO square-w row in n = 2..120 — FINITE-RANGE negative evidence, NOT a proof of absence (the per-D square-w sub-family is Faltings-finite by the banked dimension law; absence in a finite window settles nothing at infinity).
+
+---------- lane D = 3888, generator P = (144, 864) on E: Y^2 = X^3 - 15552X ----------
+  P on E over Q: True
+  good primes used: [13, 17, 19, 23, 29, 31, 37, 41]
+  #E(F_p): [20, 26, 20, 24, 26, 32, 40, 34]
+  ord of P mod p: [5, 13, 5, 6, 13, 16, 10, 17]
+  G = gcd(N_p) = 2  (any torsion order m <= 12 must divide G)
+  divisors of G up to 12: [1, 2]
+  VERDICT (A): kP != O for EVERY divisor k <= 12 of G — P is NON-TORSION. Certificate: Mazur torsion bound 12 + injective reduction at all 8 good primes > 12 + exact-Q arithmetic. UNCONDITIONAL.
+  ---- Part B: the square-w filter over nP, n = 2..120 ----
+    rows accepted (exact solutions of x^4 + 3888 z^4 = w^2): 119
+    square-w hits (c-seam rows): 0
+    max coordinate digits reached: 15672
+    VERDICT (B): NO square-w row in n = 2..120 — FINITE-RANGE negative evidence, NOT a proof of absence (the per-D square-w sub-family is Faltings-finite by the banked dimension law; absence in a finite window settles nothing at infinity).
+
+---------- lane D = 23328, generator P = (324, 1944) on E: Y^2 = X^3 - 93312X ----------
+  P on E over Q: True
+  good primes used: [13, 17, 19, 23, 29, 31, 37, 41]
+  #E(F_p): [10, 16, 20, 24, 34, 32, 50, 32]
+  ord of P mod p: [5, 4, 5, 3, 17, 16, 25, 4]
+  G = gcd(N_p) = 2  (any torsion order m <= 12 must divide G)
+  divisors of G up to 12: [1, 2]
+  VERDICT (A): kP != O for EVERY divisor k <= 12 of G — P is NON-TORSION. Certificate: Mazur torsion bound 12 + injective reduction at all 8 good primes > 12 + exact-Q arithmetic. UNCONDITIONAL.
+  ---- Part B: the square-w filter over nP, n = 2..120 ----
+    rows accepted (exact solutions of x^4 + 23328 z^4 = w^2): 119
+    square-w hits (c-seam rows): 0
+    max coordinate digits reached: 22350
+    VERDICT (B): NO square-w row in n = 2..120 — FINITE-RANGE negative evidence, NOT a proof of absence (the per-D square-w sub-family is Faltings-finite by the banked dimension law; absence in a finite window settles nothing at infinity).
+
+[elapsed 10.1s] DONE S109 939 engine (A = unconditional certificates; B = finite-range evidence, honestly labeled)
