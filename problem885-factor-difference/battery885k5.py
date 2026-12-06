@@ -171,15 +171,18 @@ def t2():
 
 # ===================================================================== T3
 def t3():
-    import numpy as np
+    # pure-Python tau sieve (S107: the numpy strided-slice version is
+    # unavailable on the CI runner — no third-party imports in this battery).
+    # tau[n] = #{d in [1, LIM] : d | n}, identical semantics to the old
+    # np.zeros + tau[d::d] += 1 over d in [1, LIM].
     LIM = 10 ** 6
-    tau = np.zeros(LIM + 1, dtype=np.int32)
-    for d in range(1, LIM + 1):
-        tau[d::d] += 1
-        if d % 50000 == 0:
-            pass
+    tau = [1] * (LIM + 1)      # every n >= 1 has divisor 1
+    tau[0] = 0
+    for d in range(2, LIM + 1):
+        for m in range(d, LIM + 1, d):
+            tau[m] += 1
     # (a) tau sieve vs p885core exact_tau on 2,000 random n
-    ok_a = all(int(tau[n]) == P.exact_tau(n)
+    ok_a = all(tau[n] == P.exact_tau(n)
                for n in (random.randrange(1, LIM + 1) for _ in range(2000)))
 
     def sp_pairs(n):          # same-parity factor pairs p < q of n, direct
