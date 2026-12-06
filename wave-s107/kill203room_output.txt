@@ -1,0 +1,36 @@
+kill203room.py S107-3 exact-room kill engine
+start 2.7s
+
+==============================================================================
+TIER N=27720   [tag re-verify banked T11 kill]   base core C0 = [5, 7, 11, 13, 23]
+==============================================================================
+exact palette: 41 primes; B = 4183/3960 = 1.056313; B-1 = 0.056313
+room |im(psi_C0)| = 7920
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 23]
+coarse primes: 36
+fine max coverage maxU = 4250 of 7920  (EXACT inclusion-exclusion over 31680 tuples; argmin target tuple (0, 0, 0, 1, 0))
+M_min (exact min missed) = 3670  = 0.463384 of the room
+B(fine) = 38/55 = 0.690909;  B(tail) = 1447/3960 = 0.365404
+TC(M_min) = 19408/7 = 2772.571429   [room-units 2772.5714285714284 of 7920]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 36})
+Criterion M_min > TC(M_min): 3670 > 2772.5714 ?  -> KILLED
+  kill factor = 12845/9704 = 1.3237
+kappa histogram (coarse): {3: 4, 7: 3, 5: 2, 10: 2, 11: 1, 35: 2, 22: 1, 21: 1, 15: 1, 70: 1, 55: 3, 14: 1, 33: 2, 77: 3, 154: 3, 105: 2, 165: 1, 42: 1, 385: 2}
+
+[elapsed 5.1s]
+
+==============================================================================
+TIER N=55440   [tag THE 55440 VERDICT]   base core C0 = [5, 7, 11, 13, 23]
+==============================================================================
+exact palette: 52 primes; B = 7163/6160 = 1.162825; B-1 = 0.162825
+room |im(psi_C0)| = 7920
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 23]
+coarse primes: 47
+fine max coverage maxU = 4250 of 7920  (EXACT inclusion-exclusion over 31680 tuples; argmin target tuple (0, 0, 0, 1, 0))
+M_min (exact min missed) = 3670  = 0.463384 of the room
+B(fine) = 38/55 = 0.690909;  B(tail) = 2907/6160 = 0.471916
+TC(M_min) = 25313/7 = 3616.142857   [room-units 3616.1428571428573 of 7920]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 47})
+Criterion M_min > TC(M_min): 3670 > 3616.1429 ?  -> KILLED
+  kill factor = 25690/25313 = 1.0149
+kappa histogram (coarse): {4: 2, 3: 4, 7: 3, 5: 2, 10: 2, 11: 1, 35: 2, 22: 1, 28: 2, 21: 1, 15: 1, 70: 1, 55: 3, 14: 1, 33: 2, 77: 3, 12: 1, 154: 3, 105: 2, 220: 2, 165: 1, 42: 1, 84: 1, 132: 1, 140: 2, 385: 2}
+
+[elapsed 7.5s]
