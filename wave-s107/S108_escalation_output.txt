@@ -1,0 +1,132 @@
+S108 T16 escalation driver — the 65520-class
+[start 0.0s]
+
+##############################################################################
+### TIER 65520  core [5, 7, 11, 13, 17]  [S108 65520 C1]
+##############################################################################
+palette 51 primes; B = 6023/5460 = 1.103114 (B-1 = 0.103114)
+room |im(psi_C0)| = 2880
+fine (kappa=1) count = 5; closure beyond base = []
+fine tuples = prod(h_fine) = 46080
+
+==============================================================================
+TIER N=65520   [tag S108 65520 C1]   base core C0 = [5, 7, 11, 13, 17]
+==============================================================================
+exact palette: 51 primes; B = 6023/5460 = 1.103114; B-1 = 0.103114
+room |im(psi_C0)| = 2880
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 17]
+coarse primes: 46
+fine max coverage maxU = 1529 of 2880  (EXACT inclusion-exclusion over 46080 tuples; argmin target tuple (0, 0, 0, 1, 3))
+M_min (exact min missed) = 1351  = 0.469097 of the room
+B(fine) = 53/80 = 0.662500;  B(tail) = 9623/21840 = 0.440614
+TC(M_min) = 555262/455 = 1220.356044   [room-units 1220.356043956044 of 2880]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 46})
+Criterion M_min > TC(M_min): 1351 > 1220.3560 ?  -> KILLED
+  kill factor = 614705/555262 = 1.1071
+kappa histogram (coarse): {3: 3, 7: 4, 5: 3, 13: 4, 35: 4, 4: 1, 14: 1, 21: 1, 65: 4, 15: 1, 10: 1, 91: 3, 12: 1, 105: 2, 28: 1, 455: 3, 39: 2, 42: 1, 195: 1, 26: 1, 78: 1, 84: 1, 364: 1, 140: 1}
+[tier 65520 core [5, 7, 11, 13, 17] done in 3.1s]
+
+##############################################################################
+### TIER 65520  core [5, 7, 11, 13, 17, 19]  [S108 65520 C2 (larger core)]
+##############################################################################
+palette 51 primes; B = 6023/5460 = 1.103114 (B-1 = 0.103114)
+room |im(psi_C0)| = 8640
+fine (kappa=1) count = 6; closure beyond base = []
+fine tuples = prod(h_fine) = 829440
+
+==============================================================================
+TIER N=65520   [tag S108 65520 C2 (larger core)]   base core C0 = [5, 7, 11, 13, 17, 19]
+==============================================================================
+exact palette: 51 primes; B = 6023/5460 = 1.103114; B-1 = 0.103114
+room |im(psi_C0)| = 8640
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 17, 19]
+coarse primes: 45
+fine max coverage maxU = 4915 of 8640  (EXACT inclusion-exclusion over 829440 tuples; argmin target tuple (0, 0, 0, 1, 3, 1))
+M_min (exact min missed) = 3725  = 0.431134 of the room
+B(fine) = 517/720 = 0.718056;  B(tail) = 25229/65520 = 0.385058
+TC(M_min) = 288034/91 = 3165.208791   [room-units 3165.2087912087914 of 8640]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 45})
+Criterion M_min > TC(M_min): 3725 > 3165.2088 ?  -> KILLED
+  kill factor = 338975/288034 = 1.1769
+kappa histogram (coarse): {7: 4, 5: 3, 3: 2, 13: 4, 35: 5, 4: 1, 14: 1, 21: 1, 65: 4, 15: 1, 10: 1, 91: 3, 12: 1, 105: 1, 28: 1, 455: 3, 39: 2, 42: 1, 195: 1, 26: 2, 84: 1, 364: 1, 140: 1}
+[tier 65520 core [5, 7, 11, 13, 17, 19] done in 118.4s]
+
+##############################################################################
+### TIER 110880  core [5, 7, 11, 23, 13]  [S108 110880 C1]
+##############################################################################
+palette 56 primes; B = 8159/6930 = 1.177345 (B-1 = 0.177345)
+room |im(psi_C0)| = 7920
+fine (kappa=1) count = 5; closure beyond base = []
+fine tuples = prod(h_fine) = 31680
+
+==============================================================================
+TIER N=110880   [tag S108 110880 C1]   base core C0 = [5, 7, 11, 23, 13]
+==============================================================================
+exact palette: 56 primes; B = 8159/6930 = 1.177345; B-1 = 0.177345
+room |im(psi_C0)| = 7920
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 23]
+coarse primes: 51
+fine max coverage maxU = 4250 of 7920  (EXACT inclusion-exclusion over 31680 tuples; argmin target tuple (0, 0, 0, 1, 0))
+M_min (exact min missed) = 3670  = 0.463384 of the room
+B(fine) = 38/55 = 0.690909;  B(tail) = 3371/6930 = 0.486436
+TC(M_min) = 26118/7 = 3731.142857   [room-units 3731.1428571428573 of 7920]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 51})
+Criterion M_min > TC(M_min): 3670 > 3731.1429 ?  -> NOT killed by this criterion
+kappa histogram (coarse): {4: 2, 3: 4, 7: 3, 5: 2, 10: 2, 11: 1, 35: 2, 22: 1, 28: 2, 21: 1, 15: 1, 8: 1, 70: 1, 55: 3, 14: 1, 88: 2, 33: 2, 77: 3, 12: 1, 154: 3, 105: 2, 220: 2, 165: 1, 42: 1, 84: 1, 132: 1, 140: 2, 264: 1, 385: 2}
+[tier 110880 core [5, 7, 11, 23, 13] done in 121.7s]
+
+##############################################################################
+### TIER 110880  core [5, 7, 11, 23, 13, 17]  [S108 110880 C2 (larger core)]
+##############################################################################
+palette 56 primes; B = 8159/6930 = 1.177345 (B-1 = 0.177345)
+room |im(psi_C0)| = 31680
+fine (kappa=1) count = 6; closure beyond base = []
+fine tuples = prod(h_fine) = 506880
+
+==============================================================================
+TIER N=110880   [tag S108 110880 C2 (larger core)]   base core C0 = [5, 7, 11, 23, 13, 17]
+==============================================================================
+exact palette: 56 primes; B = 8159/6930 = 1.177345; B-1 = 0.177345
+room |im(psi_C0)| = 31680
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 17, 23]
+coarse primes: 50
+fine max coverage maxU = 18170 of 31680  (EXACT inclusion-exclusion over 506880 tuples; argmin target tuple (0, 0, 0, 1, 3, 0))
+M_min (exact min missed) = 13510  = 0.426452 of the room
+B(fine) = 663/880 = 0.753409;  B(tail) = 23503/55440 = 0.423936
+TC(M_min) = 90378/7 = 12911.142857   [room-units 12911.142857142857 of 31680]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 50})
+Criterion M_min > TC(M_min): 13510 > 12911.1429 ?  -> KILLED
+  kill factor = 47285/45189 = 1.0464
+kappa histogram (coarse): {3: 4, 7: 4, 5: 3, 11: 2, 35: 4, 4: 1, 14: 1, 21: 1, 15: 1, 8: 1, 10: 1, 55: 3, 44: 2, 33: 2, 77: 4, 12: 1, 105: 2, 28: 1, 110: 1, 165: 1, 42: 1, 84: 1, 132: 1, 154: 2, 220: 1, 264: 1, 385: 2, 140: 1}
+[tier 110880 core [5, 7, 11, 23, 13, 17] done in 190.4s]
+
+##############################################################################
+### TIER 138600  core [5, 7, 11, 23, 13]  [S108 138600 C1]
+##############################################################################
+palette 55 primes; B = 151981/138600 = 1.096544 (B-1 = 0.096544)
+room |im(psi_C0)| = 7920
+fine (kappa=1) count = 5; closure beyond base = []
+fine tuples = prod(h_fine) = 31680
+
+==============================================================================
+TIER N=138600   [tag S108 138600 C1]   base core C0 = [5, 7, 11, 23, 13]
+==============================================================================
+exact palette: 55 primes; B = 151981/138600 = 1.096544; B-1 = 0.096544
+room |im(psi_C0)| = 7920
+closure T0 (kappa=1, fine walls): [5, 7, 11, 13, 23]
+coarse primes: 50
+fine max coverage maxU = 4250 of 7920  (EXACT inclusion-exclusion over 31680 tuples; argmin target tuple (0, 0, 0, 1, 0))
+M_min (exact min missed) = 3670  = 0.463384 of the room
+B(fine) = 38/55 = 0.690909;  B(tail) = 5111/12600 = 0.405635
+TC(M_min) = 1190054/385 = 3091.049351   [room-units 3091.049350649351 of 7920]  (image-hardened: d_j = gcd(U_j,V_j,g_j), d histogram {1: 50})
+Criterion M_min > TC(M_min): 3670 > 3091.0494 ?  -> KILLED
+  kill factor = 706475/595027 = 1.1873
+kappa histogram (coarse): {3: 4, 7: 3, 5: 2, 10: 2, 11: 1, 35: 2, 22: 1, 25: 4, 21: 1, 15: 2, 70: 1, 55: 3, 14: 1, 33: 2, 77: 3, 154: 3, 105: 2, 175: 4, 165: 1, 42: 1, 275: 1, 1925: 1, 825: 1, 385: 3, 525: 1}
+[tier 138600 core [5, 7, 11, 23, 13] done in 192.6s]
+
+##############################################################################
+### TIER 138600  core [5, 7, 11, 23, 13, 19]  [S108 138600 C2 (larger core)]
+##############################################################################
+palette 55 primes; B = 151981/138600 = 1.096544 (B-1 = 0.096544)
+room |im(psi_C0)| = 23760
+fine (kappa=1) count = 7; closure beyond base = [199]
+fine tuples = prod(h_fine) = 112907520
+SKIPPED: enumeration cost 112907520 tuples > guard 6000000
+
+ALL RUNS COMPLETE 192.9s

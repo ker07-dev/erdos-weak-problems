@@ -1,0 +1,49 @@
+== G1: the D-generic engine identity (symbolic in D) ==
+  numerator reduced mod (v^2 - u^4 - D): 0
+  G1 forward identity universal in D: True
+  inverse-u identity residual: 0
+  inverse-v identity residual: 0
+  G1 inverse round-trip universal in D: True
+
+== G2: the r=4 Collar Law — machine spot-checks on certified solutions ==
+
+== G3/G4: fourth-power-compatible parameter sweep (EVIDENCE, labeled) ==
+4-powerful D candidates <= 1e5: 16 values
+  values: [32, 64, 243, 256, 729, 1296, 2592, 3125, 3888, 6561, 10000, 15625, 16807, 23328, 38416, 50625]
+
+  D = 243: engine point u=3 v=18 -> (54,324) on E_Y2=X3-972X onE=True LutzNagell-nontorsion=False
+    2P: x=-3 z=2 w=63 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    3P: x=-11 z=1 w=122 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=1 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    4P: x=141 z=28 w=23337 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    5P: x=-39 z=475 w=3517146 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+
+  D = 729: engine point u=6 v=45 -> (162,1944) on E_Y2=X3-2916X onE=True LutzNagell-nontorsion=False
+    2P: x=21 z=20 w=10809 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    3P: x=-1702 z=517 w=7776485 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=1 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    4P: x=-4312797 z=336280 w=18849153643209 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    5P: x=12777330306 z=1040847151 w=165859856675880907725 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+
+  D = 3125: engine point u=5/2 v=225/4 -> (125,625) on E_Y2=X3-12500X onE=True LutzNagell-nontorsion=False
+    2P: x=-395 z=36 w=172025 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=5 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    3P: x=98395 z=11834 w=12450744225 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=5 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    4P: x=-152760005 z=39139128 w=88756798376496025 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=5 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    5P: x=1509426396001 z=37211893186 w=2279682657974436345714249 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=1 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+
+  D = 3888: engine point u=3 v=63 -> (144,864) on E_Y2=X3-15552X onE=True LutzNagell-nontorsion=False
+    2P: x=-141 z=14 w=23337 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    3P: x=7199 z=671 w=58941127 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=1 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    4P: x=-9107139 z=3412388 w=730794224988297 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    5P: x=-229079839971 z=1206576475 w=52477651594145365374591 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+
+  D = 23328: engine point u=3 v=153 -> (324,1944) on E_Y2=X3-93312X onE=True LutzNagell-nontorsion=False
+    2P: x=-861 z=34 w=762057 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    3P: x=250559 z=27071 w=128334245777 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=1 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    4P: x=-19199362179 z=1652478268 w=556620005833501010697 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+    5P: x=8925799944207171 z=470695507485125 w=86558527540194436079599924073241 | x^4+Dz^4=w^2 EXACT | gcd(z,w)=1 gcd(x,w)=3 collar-pred-holds=True | a=x^4 4-powerful=True b=Dz^4 4-powerful=True c=w^2 4-powerful=False
+
+  sweep: 5 of 16 fourth-power-compatible lanes carry certified engine solutions (EVIDENCE — the per-lane square-w seam stays Faltings-finite per D by the banked dimension law)
+
+== calibration: the banked D=15 engine point ==
+  (7/4, 79/16) -> (16, 56); on E: True
+
+[elapsed 0.3s] DONE S108 939 engine

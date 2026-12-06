@@ -662,8 +662,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos727k4.log; then echo "727-K4_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos727k4.log | head -40; exit 1; fi
           grep -qF "ERDOS727K4_KERNEL_GREEN" erdos727k4.log
           grep -E "'erdos727_k4_witness' (does not depend on any axioms|depends on axioms)" erdos727k4.log
-          timeout 900 python3 problem727-factorial-square/battery727k4.py > battery727k4_ci.log 2>&1
-          grep -qF "BATTERY727K4_ALL_GREEN" battery727k4_ci.log
+          timeout 900 python3 problem727-factorial-square/battery727k4.py 2>&1 | tee battery727k4_ci.log || { echo "BATTERY727K4_BATTERY_EXIT_NONZERO"; tail -80 battery727k4_ci.log; exit 1; }
+          grep -qF "BATTERY727K4_ALL_GREEN" battery727k4_ci.log || { echo "BATTERY727K4_MARKER_MISSING"; tail -80 battery727k4_ci.log; exit 1; }
           echo 727-K4_KERNEL_GREEN=1
       - name: "Kernel 885-K5 (S101 T2) - THE k=5 CELL: certified absence band (s1<=2236, C<=1e9, three complete methods) + frontier witnesses k3x5 (N=1198800) + k11x3 chain"
         shell: bash
@@ -674,8 +674,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos885k5.log; then echo "885-K5_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos885k5.log | head -40; exit 1; fi
           grep -qF "E885_K5_GREEN" erdos885k5.log
           grep -E "'E885K5.dset_witness' (does not depend on any axioms|depends on axioms)" erdos885k5.log
-          timeout 900 python3 problem885-factor-difference/battery885k5.py > battery885k5_ci.log 2>&1
-          grep -qF "BATTERY885K5_ALL_GREEN" battery885k5_ci.log
+          timeout 900 python3 problem885-factor-difference/battery885k5.py 2>&1 | tee battery885k5_ci.log || { echo "BATTERY885K5_BATTERY_EXIT_NONZERO"; tail -80 battery885k5_ci.log; exit 1; }
+          grep -qF "BATTERY885K5_ALL_GREEN" battery885k5_ci.log || { echo "BATTERY885K5_MARKER_MISSING"; tail -80 battery885k5_ci.log; exit 1; }
           echo 885-K5_KERNEL_GREEN=1
       - name: "Kernel 708-G5+ (S101 T3) - g(7)>=8 ALL-FORCED witness + ladder g(n)>=n+1 certified n=3..7 + the exact all-window periodic laws of the three ladder families"
         shell: bash
@@ -686,8 +686,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos708g5.log; then echo "708-G5_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos708g5.log | head -40; exit 1; fi
           grep -qF "E708_G5_KERNEL_GREEN" erdos708g5.log
           grep -E "'E708G5.e708_composition_law' (does not depend on any axioms|depends on axioms)" erdos708g5.log
-          timeout 900 python3 problem708-product-divisibility/battery708g5.py > battery708g5_ci.log 2>&1
-          grep -qF "BATTERY708G5_ALL_GREEN" battery708g5_ci.log
+          timeout 900 python3 problem708-product-divisibility/battery708g5.py 2>&1 | tee battery708g5_ci.log || { echo "BATTERY708G5_BATTERY_EXIT_NONZERO"; tail -80 battery708g5_ci.log; exit 1; }
+          grep -qF "BATTERY708G5_ALL_GREEN" battery708g5_ci.log || { echo "BATTERY708G5_MARKER_MISSING"; tail -80 battery708g5_ci.log; exit 1; }
           echo 708-G5_KERNEL_GREEN=1
       - name: "Kernel 686-GK (S101 T4) - THE GENERAL-k MASTER ORACLE LAW (5 laws) + the FIRST k=4 WITNESS (t,m,n)=(2378,1679,32) + cross-k interlock at node 1679 + square-form scarcity k<=32"
         shell: bash
@@ -698,8 +698,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos686gk.log; then echo "686-GK_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos686gk.log | head -40; exit 1; fi
           grep -qF "ERDOS686GK_KERNEL_GREEN" erdos686gk.log
           grep -E "'gk4_master' (does not depend on any axioms|depends on axioms)" erdos686gk.log
-          timeout 900 python3 problem686-pell-ratio/battery686gk.py > battery686gk_ci.log 2>&1
-          grep -qF "BATTERY686GK_ALL_GREEN" battery686gk_ci.log
+          timeout 900 python3 problem686-pell-ratio/battery686gk.py 2>&1 | tee battery686gk_ci.log || { echo "BATTERY686GK_BATTERY_EXIT_NONZERO"; tail -80 battery686gk_ci.log; exit 1; }
+          grep -qF "BATTERY686GK_ALL_GREEN" battery686gk_ci.log || { echo "BATTERY686GK_MARKER_MISSING"; tail -80 battery686gk_ci.log; exit 1; }
           echo 686-GK_KERNEL_GREEN=1
       - name: "Kernel 1056-K13 (S101 T5) - THE k=13 FRONTIER STRUCK: p=2374649 = min{q prime: M(q)>=14}, M=14 exactly, 13 consecutive unit intervals, three-layer minimality stack (0,4.7e6]"
         shell: bash
@@ -710,8 +710,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' fi_k13.log; then echo "1056-K13_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' fi_k13.log | head -40; exit 1; fi
           grep -qF "FI_K13_FRONTIER_GREEN" fi_k13.log
           grep -E "'erdos1056_k13' (does not depend on any axioms|depends on axioms)" fi_k13.log
-          timeout 900 python3 problem1056-factorial-intervals/battery1056f13.py > battery1056f13_ci.log 2>&1
-          grep -qF "BATTERY1056F13_ALL_GREEN" battery1056f13_ci.log
+          timeout 900 python3 problem1056-factorial-intervals/battery1056f13.py 2>&1 | tee battery1056f13_ci.log || { echo "BATTERY1056F13_BATTERY_EXIT_NONZERO"; tail -80 battery1056f13_ci.log; exit 1; }
+          grep -qF "BATTERY1056F13_ALL_GREEN" battery1056f13_ci.log || { echo "BATTERY1056F13_MARKER_MISSING"; tail -80 battery1056f13_ci.log; exit 1; }
           echo 1056-K13_KERNEL_GREEN=1
       - name: "Kernel 289-TOWER (S101 T7) - THE 2-ADIC TOWER LAW: v2(d_n)=v2(n+1), v2(m_n)=v2(n+1)+v2(n+2), champion laws + THE k=1 KILL unconditional (no window >=2 sums to 1) + cascade family champion law M*(k)=floor(log2(k+1))"
         shell: bash
@@ -722,8 +722,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos289tower.log; then echo "289-TOWER_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos289tower.log | head -40; exit 1; fi
           grep -qF "E289T_TOWER_GREEN" erdos289tower.log
           grep -E "'E289T.dSeq_parity' (does not depend on any axioms|depends on axioms)" erdos289tower.log
-          timeout 900 python3 problem289-intervals/battery289tower.py > battery289tower_ci.log 2>&1
-          grep -qF "BATTERY289TOWER_ALL_GREEN" battery289tower_ci.log
+          timeout 900 python3 problem289-intervals/battery289tower.py 2>&1 | tee battery289tower_ci.log || { echo "BATTERY289TOWER_BATTERY_EXIT_NONZERO"; tail -80 battery289tower_ci.log; exit 1; }
+          grep -qF "BATTERY289TOWER_ALL_GREEN" battery289tower_ci.log || { echo "BATTERY289TOWER_MARKER_MISSING"; tail -80 battery289tower_ci.log; exit 1; }
           echo 289-TOWER_KERNEL_GREEN=1
       - name: "Kernel 939-BAND (S101 T8) - THE BAND 1e15->1e19 (dual-validated pair-sieve, 0 coprime triples) + census to 1e23 + THE DENSITY LAW (band/tail expectation ~1e-4, critical dimension r=3)"
         shell: bash
@@ -734,8 +734,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos939band.log; then echo "939-BAND_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos939band.log | head -40; exit 1; fi
           grep -qF "E939B_BAND_GREEN" erdos939band.log
           grep -E "'E939B.board939band' (does not depend on any axioms|depends on axioms)" erdos939band.log
-          timeout 900 python3 problem939-rpowerful/battery939band.py > battery939band_ci.log 2>&1
-          grep -qF "BATTERY939BAND_ALL_GREEN" battery939band_ci.log
+          timeout 900 python3 problem939-rpowerful/battery939band.py 2>&1 | tee battery939band_ci.log || { echo "BATTERY939BAND_BATTERY_EXIT_NONZERO"; tail -80 battery939band_ci.log; exit 1; }
+          grep -qF "BATTERY939BAND_ALL_GREEN" battery939band_ci.log || { echo "BATTERY939BAND_MARKER_MISSING"; tail -80 battery939band_ci.log; exit 1; }
           echo 939-BAND_KERNEL_GREEN=1
       - name: "Kernel 306-JUNCT (S101 T10) - THE JUNCTURE CLOSED: validity = squarefree-n, 277/277/0 certified at n<=30 + THE PARENT NO (1/4 unrepresentable, any term count) + 181 exact witnesses + weak/exact-validity separation at window 31"
         shell: bash
@@ -746,8 +746,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos306j.log; then echo "306-JUNCT_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos306j.log | head -40; exit 1; fi
           grep -qF "E306J_JUNCTURE_GREEN" erdos306j.log
           grep -E "'E306J.e306j_sweep_complete' (does not depend on any axioms|depends on axioms)" erdos306j.log
-          timeout 900 python3 problem306-semiprime-egyptian/battery306juncture.py > battery306j_ci.log 2>&1
-          grep -qF "BATTERY306JUNCTURE_ALL_GREEN" battery306j_ci.log
+          timeout 900 python3 problem306-semiprime-egyptian/battery306juncture.py 2>&1 | tee battery306j_ci.log || { echo "BATTERY306JUNCTURE_BATTERY_EXIT_NONZERO"; tail -80 battery306j_ci.log; exit 1; }
+          grep -qF "BATTERY306JUNCTURE_ALL_GREEN" battery306j_ci.log || { echo "BATTERY306JUNCTURE_MARKER_MISSING"; tail -80 battery306j_ci.log; exit 1; }
           echo 306-JUNCT_KERNEL_GREEN=1
       - name: "Kernel 203-COVER (S101 T9) - THE BUDGET VERDICT: tier-2 palette 1855 primes, all six torus tiers >= 1, budget monotone laws kernel-certified, banked 1003-prime census reproduced - budget-blocked is DEAD, lane ALIVE"
         shell: bash
@@ -758,8 +758,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos203cover.log; then echo "203-COVER_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos203cover.log | head -40; exit 1; fi
           grep -qF "COVER203_BUDGET_VERDICT_LANDED" erdos203cover.log
           grep -E "'bud_mono_append' (does not depend on any axioms|depends on axioms)" erdos203cover.log
-          timeout 900 python3 problem203-sierpinski-23/battery203cover.py > battery203cover_ci.log 2>&1
-          grep -qF "BATTERY203COVER_ALL_GREEN" battery203cover_ci.log
+          timeout 900 python3 problem203-sierpinski-23/battery203cover.py 2>&1 | tee battery203cover_ci.log || { echo "BATTERY203COVER_BATTERY_EXIT_NONZERO"; tail -80 battery203cover_ci.log; exit 1; }
+          grep -qF "BATTERY203COVER_ALL_GREEN" battery203cover_ci.log || { echo "BATTERY203COVER_MARKER_MISSING"; tail -80 battery203cover_ci.log; exit 1; }
           echo 203-COVER_KERNEL_GREEN=1
       - name: "Kernel 406-CAPWAVE (S101 T6) - THE CAP-HOLD LAW: extremal gap sequence 3->4->10 STOPS at 10 through 3^50, monster uniqueness below 3^50, THE THAW + DEPTH-GAP DECOUPLING (five new deep survivors, first negative gap)"
         shell: bash
@@ -770,8 +770,8 @@ jobs:
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' capwave406.log; then echo "406-CAPWAVE_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' capwave406.log | head -40; exit 1; fi
           grep -qF "CAPWAVE406_GREEN" capwave406.log
           grep -E "'CapWave406.depth_gap_decoupling' (does not depend on any axioms|depends on axioms)" capwave406.log
-          timeout 900 python3 problem406-ternary-powers/battery406w.py > battery406w_ci.log 2>&1
-          grep -qF "BATTERY406W100_ALL_GREEN" battery406w_ci.log
+          timeout 900 python3 problem406-ternary-powers/battery406w.py 2>&1 | tee battery406w_ci.log || { echo "BATTERY406W_BATTERY_EXIT_NONZERO"; tail -80 battery406w_ci.log; exit 1; }
+          grep -qF "BATTERY406W100_ALL_GREEN" battery406w_ci.log || { echo "BATTERY406W_MARKER_MISSING"; tail -80 battery406w_ci.log; exit 1; }
           echo 406-CAPWAVE_KERNEL_GREEN=1
 
       - name: "Kernel 18-A - Erdos 1056 (Kill #22): the k=2..9 modules (self-contained, Mathlib-loaded, term-budgeted)"

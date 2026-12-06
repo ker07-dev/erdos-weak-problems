@@ -8,8 +8,8 @@
 
 (B) THE BOX CONSTRUCTION [2,16] x t=1..40 (3003 A's x 40 windows):
     box705 = all 5-subsets of [2,16]: 3003 sets (C(15,5)=3003)
-    (i) coverExact(exactly-5 cover exists) over the whole box: 120120 instances, 0 failures [OK] (13.1s)
-    (ii) minB <= 5 via census DP (independent cross): 0 violations [OK] (47.7s)
+    (i) coverExact(exactly-5 cover exists) over the whole box: 120120 instances, 0 failures [OK] (28.4s)
+    (ii) minB <= 5 via census DP (independent cross): 0 violations [OK] (104.8s)
 
 (C) THE BOX EXCLUSION + EXACT ROW A=[2,3,4,5,6] at t=1 (window {2..7}):
     full enumeration: covering subsets = [(5, (2, 3, 4, 5, 6))] (min size 5)
@@ -30,7 +30,7 @@
 (E) GREEN
 
 (F) THE g(5) CENSUS CHECKPOINT RECOUNT (sympy route, all 3003 rows, [2,16] x t<=40):
-    rows recounted: 3003, mismatches: 0 [OK] (38.6s)
+    rows recounted: 3003, mismatches: 0 [OK] (82.4s)
     ckpt global claim: max=5 at [[2, 3, 4, 5, 6], 1]; rows global max: 5 (forcing-6 count: 0)
 
 (G) DP-vs-BRUTE equalities (random box sample + hard A's):
@@ -45,9 +45,9 @@
 (H) GREEN
 
 (I) THE PERIODIC-LAW CROSS-CERTIFICATION (periodic708_ckpt.json):
-    family A=[5, 10, 12, 15, 20] (L=180000, hard 6): 800 hard windows re-derived by sympy route (0 mismatches, 0.5s); class law mod 1800 exact: True
-    family A=[10, 12, 15, 20] (L=36000, hard 5): 160 hard windows re-derived by sympy route (0 mismatches, 0.1s); class law mod 1800 exact: True
-    family A=[5, 6, 9, 10, 12, 15] (L=486000, hard 7): 1440 hard windows re-derived by sympy route (0 mismatches, 0.8s); class law mod 5400 exact: True
+    family A=[5, 10, 12, 15, 20] (L=180000, hard 6): 800 hard windows re-derived by sympy route (0 mismatches, 1.1s); class law mod 1800 exact: True
+    family A=[10, 12, 15, 20] (L=36000, hard 5): 160 hard windows re-derived by sympy route (0 mismatches, 0.2s); class law mod 1800 exact: True
+    family A=[5, 6, 9, 10, 12, 15] (L=486000, hard 7): 1440 hard windows re-derived by sympy route (0 mismatches, 1.7s); class law mod 5400 exact: True
     class laws: A=[5, 10, 12, 15, 20]: mod 1800, 8 classes, hard 800; A=[10, 12, 15, 20]: mod 1800, 8 classes, hard 160; A=[5, 6, 9, 10, 12, 15]: mod 5400, 16 classes, hard 1440
     (i) sympy re-derivation at ALL hard windows (all families): mismatches 0
     (ii) class-law set equality over the full periods: True
