@@ -25,7 +25,12 @@ paths named — the round's honest mount TODO, not a silent pass.
 """
 import os, re, sys, hashlib, glob
 
-HERE = "/home/z/my-project/erdos-weak-problems/deepmind-comparator"
+# CI-stance root cure (S110): __file__-relative paths ONLY — the hardcoded
+# sandbox absolute broke the runner (checkout at /home/runner/work/...), all 12
+# canonicals read ABSENT, gate RED 0/0. The class law: no absolute sandbox
+# paths in any gate the fleet runs.
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.join(REPO, "deepmind-comparator")
 NUMS = [61, 107, 142, 203, 289, 306, 406, 686, 727, 885, 939, 1056]
 UNPINNED_HIST = {107, 142}   # per DEEPMIND_GAP_LOG_S108.md G4
 LANE_HINT = {
@@ -72,16 +77,16 @@ for n in sorted(NUMS):
     hints = [LANE_HINT[n]] if n in LANE_HINT else []
     cand = []
     for hdir in hints:
-        p2 = os.path.join("/home/z/my-project/erdos-weak-problems", hdir, f"DM_{n}.lean")
+        p2 = os.path.join(REPO, hdir, f"DM_{n}.lean")
         if os.path.exists(p2):
             cand.append(p2)
     if not cand:
         # generic sweep of lane dirs for a same-number mount
-        for p2 in glob.glob("/home/z/my-project/erdos-weak-problems/problem*/DM_" + str(n) + ".lean"):
+        for p2 in glob.glob(os.path.join(REPO, "problem*/DM_") + str(n) + ".lean"):
             cand.append(p2)
     if cand:
         mb = open(cand[0], "rb").read()
-        mount_path = os.path.relpath(cand[0], "/home/z/my-project/erdos-weak-problems")
+        mount_path = os.path.relpath(cand[0], REPO)
         mount_state = "IDENTICAL" if mb == b else "DIFFERS"
         if mount_state == "DIFFERS":
             green = False

@@ -120,10 +120,17 @@ theorem gk5_center (x : Nat) :
 X = 2m+3, Y = 2n+3 — i.e. X² − t²Y² = 1 − t², the landed master identity. -/
 theorem gk2_master (m n t : Nat) (h : Pk 2 m = t * t * Pk 2 n) :
     (2 * m + 3) * (2 * m + 3) + t * t = t * t * (2 * n + 3) * (2 * n + 3) + 1 := by
-  have Wm : (2 * m + 3) * (2 * m + 3) = 4 * Pk 2 m + 1 := by rw [Pk_two]; ring
-  have Wn : (2 * n + 3) * (2 * n + 3) = 4 * Pk 2 n + 1 := by rw [Pk_two]; ring
-  rw [Wm, Wn, h]
-  ring
+  -- S110 CI cure: the old `rw [Wm, Wn, h]` dies at Wn — the pattern
+  -- (2n+3)*(2n+3) never occurs syntactically inside t*t*(2n+3)*(2n+3)
+  -- (left-associativity). The calc route rewrites the factored forms only.
+  have Wm : (2 * m + 3) * (2 * m + 3) = 4 * Pk 2 m + 1 := (gk2_square m).symm
+  have Wn : (2 * n + 3) * (2 * n + 3) = 4 * Pk 2 n + 1 := (gk2_square n).symm
+  calc (2 * m + 3) * (2 * m + 3) + t * t
+      = 4 * Pk 2 m + 1 + t * t := by rw [Wm]
+    _ = 4 * (t * t * Pk 2 n) + 1 + t * t := by rw [h]
+    _ = t * t * (4 * Pk 2 n + 1) + 1 := by ring
+    _ = t * t * ((2 * n + 3) * (2 * n + 3)) + 1 := by rw [← Wn]
+    _ = t * t * (2 * n + 3) * (2 * n + 3) + 1 := by ring
 
 /-- k=4 PELL MASTER (NEW): any k=4 witness satisfies U² + t² = t²V² + 1 with
 U = m²+5m+5, V = n²+5n+5 — i.e. U² − t²V² = 1 − t², the SAME Pell form as
@@ -131,10 +138,15 @@ k=2 with the quadratic substitution; the divisor oracle (tV−U)(tV+U) = t²−1
 theorem gk4_master (m n t : Nat) (h : Pk 4 m = t * t * Pk 4 n) :
     (m * m + 5 * m + 5) * (m * m + 5 * m + 5) + t * t
       = t * t * (n * n + 5 * n + 5) * (n * n + 5 * n + 5) + 1 := by
-  have Wm : (m * m + 5 * m + 5) * (m * m + 5 * m + 5) = Pk 4 m + 1 := by rw [Pk_four]; ring
-  have Wn : (n * n + 5 * n + 5) * (n * n + 5 * n + 5) = Pk 4 n + 1 := by rw [Pk_four]; ring
-  rw [Wm, Wn, h]
-  ring
+  -- S110 CI cure: same associativity disease as gk2_master; same calc route.
+  have Wm : (m * m + 5 * m + 5) * (m * m + 5 * m + 5) = Pk 4 m + 1 := (gk4_square m).symm
+  have Wn : (n * n + 5 * n + 5) * (n * n + 5 * n + 5) = Pk 4 n + 1 := (gk4_square n).symm
+  calc (m * m + 5 * m + 5) * (m * m + 5 * m + 5) + t * t
+      = Pk 4 m + 1 + t * t := by rw [Wm]
+    _ = (t * t * Pk 4 n) + 1 + t * t := by rw [h]
+    _ = t * t * (Pk 4 n + 1) + 1 := by ring
+    _ = t * t * ((n * n + 5 * n + 5) * (n * n + 5 * n + 5)) + 1 := by rw [← Wn]
+    _ = t * t * (n * n + 5 * n + 5) * (n * n + 5 * n + 5) + 1 := by ring
 
 /-! ## §3 The composition law (LAW 3, all k). -/
 
@@ -175,12 +187,15 @@ theorem gk4_edge2378 : Pk 4 1679 = 2378 * 2378 * Pk 4 32 := by decide
 edge980 witness (24·25·600 = 5762400 = 980²·6) REPRODUCED by the general
 chain law: the Chebyshev layer structure IS the composition law at k=2. -/
 theorem gk2_edge980 : Pk 2 2399 = 980 * 980 * Pk 2 1 :=
-  gk_chain 2399 23 1 98 10 gk2_edge98 gk2_edge10
+  -- S110 CI cure: the explicit `k` argument was missing (the call fed five
+  -- naturals to a six-natural signature — gk2_edge98 landed in the t2 : Nat slot).
+  gk_chain 2 2399 23 1 98 10 gk2_edge98 gk2_edge10
 
 /-- The k=3 composition (the landed `edge4756` / `erdos686k3_chain` at the
 4→13→1679 chain): t = 4·1189 = 4756 — the double hit. -/
 theorem gk3_edge4756 : Pk 3 1679 = 4756 * 4756 * Pk 3 4 :=
-  gk_chain 1679 13 4 1189 4 gk3_edge1189 gk3_edge4
+  -- S110 CI cure: same missing-k arity disease as gk2_edge980.
+  gk_chain 3 1679 13 4 1189 4 gk3_edge1189 gk3_edge4
 
 theorem gk2_rep99 : RepK 2 (99 * 99) 241 1 := ⟨gk2_edge99, by decide, by decide⟩
 
