@@ -709,7 +709,7 @@ jobs:
           if [ "$RC" -ne 0 ]; then echo "686-GK_BUILD_FAILED_OR_TIMEOUT_RC=$RC"; exit 1; fi
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos686gk.log; then echo "686-GK_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos686gk.log | head -40; exit 1; fi
           grep -qF "ERDOS686GK_KERNEL_GREEN" erdos686gk.log
-          grep -E "'gk4_master' (does not depend on any axioms|depends on axioms)" erdos686gk.log
+          grep -E "'Erdos686GK.gk4_master' (does not depend on any axioms|depends on axioms)" erdos686gk.log
           timeout 900 python3 problem686-pell-ratio/battery686gk.py 2>&1 | tee battery686gk_ci.log || { echo "BATTERY686GK_BATTERY_EXIT_NONZERO"; tail -80 battery686gk_ci.log; exit 1; }
           grep -qF "BATTERY686GK_ALL_GREEN" battery686gk_ci.log || { echo "BATTERY686GK_MARKER_MISSING"; tail -80 battery686gk_ci.log; exit 1; }
           echo 686-GK_KERNEL_GREEN=1
@@ -769,7 +769,7 @@ jobs:
           if [ "$RC" -ne 0 ]; then echo "203-COVER_BUILD_FAILED_OR_TIMEOUT_RC=$RC"; exit 1; fi
           if grep -qE 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos203cover.log; then echo "203-COVER_NEGATIVE_GATE_TRIPPED"; grep -E 'error[:(]|sorryAx|unknown identifier|unsolved goals|declaration uses .sorry.' erdos203cover.log | head -40; exit 1; fi
           grep -qF "COVER203_BUDGET_VERDICT_LANDED" erdos203cover.log
-          grep -E "'bud_mono_append' (does not depend on any axioms|depends on axioms)" erdos203cover.log
+          grep -E "'Erdos203Cover.bud_mono_append' (does not depend on any axioms|depends on axioms)" erdos203cover.log
           timeout 900 python3 problem203-sierpinski-23/battery203cover.py 2>&1 | tee battery203cover_ci.log || { echo "BATTERY203COVER_BATTERY_EXIT_NONZERO"; tail -80 battery203cover_ci.log; exit 1; }
           grep -qF "BATTERY203COVER_ALL_GREEN" battery203cover_ci.log || { echo "BATTERY203COVER_MARKER_MISSING"; tail -80 battery203cover_ci.log; exit 1; }
           echo 203-COVER_KERNEL_GREEN=1
