@@ -1,0 +1,20 @@
+PASS T1a 2^84 < 3^53 (log3 2 < 53/84) | 2^84=19342813113834066795298816.. 3^53=19383245667680019896796723..
+PASS T1b 3^17 < 2^27 (log3 2 > 17/27) | 3^17=129140163 2^27=134217728
+PASS T1c float sandwich 17/27 < log3(2) < 53/84 | log3(2)=0.630929754
+PASS T1 THE RATIONAL CERTIFICATES
+  rider K=0 n=4^K=1 S=[0] i_max=0 D=0 | D1 True D2 True W True True
+  rider K=1 n=4^K=4 S=[0, 1] i_max=1 D=1 | D1 True D2 True W True True
+  rider K=4 n=4^K=256 S=[0, 1, 2, 5] i_max=5 D=3 | D1 True D2 True W True True
+PASS T2 DEFICIT WINDOW ON RIDERS {0,1,4}
+PASS T3 D1 LAW (42*log3(4^K) <= 53*K) UNIVERSAL, K<=240, dual-method
+PASS T4a WINDOW WIDTH <= K//378 + 2 on nonempty K in [1,2000] | max width slack = 1
+PASS T4b WINDOW KILL SET: empty window => 4^K owns a trit 2, K in [1,120] | window-killed K = [2, 3, 6, 7, 10, 11, 13, 14, 15, 17, 18, 19, 21, 22, 25, 26, 29, 30, 33, 34, 37, 38, 40, 41, 44, 45, 48, 49, 52, 53, 56, 57, 60, 61, 64, 67, 68, 71, 72, 75, 76, 79, 80, 83, 87, 91, 94, 95, 98, 99, 102, 103, 106, 110, 114, 118] (56 of 120)
+PASS T5 K0 COLLISION: D>=186 for K>=251; exactness D(250)=185 | 31*250=7750 <= 42*185=7770 < 31*251=7781
+PASS T6 CENSUS j<=520 dual-method == {1,4,256}; 62K<=15540 <=> K<=250
+PASS T7 PERIOD LAW j in [1,12] + exactness + periodicity (300 random)
+  rider 256: t=3 class-lifted=8 = 0 mod 8
+  rider 256: t=4 class-lifted=16 = 0 mod 16
+  rider 256: t=5 class-lifted=256 = 0 mod 32
+PASS T8 OCCUPANCY RUNG t in {3,4,5} rider + 400 random
+
+ERDOS406_DEFICITWINDOW_BATTERY_GREEN

@@ -1,0 +1,100 @@
+== [A] RESIDUE SIEVES: independent re-derivation of the five collar laws ==
+  sieve16: 65536 cells, violations of the 2-adic collar: 0
+  H_13 (nonzero 4th-power residues) = [1, 3, 9]; (H+H) cap (H cup 0) = []
+  sieve13: 28561 cells, SG-13 collar violations: 0
+  sieve5a (d=3 -> 5|z): 625 cells, violations: 0
+  sieve5b (d=4 -> 5|z or 5|t): 625 cells, violations: 0
+  sieve3: 81 cells, trichotomy violations: 0
+  sieve17: 83521 cells, trichotomy violations: 0
+  [A] VERDICT: all five collar laws re-derived by enumeration.
+
+== [A2] THE 2-ADIC CLASSIFICATION TABLE (allowed parity classes per d mod 16) ==
+   D%16= 0: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (0, 1, 0), (1, 0, 1), (1, 1, 1)]
+   D%16= 1: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (0, 1, 1), (1, 0, 1)]
+   D%16= 2: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16= 3: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16= 4: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16= 5: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16= 6: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16= 7: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16= 8: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16= 9: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16=10: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16=11: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16=12: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16=13: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16=14: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1)]
+   D%16=15: allowed (x%2,z%2,t%2) classes = [(0, 0, 0), (1, 0, 1), (1, 1, 0)]
+
+== [B] THE STRUCTURAL LANE ENGINE (exact rationals) ==
+
+ ---------- lane D = 243, generator P = (54, 324) on E: Y^2 = X^3 - 972X ----------
+  P on E over Q: True
+  P: quartic point (t,y) = (3, 18); row (x,z,w) = (3, 1, 18); round-trip GREEN
+  2P: quartic point (t,y) = (-3/2, 63/4); row (x,z,w) = (3, 2, 63); round-trip GREEN
+  #E(F_p) (two methods agree): [20, 26, 20, 24, 26, 32, 40, 34]
+  ord of P mod p: [10, 26, 10, 12, 13, 32, 20, 34];  G = gcd(N_p) = 1; divisors of G up to 12: [1]
+  CERTIFICATE 1 (Mazur): any torsion order m <= 12 divides G = 1; m | 1 forces m in [1]; kP != O verified for every k in [1] ⟹ P is NON-TORSION. UNCONDITIONAL.
+  CERTIFICATE 2 (coprime reduction orders): two good primes with coprime ord_p(P) — non-torsion, independent of Mazur. TRUE here.
+  NOTE (dual-method finding): banked S109 G-line says 2, true gcd of the banked ord table is 1 — S109 G-line arithmetic slip; ord/#E tables GREEN; verdict stands.
+  cross-check vs banked S109 tables: #E GREEN, ords GREEN
+  ---- Part B (square-w filter, n = 1..64): rows accepted: 64; square-w hits: []; max coordinate digits: 893; theorem-forced non-square rows: 58/64
+
+ ---------- lane D = 729, generator P = (162, 1944) on E: Y^2 = X^3 - 2916X ----------
+  P on E over Q: True
+  P: quartic point (t,y) = (6, 45); row (x,z,w) = (6, 1, 45); round-trip GREEN
+  2P: quartic point (t,y) = (21/20, 10809/400); row (x,z,w) = (21, 20, 10809); round-trip GREEN
+  #E(F_p) (two methods agree): [20, 20, 20, 24, 40, 32, 36, 52]
+  ord of P mod p: [10, 10, 10, 6, 20, 16, 6, 26];  G = gcd(N_p) = 2; divisors of G up to 12: [1, 2]
+  CERTIFICATE 1 (Mazur): any torsion order m <= 12 divides G = 2; m | 2 forces m in [1, 2]; kP != O verified for every k in [1, 2] ⟹ P is NON-TORSION. UNCONDITIONAL.
+  CERTIFICATE 2 (coprime reduction orders): unavailable on this lane (all reduction orders share factor 2) — the Mazur route above (G = 2) carries the certificate.
+  NOTE (dual-method finding): banked S109 G-line says 4, true gcd of the banked ord table is 2 — S109 G-line arithmetic slip; ord/#E tables GREEN; verdict stands.
+  cross-check vs banked S109 tables: #E GREEN, ords GREEN
+  ---- Part B (square-w filter, n = 1..64): rows accepted: 64; square-w hits: []; max coordinate digits: 3163; theorem-forced non-square rows: 58/64
+
+ ---------- lane D = 3125, generator P = (125, 625) on E: Y^2 = X^3 - 12500X ----------
+  P on E over Q: True
+  P: quartic point (t,y) = (5/2, 225/4); row (x,z,w) = (5, 2, 225); round-trip GREEN
+  2P: quartic point (t,y) = (-395/36, 172025/1296); row (x,z,w) = (395, 36, 172025); round-trip GREEN
+  #E(F_p) (two methods agree): [10, 26, 20, 24, 40, 32, 26, 52]
+  ord of P mod p: [10, 26, 5, 24, 10, 16, 26, 13];  G = gcd(N_p) = 1; divisors of G up to 12: [1]
+  CERTIFICATE 1 (Mazur): any torsion order m <= 12 divides G = 1; m | 1 forces m in [1]; kP != O verified for every k in [1] ⟹ P is NON-TORSION. UNCONDITIONAL.
+  CERTIFICATE 2 (coprime reduction orders): two good primes with coprime ord_p(P) — non-torsion, independent of Mazur. TRUE here.
+  NOTE (dual-method finding): banked S109 G-line says 2, true gcd of the banked ord table is 1 — S109 G-line arithmetic slip; ord/#E tables GREEN; verdict stands.
+  cross-check vs banked S109 tables: #E GREEN, ords GREEN
+  ---- Part B (square-w filter, n = 1..64): rows accepted: 64; square-w hits: [(1, 5, 2, 225)]; max coordinate digits: 3994; theorem-forced non-square rows: 0/64
+    HIT n=1: (x,z,t) = (5,2,15); triple (a,b,c) = (625,50000,50625); 4-powerful: [True, True, True]; pairwise-coprime: False; infection rad(D)|x: [5]
+
+ ---------- lane D = 3888, generator P = (144, 864) on E: Y^2 = X^3 - 15552X ----------
+  P on E over Q: True
+  P: quartic point (t,y) = (3, 63); row (x,z,w) = (3, 1, 63); round-trip GREEN
+  2P: quartic point (t,y) = (-141/14, 23337/196); row (x,z,w) = (141, 14, 23337); round-trip GREEN
+  #E(F_p) (two methods agree): [20, 26, 20, 24, 26, 32, 40, 34]
+  ord of P mod p: [5, 13, 5, 6, 13, 16, 10, 17];  G = gcd(N_p) = 1; divisors of G up to 12: [1]
+  CERTIFICATE 1 (Mazur): any torsion order m <= 12 divides G = 1; m | 1 forces m in [1]; kP != O verified for every k in [1] ⟹ P is NON-TORSION. UNCONDITIONAL.
+  CERTIFICATE 2 (coprime reduction orders): two good primes with coprime ord_p(P) — non-torsion, independent of Mazur. TRUE here.
+  NOTE (dual-method finding): banked S109 G-line says 2, true gcd of the banked ord table is 1 — S109 G-line arithmetic slip; ord/#E tables GREEN; verdict stands.
+  cross-check vs banked S109 tables: #E GREEN, ords GREEN
+  ---- Part B (square-w filter, n = 1..64): rows accepted: 64; square-w hits: []; max coordinate digits: 3568; theorem-forced non-square rows: 52/64
+
+ ---------- lane D = 23328, generator P = (324, 1944) on E: Y^2 = X^3 - 93312X ----------
+  P on E over Q: True
+  P: quartic point (t,y) = (3, 153); row (x,z,w) = (3, 1, 153); round-trip GREEN
+  2P: quartic point (t,y) = (-861/34, 762057/1156); row (x,z,w) = (861, 34, 762057); round-trip GREEN
+  #E(F_p) (two methods agree): [10, 16, 20, 24, 34, 32, 50, 32]
+  ord of P mod p: [5, 4, 5, 3, 17, 16, 25, 4];  G = gcd(N_p) = 1; divisors of G up to 12: [1]
+  CERTIFICATE 1 (Mazur): any torsion order m <= 12 divides G = 1; m | 1 forces m in [1]; kP != O verified for every k in [1] ⟹ P is NON-TORSION. UNCONDITIONAL.
+  CERTIFICATE 2 (coprime reduction orders): two good primes with coprime ord_p(P) — non-torsion, independent of Mazur. TRUE here.
+  NOTE (dual-method finding): banked S109 G-line says 2, true gcd of the banked ord table is 1 — S109 G-line arithmetic slip; ord/#E tables GREEN; verdict stands.
+  cross-check vs banked S109 tables: #E GREEN, ords GREEN
+  ---- Part B (square-w filter, n = 1..64): rows accepted: 64; square-w hits: []; max coordinate digits: 5087; theorem-forced non-square rows: 52/64
+
+== [C] FERMAT-QUARTIC SEAM SWEEPS (x, z <= 300, per lane; finite evidence) ==
+  lane D = 243: 0 solutions (x,z,t) <= 300; primitive: []
+  lane D = 729: 0 solutions (x,z,t) <= 300; primitive: []
+  lane D = 3125: 60 solutions (x,z,t) <= 300; primitive: [(5, 2, 15)]
+  lane D = 3888: 0 solutions (x,z,t) <= 300; primitive: []
+  lane D = 23328: 0 solutions (x,z,t) <= 300; primitive: []
+  (finite-range evidence, honestly labeled — NOT a proof of absence at infinity)
+
+[DUAL-METHOD VERDICT] GREEN — sieves re-derived, map law round-tripped, non-torsion re-certified and cross-checked vs banked, collars hold on every square row.

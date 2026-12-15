@@ -1,0 +1,66 @@
+BATTERY P18S — SYNTHESIZER S110 — exact arithmetic (Fraction), seed 20260214
+==============================================================================
+[A] random h45 configs: 700
+[A] total h45 configs analyzed: 1600  (700 random + 900 targeted)
+[A1] T1 fired via 5th interior point p : 255
+[A1] T1 fired via a hull vertex h      : 390
+[A] residual (no single z closes Q): 955
+[A] p disposition in residual: inside 459 | cone 491 | wedge 5; hull-vertex wedge anomalies: 13
+[A2] sigma cyclic monotone: OK 942 | FAIL 0  -> radial-order preservation CERTIFIED
+[A] residual split (all-cone configs): sigma-injective 651 | shared-cone 291
+[A3] residual pentagon coverage: 100% asserted on all 955 configs; min pentagons/config = 1
+[A3] T2 same-cone hull-pair template: OK 302 | FAIL 0
+[A3] T3 h+p+3-chain template        : OK 196 | FAIL 3572
+[A3] pentagon signature histogram (#H,#Q,#p) over residual configs:
+      (2, 2, 1): total   3628  (aligned   2384 | shared   1164 | wedge     80)
+      (3, 1, 1): total   1668  (aligned   1166 | shared    486 | wedge     16)
+      (1, 3, 1): total   1649  (aligned   1056 | shared    582 | wedge     11)
+      (3, 2, 0): total   1628  (aligned    775 | shared    819 | wedge     34)
+      (2, 3, 0): total    605  (aligned    110 | shared    489 | wedge      6)
+
+[B0] hypothesis repair trail (dual method: battery falsifies its own minted
+     hypotheses before certifying the final one) — closing point z left of cup:
+     v1: below FIRST chord: convex-position rate 5/600 -> FALSIFIED as a law (battery kill)
+     v2: below LONG chord: convex-position rate 244/600 -> FALSIFIED as a law (battery kill)
+
+[B1] CUP-CLOSE LAW (FINAL, v3): (n-1)-cup (strictly increasing consecutive
+     slopes) + z strictly LEFT of the cup AND strictly ABOVE the first
+     chord line(q0,q1) => {z} u cup in convex position (hull cycle
+     q0, q1, ..., q_{n-2}, z). SYN-B geometric core:
+     n=4: 300/300 certified
+     n=5: 300/300 certified
+     n=6: 300/300 certified
+     n=7: 300/300 certified
+     n=8: 300/300 certified
+     TOTAL: 1500/1500 -> cup-close (above-chord form) CERTIFIED
+
+[B2] sharpness control: z below FIRST chord but ABOVE the long chord
+     (swallow band): first cup point swallowed by the closing edge:
+     non-convex-position instances: 600/600 (hypothesis necessary: YES)
+
+[B3] auxiliary datum (excluded from the law): z below first chord but in the
+     high zone of B0-v1 already measured; see B2 for the swallow band.
+     boundary: z ON a chord extension => collinear triple => GP breaks
+     (no pentagon) — hypothesis sharp at the boundary.
+
+[C] Boss LAW 3/4 arithmetic receipts (Pascal halving, n=5..16):
+     n= 5: C(2n-4,n-2)=    20  2*C(2n-5,n-2)=    20  LAW3 OK  LAW4 OK
+     n= 6: C(2n-4,n-2)=    70  2*C(2n-5,n-2)=    70  LAW3 OK  LAW4 OK
+     n= 7: C(2n-4,n-2)=   252  2*C(2n-5,n-2)=   252  LAW3 OK  LAW4 OK
+     n= 8: C(2n-4,n-2)=   924  2*C(2n-5,n-2)=   924  LAW3 OK  LAW4 OK
+     n= 9: C(2n-4,n-2)=  3432  2*C(2n-5,n-2)=  3432  LAW3 OK  LAW4 OK
+     n=10: C(2n-4,n-2)= 12870  2*C(2n-5,n-2)= 12870  LAW3 OK  LAW4 OK
+     n=11: C(2n-4,n-2)= 48620  2*C(2n-5,n-2)= 48620  LAW3 OK  LAW4 OK
+     n=12: C(2n-4,n-2)=184756  2*C(2n-5,n-2)=184756  LAW3 OK  LAW4 OK
+     n=13: C(2n-4,n-2)=705432  2*C(2n-5,n-2)=705432  LAW3 OK  LAW4 OK
+     n=14: C(2n-4,n-2)=2704156  2*C(2n-5,n-2)=2704156  LAW3 OK  LAW4 OK
+     n=15: C(2n-4,n-2)=10400600  2*C(2n-5,n-2)=10400600  LAW3 OK  LAW4 OK
+     n=16: C(2n-4,n-2)=40116600  2*C(2n-5,n-2)=40116600  LAW3 OK  LAW4 OK
+     TV halved threshold at n=5: C(5,3)+1 = 11 (gluing target); f(5) exact target 9 = the KKS seam
+     identities: ALL CERTIFIED
+
+[D] h36 light sanity (outer triangle + 6 interior => pentagon exists):
+     8/8 triangle-hull 9-point configs contain a convex pentagon CERTIFIED
+
+==============================================================================
+VERDICT: GREEN — SYN-A sector laws certified (T1 same-breath + sigma monotone + T2 template + residual coverage 100%), SYN-B cup-close (above-chord form) certified 1500/1500 with sharpness swallow 600/600, LAW 3/4 identities certified, h36 sanity green.

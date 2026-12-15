@@ -1,0 +1,93 @@
+DOUBTER B13 RECEIPTS — ERDŐS 282 / S110 termination layer — independent audit
+method: reduced-pair simulation, selector pinned by defining property (odd+
+cover+minimality), slow-scan cross-check, L9 via exact Fraction; every law
+checked at EVERY step. Battery282_S110.py re-run separately: receipts byte-
+identical (md5 5f90b55ecb79d68cf3e4c492e3021e0b), exit 0, 0 anomalies.
+
+CENSUS: odd q in [3,201], all 1<=p<q — runs=10100, nonterminated=0
+  deepest trajectory: 19 steps at 5/139
+  aggregate law counts: L1=54584 L2=54584 L2o=29817 L2e=24767 L3=34418 L3i=34418 L3f=3979 L5=0 L7=10066 L8=54584 L9=54584 L10=9956
+
+BAND q<=41 vs battery receipts (independent recount):
+  L1  : mine= 1756 battery= 1756 MATCH
+  L2  : mine= 1756 battery= 1756 MATCH
+  L2e : mine=  773 battery=  773 MATCH
+  L2o : mine=  983 battery=  983 MATCH
+  L3  : mine=  923 battery=  923 MATCH
+  L3f : mine=  157 battery=  157 MATCH
+  L3i : mine=  923 battery=  923 MATCH
+  L5  : mine=    0 battery=    0 MATCH
+  L8  : mine= 1756 battery= 1756 MATCH
+  L9  : mine= 1756 battery= 1756 MATCH
+  L10 : mine(reduced pairs)=  406 battery(raw pairs)=74 (different representatives, both valid; see raw check below)
+  L7  : per-step 3-guard count=413; runs starting [3,3]=140 (firing=133, vacuous=7)
+
+DUAL-METHOD (doubter code, raw vs reduced): 420/420 identical selector sequences; raw-numerator-1 steps = 74 (MATCHES battery L10=74)
+
+CRAFTED 1-PHASE RUNS (L5 live):
+  7/3 -> [1, 1, 3] terminated=True L5_fired=2
+  10/3 -> [1, 1, 1, 3] terminated=True L5_fired=3
+  4/3 -> [1, 3] terminated=True L5_fired=1
+  5/5 -> [1] terminated=True L5_fired=1
+  2/1 -> [1, 1] terminated=True L5_fired=2
+  9/5 -> [1, 3, 3, 9, 45] terminated=True L5_fired=1
+  100/7 -> [1, 1, 1, 1, 1, 1, 1, 1]... terminated=True L5_fired=14
+  11/3 -> [1, 1, 1, 3, 3] terminated=True L5_fired=3
+  6/1 -> [1, 1, 1, 1, 1, 1] terminated=True L5_fired=6
+  13/9 -> [1, 3, 9] terminated=True L5_fired=1
+  14/9 -> [1, 3, 5, 45] terminated=True L5_fired=1
+  26/9 -> [1, 1, 3, 3, 5, 45] terminated=True L5_fired=2
+
+FUZZ: 20000 random states (odd q<=2e6, p<=1e6) — all one-step laws PASS; L3-family lookahead fired 6726 times PASS; L7 two-3 lookahead fired 2461 times PASS
+
+L7 ATTACK (a): exhaustive two-3-state sweep, odd q<=1499, all selector-3
+  states: 187250 two-3 states; firing (continues) 187000, vacuous (terminates at 2nd 3) 250;
+  every third selector >= 5: True (examples: 4/5: third=9; 5/7: third=21; 6/7: third=7; 7/9: third=9; 8/9: third=5; 8/11: third=17; 9/11: third=7; 10/11: third=5; 9/13: third=39; 10/13: third=11; 11/13: third=7; 12/13: third=5)
+L7 ATTACK (b): algebraic sweep, odd q<=9999, 8330000 two-3 states: third selector never 1 (needs p2>=9q, absurd) and never 3 (needs 27p>=27q, absurd) — verified numerically on every pair: True
+
+SPOT LARGE q (per-step laws verified; termination not claimed beyond cap):
+  2/251: steps=12 terminated=True maxsel_digits=4017 size_capped=False
+  5/251: steps=3 terminated=True maxsel_digits=8 size_capped=False
+  84/251: steps=2 terminated=True maxsel_digits=3 size_capped=False
+  125/251: steps=11 terminated=True maxsel_digits=461 size_capped=False
+  168/251: steps=4 terminated=True maxsel_digits=6 size_capped=False
+  169/251: steps=5 terminated=True maxsel_digits=10 size_capped=False
+  250/251: steps=8 terminated=True maxsel_digits=17 size_capped=False
+  2/401: steps=2 terminated=True maxsel_digits=5 size_capped=False
+  5/401: steps=3 terminated=True maxsel_digits=8 size_capped=False
+  134/401: steps=2 terminated=True maxsel_digits=4 size_capped=False
+  200/401: steps=10 terminated=True maxsel_digits=219 size_capped=False
+  268/401: steps=4 terminated=True maxsel_digits=6 size_capped=False
+  269/401: steps=5 terminated=True maxsel_digits=11 size_capped=False
+  400/401: steps=8 terminated=True maxsel_digits=19 size_capped=False
+  2/501: steps=2 terminated=True maxsel_digits=6 size_capped=False
+  5/501: steps=3 terminated=True maxsel_digits=9 size_capped=False
+  168/501: steps=2 terminated=True maxsel_digits=3 size_capped=False
+  250/501: steps=6 terminated=True maxsel_digits=16 size_capped=False
+  334/501: steps=2 terminated=True maxsel_digits=1 size_capped=False
+  335/501: steps=3 terminated=True maxsel_digits=3 size_capped=False
+  500/501: steps=8 terminated=True maxsel_digits=13 size_capped=False
+  2/1001: steps=2 terminated=True maxsel_digits=6 size_capped=False
+  5/1001: steps=3 terminated=True maxsel_digits=10 size_capped=False
+  334/1001: steps=2 terminated=True maxsel_digits=4 size_capped=False
+  500/1001: steps=4 terminated=True maxsel_digits=5 size_capped=False
+  668/1001: steps=4 terminated=True maxsel_digits=7 size_capped=False
+  669/1001: steps=5 terminated=True maxsel_digits=12 size_capped=False
+  1000/1001: steps=8 terminated=True maxsel_digits=15 size_capped=False
+  2/1003: steps=6 terminated=True maxsel_digits=83 size_capped=False
+  5/1003: steps=3 terminated=True maxsel_digits=10 size_capped=False
+  335/1003: steps=3 terminated=True maxsel_digits=7 size_capped=False
+  501/1003: steps=7 terminated=True maxsel_digits=36 size_capped=False
+  669/1003: steps=3 terminated=True maxsel_digits=4 size_capped=False
+  670/1003: steps=4 terminated=True maxsel_digits=6 size_capped=False
+  1002/1003: steps=10 terminated=True maxsel_digits=50 size_capped=False
+  2/2003: steps=6 terminated=True maxsel_digits=92 size_capped=False
+  5/2003: steps=9 terminated=True maxsel_digits=701 size_capped=False
+  668/2003: steps=2 terminated=True maxsel_digits=4 size_capped=False
+  1001/2003: steps=11 terminated=True maxsel_digits=469 size_capped=False
+  1336/2003: steps=4 terminated=True maxsel_digits=8 size_capped=False
+  1337/2003: steps=5 terminated=True maxsel_digits=13 size_capped=False
+  2002/2003: steps=8 terminated=True maxsel_digits=15 size_capped=False
+
+ANOMALIES: 0
+VERDICT: independent census 3..201 (10100 runs), fuzz, crafted, L7 attacks: ALL LAWS HOLD AT EVERY STEP; 0 ANOMALIES

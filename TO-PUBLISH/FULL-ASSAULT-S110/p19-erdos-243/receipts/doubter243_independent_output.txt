@@ -1,0 +1,18 @@
+families independently enumerated: 15831
+independent law failures: 0
+product/pairwise recursion agreement (depth 8): True
+canonical table: [2, 3, 7, 43, 1807, 3263443, 10650056950807]
+telescope sum(1/s_i) = 1 - 1/P at every k<=8: True
+Lean dNum+1 = dProd at every k<=8 (canonical saturates): True
+canonical N = P - 1 for k=1..8: True
+saturating prefixes found: 7; all Sylvester prefixes: True
+battery space arithmetic 4*4^4 + 2^6 = 1088 (claimed 1088): True
+probe [2, 3, 7, 42]: window=False full_sum=1 deficit_holds=False
+probe [2, 3, 6]: window=False full_sum=1 deficit_holds=False
+probe [2, 3, 7, 43, 1806]: window=False full_sum=1 deficit_holds=False
+probe [2, 3, 7, 43, 1807, 3263442]: window=False full_sum=1 deficit_holds=False
+probe [1, 2]: window=False full_sum=3/2 deficit_holds=False
+probe [3, 4]: window=False full_sum=7/12 deficit_holds=True
+out-of-window exact-unit representations confirmed (1/2+1/3+1/7+1/42 = 1 etc.), all outside the window: True
+DOUBTER INDEPENDENT VERDICT: GREEN
+DOUBTER243_INDEPENDENT_GREEN

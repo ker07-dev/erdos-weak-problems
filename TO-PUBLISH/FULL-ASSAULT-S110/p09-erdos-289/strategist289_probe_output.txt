@@ -1,0 +1,19 @@
+PART A — dyadic windows (|W|>=2, c<=240):
+  a>=1 class : 1  -> [(1, 2, 1, 1)]
+  a>=2 class : 6  -> [(3, 4, 1, 2), (7, 8, 1, 3), (15, 16, 1, 4), (31, 32, 1, 5), (63, 64, 1, 6), (127, 128, 1, 7)]
+  non-odd dyadic numerators (must be 0): 0
+  lengths present: [2]
+  top-half (a>c/2) all? True
+PART B — complementary non-adjacent dyadic twin pairs: 0
+PART C — anchor [2,3]: sigma=5/6 (den 6 = 2*3: NOT dyadic, P1=3 does not divide q1=5)
+         anchor [10,11]: sigma=21/110 (den 110 = 2*55: NOT dyadic, P2=55 does not divide q2=21)
+         [1,2]: sigma=3/2 dyadic (contains 1: excluded by a>=2)
+         synthetic equation solutions with P1|q1, P2|q2: 2000/2000 (expect all)
+PART D — survivor structure:
+   W=[3,4] r=1 t=2 paving-clean=False odd-prime mult={3: 1}
+   W=[7,8] r=1 t=3 paving-clean=False odd-prime mult={7: 1}
+   W=[15,16] r=1 t=4 paving-clean=False odd-prime mult={3: 1, 5: 1}
+   W=[31,32] r=1 t=5 paving-clean=False odd-prime mult={31: 1}
+   W=[63,64] r=1 t=6 paving-clean=False odd-prime mult={3: 1, 7: 1}
+   W=[127,128] r=1 t=7 paving-clean=False odd-prime mult={127: 1}
+VERDICT: DYADIC CLASS NONEMPTY — census above is the survivor feed

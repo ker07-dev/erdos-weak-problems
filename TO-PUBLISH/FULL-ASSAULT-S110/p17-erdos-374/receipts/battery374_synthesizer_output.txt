@@ -1,0 +1,14 @@
+[PASS] SSL_saturation_N1200 — witness-slots checked=137 (a>=1, incl. non-minimal slots)
+[PASS] B1_receipt_44_witnesses_le_250 — count(a>=2)=44
+[PASS] SSL_Pell_witness_23763 — witnesses=[(3, 23761)], P(m)=23761=b tight, top-band primes=1220, parity rung ok
+[PASS] PTC_pell_chain_x2_minus_6s2_eq_minus2 — s = [1, 9, 89, 881, 8721, 86329, 854569, 8459361, 83739041, 828931049]
+[PASS] PTC_exhaustive_scan_5e5 — m-2-channel exception set = Pell sequence exactly; found [1, 9, 89, 881, 8721, 86329]
+[PASS] PTC_tail_m2_rung_algebra — a!*(m-2)!*m! = ((m-2)!)^2 * (a!*(m-1)m), m<=300
+[PASS] PTC_certificate_m243 — 3!*241!*243! = (594*241!)^2
+[PASS] PTC_certificate_m23763 — 3!*23761!*23763! = (58206*23761!)^2, 24x beyond doubter window
+[PASS] PTC_E3_census_le_1e4 — E3 = [9] (243 only; s=89 lands at m=23763>1e4)
+[PASS] PTC_E15_census_le_1e4 — E15 = [] (zero, matches doubter)
+[PASS] PTC_15ssq_m2_channel_empty — hits=[]
+[PASS] PTC_D4floor_survives_correction — Pi3(1e6)=3, Pi3(1e12)=6, Pi3(1e18)=9 = O(log n) = o(sqrt n)
+
+=== SYNTHESIZER BATTERY: 12/12 PASS ===

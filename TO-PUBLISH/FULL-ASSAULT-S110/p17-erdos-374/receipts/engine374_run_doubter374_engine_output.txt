@@ -1,0 +1,25 @@
+[PASS] §0 m! is never a square for m>=2 (mask 0 only at m=1; Bertrand shape)
+[PASS] §0 parity-mask engine ≡ big-int factorial arithmetic (400 random triples)
+[PASS] §1 D₂ ∩ [2,1000] == perfect squares exactly (Erdős–Selfridge shape) | |D2|=30
+[PASS] §1 prime-exclusion law shape: every prime <= 1000 has F >= 5 (no D_k)
+[PASS] §2 independent D₃ census [1,250] == kernel 38-member table (exact set equality) | mine=38 kernel=38
+[PASS] §2 independent D₄ census [1,250] == kernel 96-member table (exact set equality) | mine=96 kernel=96
+  counts: |D3∩[1,500]|=59 |D3∩[1,1000]|=84 |D4∩[1,500]|=203 |D4∩[1,1000]|=427
+[PASS] §3 floor |D₃∩[1,n]| >= ⌊√(n/2)⌋-1 for ALL n in [8,1000] (census-verified)
+[PASS] §3 floor |D₄∩[1,n]| >= ⌊√(n/3)⌋-1 for ALL n in [3,1000] (census-verified)
+[PASS] §3 floor margins: D₃ at n=1000 needs 21 has 21; D₄ at n=1000 needs 17 has 17
+[PASS] §4 all 7-channel D₃ family members <= 1000: F == 3 EXACTLY + big-int tail certificates | members=69 distinct=69
+[PASS] §4 combined 7-channel count at n=1000 == 69 (receipt claim), channels disjoint
+  3s² exactness exceptions (s, m, F): [(9, 243, 3)]
+  15s² exactness exceptions (s, m, F): []
+[PASS] §4b D₄ family big-int tail certificates (3s² s=2..18, 15s² s=1..8, all <= 1000)
+[PASS] §5 tail identity (m-1)!·m! == m·((m-1)!)² (spots up to 2000, big-int)
+[PASS] §5 count arithmetic #{s>=2: us²<=n} == ⌊√(n/u)⌋-1 for ALL n in [8,2000], u in {2,3}
+[PASS] §5 headline identity 2!·(2s²-1)!·(2s²)! == (2s·(2s²-1)!)² for ALL s in [2,30]
+[PASS] §5 asymptotic constant Σ 1/√u = 2.4117 ≈ 2.41 (claim)
+[PASS] §6 the nine prefix identities a!·u = c² (7 D₃ + 2 D₄ channels)
+[PASS] §6 2!·3!·3s² = (6s)² and 2!·5!·15s² = (60s)² for all s in [1,50]
+[PASS] §6 six spot certificates incl. 6!·7!·10! == (10!)² (the unexplained kernel member 10)
+[PASS] §6 the 7 non-family kernel D₃ members all have F == 3 in the independent engine
+
+DOUBTER ENGINE: ALL_GREEN

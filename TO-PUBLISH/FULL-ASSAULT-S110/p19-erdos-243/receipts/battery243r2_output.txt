@@ -1,0 +1,19 @@
+== E243R2 battery: Takenouchi window layer, dual-method ==
+Growth window: d_{i+1} >= d_i*(d_i-1)+1; enumeration d0 in {2..5}, slack in {0,1,2,4}, depth 5 (plus deep d0=2 chains).
+families enumerated: 1088
+positive-law failures: 0
+canonical saturates every depth (sv table to 3263443): True
+canonical table: [2, 3, 7, 43, 1807, 3263443, 10650056950807]
+canonical P:     [1, 2, 6, 42, 1806, 3263442]
+canonical N:     [0, 1, 5, 41, 1805, 3263441]
+method-B telescope sv: True
+saturating families found: 7; all are Sylvester prefixes: True
+negative control [2, 2]: growth=False surpass=False deficit=False saturated=True
+negative control [2, 3, 6]: growth=False surpass=False deficit=False saturated=True
+negative control [2, 3, 7, 42]: growth=False surpass=False deficit=False saturated=True
+negative control [2, 3, 7, 43, 1806]: growth=False surpass=False deficit=False saturated=True
+negative control [3, 4]: growth=False surpass=True deficit=True saturated=False
+growth-violators that still break a law (expected some): [[2, 2], [2, 3, 6], [2, 3, 7, 42], [2, 3, 7, 43, 1806]]
+[2,3,7,42] violates growth at the last step (42 < 43) and saturates the deficit at k=4 (1/2+1/3+1/7+1/42 = 1): it is OUTSIDE the window class — round-2 rigidity hypotheses exclude it; this is the seam boundary.
+BATTERY VERDICT: GREEN — all dual-method checks pass
+E243R2_TAKENOUCHI_GREEN

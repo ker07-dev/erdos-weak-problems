@@ -1,0 +1,12 @@
+PART A — dyadic windows (|W|>=2, c<=240):
+  a>=1 class : 1  -> [(1, 2, 3, 1)]
+  a>=2 class : 0  -> []
+  non-odd dyadic numerators (must be 0): 0
+PART B — complementary non-adjacent dyadic twin pairs: 0
+PART C — anchor [2,3]: sigma=5/6 (den 6 = 2*3: NOT dyadic, P1=3 does not divide q1=5)
+         anchor [10,11]: sigma=21/110 (den 110 = 2*55: NOT dyadic, P2=55 does not divide q2=21)
+         [1,2]: sigma=3/2 dyadic (contains 1: excluded by a>=2)
+         synthetic equation solutions with P1|q1, P2|q2: 2000/2000 (expect all)
+PART D — survivor structure:
+VERDICT: NO-DYADIC-WINDOW (a>=2, |W|>=2, c<=240)
+PROBE CHECKS: synthetic coupling 2000/2000 (expect all); non-odd dyadic numerators 0 (must be 0); dyadic a>=2 windows 0 (must be 0); complementary non-adjacent pairs 0 (must be 0)

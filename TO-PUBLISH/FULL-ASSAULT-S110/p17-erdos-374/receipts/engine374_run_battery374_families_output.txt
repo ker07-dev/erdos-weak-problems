@@ -1,0 +1,24 @@
+[PASS] §1 D₃ family identities big-int, all 31 members ≤ 250 (7 channels)
+[PASS] §1 D₄ family identities big-int, all 12 members ≤ 250 (3s², 15s²)
+[PASS] §2 master tail law: a!·(m-1)!·m! == (a!·m)·((m-1)!)² (spot 6)
+[PASS] §3 parity cert κ(a)⊕κ(m-1)⊕κ(m)=0, all 42 D₃ family members ≤ 400
+[PASS] §3 a!·m is a perfect square for every family member (big-int)
+[PASS] §3 no k=2 row-collision for any D₃ family member ≤ 400 (F > 2)
+[PASS] §3 parity cert κ(a)⊕κ(b)⊕κ(m-1)⊕κ(m)=0, all 15 D₄ members ≤ 400
+[PASS] §3 a!·b!·m is a perfect square for every D₄ family member (big-int)
+[PASS] §4 all 31 D₃ family members ≤ 250 inside the 38-member kernel D₃ table (31/38 of the table is family-explained)
+[PASS] §4 every D₄ family member ≤ 250 inside the kernel D₃∪D₄ tables (F ≤ 4)
+[PASS] §4 3s² members ≤ 250: k=2 excluded; k=3 exists ⟺ m ∈ kernel D₃ table (243 is D₃; 7 are F=4 exactly)
+[PASS] §5 count arithmetic: #{s ≥ 2 : 2s² ≤ n} = ⌊√(n/2)⌋-1 (n up to 10⁴)
+[PASS] §5 count arithmetic: #{s ≥ 2 : 3s² ≤ n} = ⌊√(n/3)⌋-1 (n up to 10⁴)
+[PASS] §5 verified members ≤ 400 already meet the ⌊√(n/2)⌋-1 floor at n ∈ {125,250,400}
+[PASS] §5 combined 7-channel floor at n=1000: 69 members (asymptotic constant Σ 1/√u = 2.412·√n ≈ 76)
+[PASS] §5 the seven D₃ channels are pairwise disjoint (≤ 400 census)
+[PASS] §6 spot 2!·7!·8! = (4·7!)²  [2s², s=2]
+[PASS] §6 spot 3!·5!·6! = (6!)²    [6s², s=1]
+[PASS] §6 spot 2!·3!·11!·12! = (12!)²  [3s²-adjacent, banked]
+[PASS] §6 spot 6!·19!·20! = (120·19!)²  [5s²-adjacent, banked]
+[PASS] §6 spot 2!·31!·32! = (8·31!)²  [2s², s=4]
+
+D3-FAMILIES BATTERY: 21/21 PASS
+ERDOS374_D3_FAMILIES_BATTERY_GREEN

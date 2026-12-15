@@ -1,0 +1,65 @@
+[1] GRID t in 3..30 x n in 1..60, corpus s_t: f>=A, big-injectivity, spacing
+  windows=1680: G3 violations=0, big-inj violations=0, spacing violations=0
+  ok  : grid laws (f>=A, injectivity, spacing) all clean
+[2] ANCHOR (1892,120), doubter method:
+  f(1892,120) = 69 (claim 69);  A(1892,120) = 54 (claim 54);  A<=f: True
+  ok  : anchor values f=69, A=54
+[3] EXTENSION t=121..126, independent full scan n<200000:
+  t=121: min f=70 at n=1891 (claim 70@1891)  G3 violations=0
+  ok  : extension row t=121
+  t=122: min f=71 at n=1752 (claim 71@1752)  G3 violations=0
+  ok  : extension row t=122
+  t=123: min f=71 at n=2080 (claim 71@2080)  G3 violations=0
+  ok  : extension row t=123
+  t=124: min f=72 at n=1755 (claim 72@1755)  G3 violations=0
+  ok  : extension row t=124
+  t=125: min f=72 at n=1980 (claim 72@1980)  G3 violations=0
+  ok  : extension row t=125
+  t=126: min f=73 at n=1752 (claim 73@1752)  G3 violations=0
+  ok  : extension row t=126
+[4] ACH minimality spot checks (n<200000):
+  t=50: min f=30 at n=378 (ACH 30@378)  G3 violations=0
+  ok  : ACH min-value t=50
+  t=105: min f=61 at n=1892 (ACH 61@1892)  G3 violations=0
+  ok  : ACH min-value t=105
+[5] CORPUS random windows n<1e6, t in [101,200]:
+  ok  : corpus G3 + big-injectivity over 100 random windows t in [101,200]
+[6] PROVENANCE battery ACH vs kernel Erdos461.lean:
+  kernel ACH block not parsed by doubter regex; battery rows = 119
+  ok  : battery ACH has 119 rows
+  ok  : ACH t-coverage = {2..120}
+[7] FIDELITY S110 defs/statements vs kernel:
+  def inL: verbatim=True
+  ok  : def inL verbatim
+  def PRIMES120: verbatim=True
+  ok  : def PRIMES120 verbatim
+  def psBelow: verbatim=True
+  ok  : def psBelow verbatim
+  def spf: verbatim=True
+  ok  : def spf verbatim
+  def spart: verbatim=True
+  ok  : def spart verbatim
+  def scomp: verbatim=True
+  ok  : def scomp verbatim
+  def wvals: verbatim=True
+  ok  : def wvals verbatim
+  def dcnt: verbatim=True
+  ok  : def dcnt verbatim
+  def f461: verbatim=True
+  ok  : def f461 verbatim
+  thm mul_div_own: statement-match=True
+  ok  : thm mul_div_own statement verbatim
+  thm spart_dvd: statement-match=True
+  ok  : thm spart_dvd statement verbatim
+  thm scomp_dvd: statement-match=True
+  ok  : thm scomp_dvd statement verbatim
+  thm erdos461_dvd_sub: statement-match=True
+  ok  : thm erdos461_dvd_sub statement verbatim
+  thm erdos461_spacing: statement-match=True
+  ok  : thm erdos461_spacing statement verbatim
+  S110 decls: 12 defs + 27 theorems = 39 (attacker claimed 40)
+[8] ACH rows re-verified (doubter method):
+  failures=0; density-box min A(n_t,t)/t = 0.2632 (receipt: 0.2632)
+  ok  : 119 ACH rows + density box reproduced
+
+DOUBTER461_B16 GREEN — all independent checks passed

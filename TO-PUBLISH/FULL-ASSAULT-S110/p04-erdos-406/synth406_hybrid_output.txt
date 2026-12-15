@@ -1,0 +1,20 @@
+=== SYNTH406 HYBRID BATTERY (D-04) ===
+--- H1a: c-tower recurrence c_{s+1} = c_s + 3^(s+1) c_s^2 + 3^(2s+1) c_s^3
+  exact for s = 0..9: PASS
+--- H1b: tower convergence c_s' = c_s mod 3^(s+1) (s < s' <= 40); unit law 3 !| c_s
+  convergence to depth 40: PASS;  unit law: PASS
+--- H1c: closed-form quotient  uhat_a(s) == (2a-9)*(2*c_{s+3})^{-1} mod 3^(s+1)
+  head a=1: quotient law at s in {5,15,40,100}: PASS
+  head a=4: quotient law at s in {5,15,40,100}: PASS
+  head a=7: quotient law at s in {5,15,40,100}: PASS
+--- H1d: digit streams to depth 110; periodicity (rationality) test; non-termination
+  head a=1: nesting PASS; first 20 digits 10202111001002200021; nonzero digits 78/110; highest nonzero position 109; periodic(p<=55,pre<=55): NONE
+  head a=4: nesting PASS; first 20 digits 21101221202122201012; nonzero digits 75/110; highest nonzero position 107; periodic(p<=55,pre<=55): NONE
+  head a=7: nesting PASS; first 20 digits 00100012110020012000; nonzero digits 68/110; highest nonzero position 109; periodic(p<=55,pre<=55): NONE
+--- H2a: Subspace mirror cap, exhaustive over all 0/1-ternary n, top M <= 10
+  2047 numbers checked: min-cap law PASS, mirror-exactness PASS
+--- H2b: rider mirror precondition 2K > L(i_max(4^K)), K in [8,400]; riders K=0,1
+  precondition (a hypothetical rider K>=8 has mirror valuation EXACTLY the LTE line, <= 1+log2(M+1)): PASS
+  rider K=0: n=1, M=0, dense=YES, v2(n)=0, LTE line=0 (EXACT, the LTE pin)
+  rider K=1: n=4, M=1, dense=YES, v2(n)=2, LTE line=2 (EXACT, the LTE pin)
+SYNTH406_HYBRID_BATTERY_GREEN

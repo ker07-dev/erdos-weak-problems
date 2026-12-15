@@ -1,0 +1,4 @@
+windows total: 28441, paving-unclean-certified: 28441, paving-CLEAN survivors: 0
+branch split: Bertrand-half (a<=c/2): 14161, top-half (a>=ell): 14280
+smallest unique odd prime histogram (first 15): {3: 631, 5: 718, 7: 737, 11: 1338, 13: 853, 17: 1269, 19: 901, 23: 1197, 29: 1758, 31: 1146, 37: 1471, 41: 1510, 43: 677, 47: 1224, 53: 1380}
+VERDICT: EVERY WINDOW CARRIES A UNIQUE-DIVISOR ODD PRIME -> extinction certificates universal at cap 240

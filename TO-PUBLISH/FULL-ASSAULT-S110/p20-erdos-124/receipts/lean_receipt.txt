@@ -1,0 +1,21 @@
+LEAN RECEIPT — A-20 / p20-erdos-124 — Erdos124ParentLayer.lean (namespace E124P)
+
+- Compile discipline: CI-ONLY (never compiled locally, per campaign law).
+  Target job: kernel-c style step, `lake env lean <file>`, Mathlib pinned
+  v4.33.0-rc2 transitively via Arsenal imports (same import block as the
+  CI-green kernel52: Arsenal.ErdosTernary2.Basic, Arsenal.CardinalWorlds,
+  Arsenal.CardinalWorldsV2).
+- Parent receipt anchor: kernel52 CI run 46702185644 (workflow "Erdos
+  One-Shot Kills CI", commit 6bf1e01d) = SUCCESS — the banked atom
+  spellings, division-cancellation patterns (Nat.mul_div_cancel_left),
+  omega usage on pow-atoms, and decide-on-closed-Nat patterns in this file
+  are byte-patterns that compiled GREEN in that run.
+- Self-audit (grep-level): 47 theorems, 4 defs, 12 `#print axioms`
+  receipt lines, 1 GREEN marker (`#eval "E124P_PARENT_GREEN"`); zero
+  `sorry`, zero `admit`, zero `native_decide`, zero direct Mathlib import
+  (tokens appear only inside the module docstring's discipline statement).
+- Numeric-side receipt: battery124p.py — 285/285 PASS, 0 FAIL, exit 0
+  (dual-method: exact Fractions vs cross-multiplied integer identity),
+  see battery124p_output.txt.
+- Axiom profile expected ⊆ [propext, Classical.choice, Quot.sound]
+  (ErdosTernary2 usage matches the kernel's profile).

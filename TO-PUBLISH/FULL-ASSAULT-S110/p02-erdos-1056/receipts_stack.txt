@@ -1,0 +1,117 @@
+========================================================================
+R1 — H1 LADDER-FILTER BRIDGE: DM_1056 textbook instances ⟺ equal-hit systems
+========================================================================
+[GREEN] R1a DM k=2 intervals ≡ 1 (mod 11) products [1, 1]
+[GREEN] R1b boundary hits equal (value 2) v at [2, 4, 7] = [2, 2, 2]
+[GREEN] R1c DM k=2 IS the banked k=2 witness (M(11)=3 on value 2) M=3 argval=2 value-2 hits [2, 4, 7]
+[GREEN] R1d E1 on 11 (register) mult(1)=2 mult(−1)=2 c'=1 A+=0 A−=0 B=0
+[GREEN] R1e DM k=3 (Makowski) intervals ≡ 1 (mod 17) products [1, 1, 1]
+[GREEN] R1f boundary hits equal (value 1) v at [1, 5, 11, 15] = [1, 1, 1, 1]
+[GREEN] R1g DM k=3 IS the banked k=3 witness hitList 17 1 = [1, 5, 11, 15] (banked [1, 5, 11, 15])
+
+========================================================================
+R2 — H2 STØRMER-SEED D2 CERTIFICATES: the banked double-divisor stacks
+========================================================================
+[GREEN] R2a 23 | 4!−1 ∧ 23 | 8!−1 v4=1 v8=1
+[GREEN] R2b tail law ∏[5,8] ≡ 1 (mod 23) prod=1
+[GREEN] R2c 23 register: B=2, c=1, mult(1)=5=M B=2 c=1 mult(1)=5 mult(−1)=3 M=5 pairs=[('B', 4, 18), ('B', 8, 14)]
+[GREEN] R2d 23 hit lists (banked) +1 [1, 4, 8, 11, 21] −1 [14, 18, 22]
+[GREEN] R2e 61 | 8!+1 ∧ 61 | 16!+1 v8=60 v16=60
+[GREEN] R2f tail law ∏[9,16] ≡ 1 (mod 61) prod=1
+[GREEN] R2g 61 register: B=3, M=5 (banked) B=3 mult(1)=5 mult(−1)=4 M=5 pairs=[('B', 8, 52), ('B', 16, 44), ('B', 18, 42)]
+       661 events: pairs=[('B', 8, 652), ('A-', 17, 643), ('B', 84, 576), ('B', 294, 366), ('B', 318, 342)] c=0 c'=0 B=4 M=7 mult(1)=6 mult(−1)=7
+[GREEN] R2h 661 register: B=4 (banked) B=4 M=7
+[GREEN] R2i 8!+1 = 61·661 → 661 | 8!+1 v8=660
+
+       Flank: 719 = 720 − 1, the equal-product identity [2,6] = [8,10] = 720
+[GREEN] R2j 719 prime 
+[GREEN] R2k both blocks ≡ 1 (mod 719) ∏[2,6]=∏[8,10]=720 ≡ 1
+[GREEN] R2l NON-adjacent: v6=1, v10=7 (two 2-systems, not one 4-system) v6=1 v10=7
+[GREEN] R2m B pair {6, 712} of 719 (T2 mirror) v712=718
+       719 histogram: M=4 at value 1 (banked F8 '6 → 719' data point)
+
+========================================================================
+R3 — H2 WINDOW LATTICE (n ≤ 40): gcd(n!∓1, m!∓1) seeds, all four sign combos
+========================================================================
+[GREEN] R3a lattice certificates: every (n, ε) satisfies n! ≡ ε (mod f) members=50 violations=0
+[GREEN] R3b tail law on EVERY lattice pair: ∏[n_i+1, n_j] ≡ ε_i·ε_j pairs verified, violations=0
+[GREEN] R3c degeneracy labels (anchor-dual f=n+1 ⇒ ε=−1; spine f=n+2 ⇒ ε=+1) violations=0
+       WINDOW-40 STACK TABLE (genuine events, f ≥ n+3):
+         f=23 [prime] depth=5 genuine=[(4, 1), (8, 1), (11, 1), (14, -1), (18, -1)] degenerates=[(21, 1), (22, -1)]
+         f=59 [prime] depth=4 genuine=[(15, -1), (18, 1), (29, 1), (40, -1)]
+         f=71 [prime] depth=4 genuine=[(7, -1), (9, -1), (19, -1), (35, 1)]
+         f=61 [prime] depth=3 genuine=[(8, -1), (16, -1), (18, -1)]
+         f=17 [prime] depth=2 genuine=[(5, 1), (11, 1)] degenerates=[(15, 1), (16, -1)]
+         f=29 [prime] depth=2 genuine=[(10, 1), (18, -1)] degenerates=[(27, 1), (28, -1)]
+         f=53 [prime] depth=2 genuine=[(15, 1), (37, 1)]
+         f=67 [prime] depth=2 genuine=[(18, -1), (33, -1)]
+         f=79 [prime] depth=2 genuine=[(23, -1), (39, -1)]
+         f=83 [prime] depth=2 genuine=[(13, -1), (36, -1)]
+         f=137 [prime] depth=2 genuine=[(16, -1), (35, -1)]
+         f=661 [prime] depth=2 genuine=[(8, -1), (17, -1)]
+         f=7 [prime] depth=1 genuine=[(3, -1)] degenerates=[(5, 1), (6, -1)]
+         f=11 [prime] depth=1 genuine=[(5, -1)] degenerates=[(9, 1), (10, -1)]
+         f=19 [prime] depth=1 genuine=[(9, -1)] degenerates=[(17, 1), (18, -1)]
+         f=31 [prime] depth=1 genuine=[(15, 1)] degenerates=[(29, 1), (30, -1)]
+       max window-40 stack depth = 5  (lattice pairs with gcd>1: 59)
+[GREEN] R3d D2 seeds present (23 and 61 depth ≥ 2) 
+
+========================================================================
+R4 — UNIVERSAL SWEEP p < 10000 (full histogram) + R5 band 10000–20000 (events)
+========================================================================
+R4: primes swept 1227; E1 violations 0; T2 mirror violations 0; E2 pairing violations 0; dichotomy violations 0
+[GREEN] R4a E1/E2/T2/dichotomy ALL CLEAN (p < 10000) 
+     max M = 10 at p = 3011 (value 1); family-event histogram F: {0: 232, 1: 465, 2: 325, 3: 151, 4: 41, 5: 13}
+     top-M registers (M ≥ 4):
+       M=10 at p=7109 on value 304
+       M=10 at p=3011 on value 1
+       M=9 at p=8539 on value 1328
+       M=9 at p=7193 on value 2132
+       M=9 at p=7129 on value 928
+       M=9 at p=5171 on value 1
+       M=9 at p=4093 on value 1
+       M=9 at p=2693 on value 706
+       M=9 at p=599 on value 175  ← candidate k=8 rung (value 175)
+       M=8 at p=9929 on value 6591
+       M=8 at p=9907 on value 9526
+       M=8 at p=9697 on value 9696
+       M=8 at p=9679 on value 8092
+       M=8 at p=9431 on value 1067
+       M=8 at p=9413 on value 6992
+[GREEN] R4b 3011 register (banked k=9: A₊=4, extras=8, M=10) 
+R5: band 10000–20000 primes 1033; E1 violations 0; T2 0; E2 0; dichotomy 0
+[GREEN] R5a E1/E2/T2/dichotomy ALL CLEAN (10000 ≤ p < 20000) 
+     family-event histogram F (band): {0: 186, 1: 380, 2: 293, 3: 129, 4: 37, 5: 6, 6: 2}
+     stack frontier (F ≥ 3, pair-level family events):
+       p=12227: F=6 (D_n=11) A+=0 A−=1 B=4 c=0 c'=1
+       p=17627: F=6 (D_n=11) A+=1 A−=0 B=4 c=1 c'=0
+       p=661: F=5 (D_n=10) A+=0 A−=1 B=4 c=0 c'=0
+       p=1753: F=5 (D_n=10) A+=1 A−=1 B=3 c=0 c'=0
+       p=1907: F=5 (D_n=9) A+=1 A−=1 B=2 c=0 c'=1
+       p=2267: F=5 (D_n=9) A+=0 A−=2 B=2 c=1 c'=0
+       p=3011: F=5 (D_n=9) A+=4 A−=0 B=0 c=0 c'=1
+       p=3313: F=5 (D_n=10) A+=1 A−=0 B=4 c=0 c'=0
+       p=3643: F=5 (D_n=9) A+=0 A−=2 B=2 c=0 c'=1
+       p=4093: F=5 (D_n=10) A+=3 A−=1 B=1 c=0 c'=0
+       p=4639: F=5 (D_n=9) A+=2 A−=1 B=1 c=1 c'=0
+       p=5171: F=5 (D_n=9) A+=3 A−=1 B=0 c=1 c'=0
+       p=5791: F=5 (D_n=9) A+=0 A−=0 B=4 c=0 c'=1
+       p=6043: F=5 (D_n=9) A+=0 A−=1 B=3 c=0 c'=1
+[GREEN] R5b stack frontier F ≥ 4 exists in sweep (the D-ladder data layer) max F in sweep = 6
+
+========================================================================
+R6 — GIANT RUNGS (the banked k-ladder witnesses, stack view)
+========================================================================
+       3011 (k=9, M=10): A+=4 A−=0 B=0 c=0 c'=1 mult(1)=10 mult(−1)=2 F(pair-events)=5
+[GREEN] R6 3011 (k=9, M=10) expected A+=4 A−=0 B=0 mult(1)=10 mult(−1)=2
+       note: 3011's full two-channel read-out: mult(1) = 10 = M (spine + 4 A₊ pairs),
+       mult(−1) = 2 (c′ midpoint {1505} + anchor) — E7 itemized the max channel only.
+       52163 (k=11, M=12): A+=4 A−=0 B=1 c=1 c'=0 mult(1)=12 mult(−1)=2 F(pair-events)=6
+[GREEN] R6 52163 (k=11, M=12) expected A+=4 A−=0 B=1 mult(1)=12 mult(−1)=2
+       2374649 (k=13, M=14): A+=0 A−=5 B=3 c=0 c'=0 mult(1)=5 mult(−1)=14 F(pair-events)=8
+[GREEN] R6 2374649 (k=13, M=14) expected A+=0 A−=5 B=3 mult(1)=5 mult(−1)=14
+       2374649 pair-level family events F = 5 A₋ + 3 B = 8 (banked rung 8 of D_k)
+
+========================================================================
+BATTERY1056_STACK_ALL_GREEN — 31 checks, wall 3.4 s
+========================================================================

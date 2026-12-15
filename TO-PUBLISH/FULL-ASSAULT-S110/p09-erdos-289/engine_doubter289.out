@@ -1,0 +1,6 @@
+anchor [2,3]+[10,11]: Q=338 target=330 dies at m=3 — verified from scratch
+PASS1 (a>=2, cap 60): windows 1711, pairs 424270, twins 72960, non-twin 351310, under/at/over 59089/6933/6938, wits 0, survivors 0
+PASS1 spectrum: {3: 233, 5: 691, 7: 825, 11: 1262, 13: 845, 17: 962, 19: 771, 23: 534, 29: 681, 31: 126, 37: 2, 41: 1} (receipt match: True)
+PASS2 (a>=1 stress): windows 1770, pairs 455126, twins 78048, non-twin 377078, under/at/over 63163/7440/7445, wits 0, survivors 0
+
+DOUBTER VERDICT: DOUBTER ALL GREEN — checks ok=3273487 fail=0 (1.8s)

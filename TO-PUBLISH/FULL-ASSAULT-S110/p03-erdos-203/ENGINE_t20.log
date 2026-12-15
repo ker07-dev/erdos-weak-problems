@@ -1,0 +1,82 @@
+== ring_T20_S110.py — D-03 SYNTHESIZER: T20 ring-doubling battery (Erdős #203, S110) ==
+hybrid: T17 palette/gcd-factor (Boss) ⊗ Mirsky–Newman multiplicity (alien) = T20 ring sign-split law
+
+== PART 1: small-N falsification sweep N=1..12: P(G_2N) == P(G_N) ∪ P(Dpp) ∪ P(Dpm) ∪ P(Dmp) ==
+N=  1: |P(G_2N)|= 0 |union|= 0 EQUAL (law holds)
+N=  2: |P(G_2N)|= 1 |union|= 1 EQUAL (law holds)
+N=  3: |P(G_2N)|= 1 |union|= 1 EQUAL (law holds)
+N=  4: |P(G_2N)|= 1 |union|= 1 EQUAL (law holds)
+N=  5: |P(G_2N)|= 1 |union|= 1 EQUAL (law holds)
+N=  6: |P(G_2N)|= 3 |union|= 3 EQUAL (law holds)
+N=  7: |P(G_2N)|= 0 |union|= 0 EQUAL (law holds)
+N=  8: |P(G_2N)|= 2 |union|= 2 EQUAL (law holds)
+N=  9: |P(G_2N)|= 2 |union|= 2 EQUAL (law holds)
+N= 10: |P(G_2N)|= 2 |union|= 2 EQUAL (law holds)
+N= 11: |P(G_2N)|= 1 |union|= 1 EQUAL (law holds)
+N= 12: |P(G_2N)|= 3 |union|= 3 EQUAL (law holds)
+12/12 — the Lean-stated law survives falsification sweep 1..12
+
+sieving primes < 1e7 ...
+sieved 664579 primes  [0.4s]
+
+##############################################################################
+#### RING 277200 -> 554400  (doubling; v2: 4 -> 5) ####
+D-integers: Dpp has 9 digits, Dpm 17, Dmp 11  [0.9s]
+P(Dpp) = [20161, 33601]
+P(Dpm) = [193, 6337, 9601, 1108801]
+P(Dmp) = [353, 2113, 100801]
+T20-NEW at ring 554400: [193, 353, 2113, 6337, 9601, 20161, 33601, 100801, 1108801]  (9 primes; sign-split pp=2 pm=4 mp=3)
+  q=193: 2^N%q=192, 3^N%q=1 -> class=pm; h=96 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=1, V=42; weight 1/96
+  q=353: 2^N%q=1, 3^N%q=352 -> class=mp; h=352 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=164, V=1; weight 1/352
+  q=2113: 2^N%q=1, 3^N%q=2112 -> class=mp; h=1056 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=840, V=1; weight 1/1056
+  q=6337: 2^N%q=6336, 3^N%q=1 -> class=pm; h=3168 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=2519, V=650; weight 1/3168
+  q=9601: 2^N%q=9600, 3^N%q=1 -> class=pm; h=2400 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=1, V=2144; weight 1/2400
+  q=20161: 2^N%q=20160, 3^N%q=20160 -> class=mm(pp); h=10080 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=1, V=3505; weight 1/10080
+  q=33601: 2^N%q=33600, 3^N%q=33600 -> class=mm(pp); h=16800 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=597, V=1; weight 1/16800
+  q=100801: 2^N%q=1, 3^N%q=100800 -> class=mp; h=50400 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=27552, V=1; weight 1/50400
+  q=1108801: 2^N%q=1108800, 3^N%q=1 -> class=pm; h=554400 (554400%h=0, 277200%h!=0, v2(h)=5=v2(554400), h|q−1); U=1, V=230358; weight 1/554400
+scan at N=277200: 81 palette primes; scan at M=554400: 90 [1.9s]
+scan-NEW at M: [193, 353, 2113, 6337, 9601, 20161, 33601, 100801, 1108801]
+G_554400: 280 digits; residual after strip: 1  [2.4s]
+palette(554400) COMPLETE (residual strips to 1: L5′ certificate)
+TRUE B(277200) = 335017/277200 = 1.208575
+TRUE B(554400) = 135683/110880 = 1.223692
+RING NEW WEIGHT ΔB(277200->554400) = 8381/554400 = 0.015117
+T20 weight cap: ΔB <= omega_new / 2^v2(554400) = 9/32 = 0.281250   (measured 0.015117 <= cap: True)
+verdict: tier 554400: ALIVE by budget (B >= 1; kill question passes to the T16 room instrument)
+
+##############################################################################
+#### RING 554400 -> 1108800  (doubling; v2: 5 -> 6) ####
+D-integers: Dpp has 18 digits, Dpm 17, Dmp 34  [4.2s]
+P(Dpp) = [21121, 63361, 235065601]
+P(Dpm) = [105601, 177409, 739201]
+P(Dmp) = [449, 1153, 1601, 2689, 29569, 57601, 316801, 7983361]
+T20-NEW at ring 1108800: [449, 1153, 1601, 2689, 21121, 29569, 57601, 63361, 105601, 177409, 316801, 739201, 7983361, 235065601]  (14 primes; sign-split pp=3 pm=3 mp=8)
+  q=449: 2^N%q=1, 3^N%q=448 -> class=mp; h=448 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=254, V=1; weight 1/448
+  q=1153: 2^N%q=1, 3^N%q=1152 -> class=mp; h=576 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=370, V=1; weight 1/576
+  q=1601: 2^N%q=1, 3^N%q=1600 -> class=mp; h=1600 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=52, V=1; weight 1/1600
+  q=2689: 2^N%q=1, 3^N%q=2688 -> class=mp; h=1344 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=1242, V=1; weight 1/1344
+  q=21121: 2^N%q=21120, 3^N%q=21120 -> class=mm(pp); h=10560 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=9011, V=1; weight 1/10560
+  q=29569: 2^N%q=1, 3^N%q=29568 -> class=mp; h=14784 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=1836, V=1; weight 1/14784
+  q=57601: 2^N%q=1, 3^N%q=57600 -> class=mp; h=14400 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=9546, V=4855; weight 1/14400
+  q=63361: 2^N%q=63360, 3^N%q=63360 -> class=mm(pp); h=31680 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=1615, V=1; weight 1/31680
+  q=105601: 2^N%q=105600, 3^N%q=1 -> class=pm; h=52800 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=1, V=43816; weight 1/52800
+  q=177409: 2^N%q=177408, 3^N%q=1 -> class=pm; h=44352 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=1, V=34952; weight 1/44352
+  q=316801: 2^N%q=1, 3^N%q=316800 -> class=mp; h=158400 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=141358, V=17043; weight 1/158400
+  q=739201: 2^N%q=739200, 3^N%q=1 -> class=pm; h=369600 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=1, V=63516; weight 1/369600
+  q=7983361: 2^N%q=1, 3^N%q=7983360 -> class=mp; h=221760 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=82624, V=139137; weight 1/221760
+  q=235065601: 2^N%q=235065600, 3^N%q=235065600 -> class=mm(pp); h=1108800 (1108800%h=0, 554400%h!=0, v2(h)=6=v2(1108800), h|q−1); U=1, V=226535; weight 1/1108800
+scan at N=554400: 90 palette primes; scan at M=1108800: 103 [5.3s]
+scan-NEW at M: [449, 1153, 1601, 2689, 21121, 29569, 57601, 63361, 105601, 177409, 316801, 739201, 7983361]
+beyond-window T20-NEW primes (caught by D-factorization alone): [235065601]
+G_1108800: 348 digits; residual after strip: 235065601  [7.6s]
+residual factors exactly to the beyond-window T20-new set: palette COMPLETE (L5′ + T20)
+TRUE B(554400) = 135683/110880 = 1.223692
+TRUE B(1108800) = 681551/554400 = 1.229349
+RING NEW WEIGHT ΔB(554400->1108800) = 14/2475 = 0.005657
+T20 weight cap: ΔB <= omega_new / 2^v2(1108800) = 14/64 = 0.218750   (measured 0.005657 <= cap: True)
+register cross-check: previous-ring B + ΔB == B(1108800): True
+verdict: tier 1108800: ALIVE by budget (B >= 1; kill question passes to the T16 room instrument)
+
+T20 ring bank: 23 certified rows (q,h,U,V,ring) written to T20_ring_bank.json — the room-run input for the 554400/1108800 first strike
+[total 7.6s]

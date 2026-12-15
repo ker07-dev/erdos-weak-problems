@@ -1,0 +1,2 @@
+d4592ece2af42343f4b273df94526c31d3b23f7291a4f1235edc6034323f87de  battery374_synthesizer.py
+f2ee62f8fe8d0a059d2238a99de9179454f314786d21877568ad51635660e6aa  receipts/battery374_synthesizer_output.txt

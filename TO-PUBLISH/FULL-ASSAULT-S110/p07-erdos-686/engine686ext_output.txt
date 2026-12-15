@@ -1,0 +1,11 @@
+--- E1: k=5 square census, extended band t<=900, n<=900 (root-matched) ---
+PASS E1 k=5 square census extended band (t<=900, n<=900): 0 witnesses
+--- E2: composed k=6 witness (2521,1), N6 = triple k=2 run product ---
+  composed k=6 witness (m,n)=(2521,1) N6=51359539070583055 N6>=2^6:True
+PASS E2 composed k=6 witness (2521,1) N6=1060501*318655*151981 (direct || split || runs || sizes)
+PASS E2b triple-split identity P_6(x)=P_2(x)P_2(x+2)P_2(x+4) on 9 fresh nodes
+--- E3: product-form construction N(k,1) non-square, k=49..60 ---
+PASS E3 product-form N(k,1) non-square k=49..60 (squares found: [])
+
+engine686ext.py finished in 1.9s
+ENGINE686EXT_ALL_GREEN

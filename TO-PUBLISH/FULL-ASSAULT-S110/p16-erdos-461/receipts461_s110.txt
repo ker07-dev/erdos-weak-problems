@@ -1,0 +1,37 @@
+=== BATTERY461_S110 — FULL ASSAULT S110 / A-16 / Erdős–Graham #461 ===
+Dual-method: A = sliding incremental census; B = direct set recompute.
+
+[ANCHOR] f(1892,120) = 69  (kernel banked: 69)   A(1892,120) = 54
+[ANCHOR] A(1892,120) = K = 54   ratio A/t = 0.4500   A <= f: True
+[G3/ACH] all 119 rows re-verified by Method B: failures = 0 (must be 0)
+[G3/DENSITY] box t in [14,120] (107 rows): min A(n_t,t)/t = 0.2632  (doc banked claim: >= 0.263)
+[SPACING] anchor window equal-value pairs violating |m-m'| >= v: 0 (must be 0)
+[G4] weighted census f >= sum s/(s+t-1) on 4 sampled windows (t=120): failures = 0
+[G3/RANDOM] 300 random windows (n < 10^7, t in [14,126]): G3 failures = 0, big-value multiplicity failures = 0 (both must be 0)
+[RATIO/RANDOM] min f/t over the 300 random windows = 0.6630 (informational)
+[LARGE] n=1000000 t=40: f=28 A=14 A<=f: True f/t=0.700
+[LARGE] n=1000000 t=120: f=85 A=42 A<=f: True f/t=0.708
+[LARGE] n=100000000 t=40: f=28 A=15 A<=f: True f/t=0.700
+[LARGE] n=100000000 t=120: f=84 A=51 A<=f: True f/t=0.700
+[LARGE] n=2147483648 t=40: f=32 A=14 A<=f: True f/t=0.800
+[LARGE] n=2147483648 t=120: f=84 A=47 A<=f: True f/t=0.700
+
+[CENSUS-A] Method A sliding census, n < 200000:
+  t= 14: min f =   9 at n=    33   min A =   1 at n=     0   min A/t = 0.0714   G3 violations = 0
+  t= 20: min f =  12 at n=  2457   min A =   1 at n=     0   min A/t = 0.0500   G3 violations = 0
+  t= 30: min f =  17 at n=183992   min A =   1 at n=     0   min A/t = 0.0333   G3 violations = 0
+  t= 40: min f =  24 at n=  1281   min A =   1 at n=     0   min A/t = 0.0250   G3 violations = 0
+  t=120: min f =  69 at n=  1892   min A =   1 at n=     0   min A/t = 0.0083   G3 violations = 0
+[CENSUS-A] all five kernel anchor t-rows matched ACH exactly (min f, argmin n).
+
+[CENSUS-EXT] NEW rows t in [121,127], n < 200000 (battery-level, not Lean):
+  t=121: min f = 70 at n=1891   min A = 1 at n=0   min f/t = 0.5785  min A/t = 0.0083   G3 violations = 0
+  t=122: min f = 71 at n=1752   min A = 1 at n=0   min f/t = 0.5820  min A/t = 0.0082   G3 violations = 0
+  t=123: min f = 71 at n=2080   min A = 1 at n=0   min f/t = 0.5772  min A/t = 0.0081   G3 violations = 0
+  t=124: min f = 72 at n=1755   min A = 1 at n=0   min f/t = 0.5806  min A/t = 0.0081   G3 violations = 0
+  t=125: min f = 72 at n=1980   min A = 1 at n=0   min f/t = 0.5760  min A/t = 0.0080   G3 violations = 0
+  t=126: min f = 73 at n=1752   min A = 1 at n=0   min f/t = 0.5794  min A/t = 0.0079   G3 violations = 0
+  t=127: min f = 73 at n=1752   min A = 0 at n=0   min f/t = 0.5748  min A/t = 0.0000   G3 violations = 0
+
+=== BATTERY461_S110 GREEN — all assertions passed, dual-method agreement ===
+FROZEN FOR LEAN: K = A(1892,120) = 54

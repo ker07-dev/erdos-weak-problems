@@ -1,0 +1,33 @@
+BATTERY686SYN — S110/D-07 SYNTHESIZER receipts (#686, k=5 square seam)
+provenance: Boss=AllK valuation spine/cap/diagonal; alien=ES75+Weil48+Chabauty-Coleman
+
+[T1] ES KERNEL NONTRIVIALITY (Erdős–Selfridge receipt range)
+  PASS T1a: 1400 window products, none a perfect square
+  PASS T1b: 320 window products, none a perfect power (any exponent)
+[T2] SQUARE-GENUS KERNEL LAW on real witnesses (bridge receipts)
+  PASS T2a: k=2 scan found 15 square witnesses (n≤24,m≤899) — all bridge-checked
+  PASS T2b: 5 named k=3 + 1 k=4 witnesses: quotient²∧product²∧kernel-parity ALL hold
+  PASS T2c: equivalence law verified on 513 divisible pairs (incl. All-K construction N's)
+[T3] KERNEL-RESIDUE CERTIFICATE (H1, Route-3 lift half 1)
+  PASS T3: n≤40: cells=12179, kernel-candidates=501 (collapse ×24.3), witnesses=0
+        (consistent with banked certified absence band t≤600, n≤600)
+[T4] WEIL CHARACTER-SUM RECEIPT (H2, genus-2 bound)
+  PASS T4a: |S_p| ≤ 4√p for all primes 7≤p≤197 (worst ratio 0.659)
+  PASS T4b: #C(F_p)=p+1+S_p (genus 2, deg-5 squarefree ⇒ 1 ∞-point), e.g. p=7: 8
+  S_p for sieve primes: p=7:S=0, p=11:S=0, p=13:S=0, p=17:S=-4, p=19:S=0, p=23:S=0, p=29:S=0, p=31:S=0, p=37:S=0, p=41:S=12
+[T5] QR DISC SIEVE + LINEAR CAP (H2, Route-3 lift half 2)
+  PASS T5a: n≤40: cells=12179, sieve-survivors=13 (collapse ×936.8), witnesses=0
+  PASS T5b: |2·#allowed−p| ≤ 4√p+5 (Weil deviation) at all 10 sieve primes, n=1
+  PASS T5c: diagonal law receipt x≡n (mod p) ⇒ χ equal — sieve never vacuous
+[T6] POSITIVE CONTROL (sieve never drops a true witness)
+  PASS T6: all 5 k=3 + 1 k=4 square witnesses pass the H2 sieve (0-branch catches p|t, e.g. p=7|t=70)
+[T7] FROBENIUS/JACOBIAN RECEIPT (genus-2 arithmetic, p ∈ {5,7})
+  PASS T7a p=5: #C(F_q) j=1..4 = [6, 6, 126, 526] (Weil ✓ at every level); #J(F_5) = 16 (∏(1−α_i))
+        Frobenius charpoly T⁴−0 T³+-10 T²−0 T+25
+  PASS T7a p=7: #C(F_q) j=1..4 = [8, 46, 344, 2590] (Weil ✓ at every level); #J(F_7) = 48 (∏(1−α_i))
+        Frobenius charpoly T⁴−0 T³+-2 T²−0 T+49
+  PASS T7b: quadratic-twist receipt #C_n(F_p) = p + χ_p(P_5(n))·S_p (p∈{5,7,11,13}, n≤12, χ≠0)
+[T8] COMBINED LATTICE (H1 kernel ∧ H2 QR sieve ∧ linear cap)
+  PASS T8: n≤40: cells=12179 → combined-lattice survivors=5 (collapse ×2435.8), witnesses=0
+
+BATTERY686SYN_ALL_GREEN  (0.9s elapsed)

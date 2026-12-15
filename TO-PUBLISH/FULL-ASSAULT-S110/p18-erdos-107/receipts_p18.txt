@@ -1,0 +1,75 @@
+METHOD A — universal-law identities (the P18 layer), n = 3..16
+  OK   n= 3: LAW1 closed upper 3 <= 2^(2n-4)+1=5
+  OK   n= 3: LAW3 halving C(2n-4,n-2)=2 == 2*C(2n-5,n-2)=2
+  OK   n= 3: LAW4 identity esu+1=4 == 2*TV=4
+  OK   n= 3: LAW5 halved restatement 3 == banked 3 (LAW3/4 identity)
+  OK   n= 4: LAW1 closed upper 7 <= 2^(2n-4)+1=17
+  OK   n= 4: LAW3 halving C(2n-4,n-2)=6 == 2*C(2n-5,n-2)=6
+  OK   n= 4: LAW4 identity esu+1=8 == 2*TV=8
+  OK   n= 4: LAW5 halved restatement 7 == banked 7 (LAW3/4 identity)
+  OK   n= 5: LAW1 closed upper 21 <= 2^(2n-4)+1=65
+  OK   n= 5: LAW3 halving C(2n-4,n-2)=20 == 2*C(2n-5,n-2)=20
+  OK   n= 5: LAW4 identity esu+1=22 == 2*TV=22
+  OK   n= 5: LAW5 halved restatement 21 == banked 21 (LAW3/4 identity)
+  OK   n= 6: LAW1 closed upper 71 <= 2^(2n-4)+1=257
+  OK   n= 6: LAW3 halving C(2n-4,n-2)=70 == 2*C(2n-5,n-2)=70
+  OK   n= 6: LAW4 identity esu+1=72 == 2*TV=72
+  OK   n= 6: LAW5 halved restatement 71 == banked 71 (LAW3/4 identity)
+  OK   n= 7: LAW1 closed upper 253 <= 2^(2n-4)+1=1025
+  OK   n= 7: LAW3 halving C(2n-4,n-2)=252 == 2*C(2n-5,n-2)=252
+  OK   n= 7: LAW4 identity esu+1=254 == 2*TV=254
+  OK   n= 7: LAW5 halved restatement 253 == banked 253 (LAW3/4 identity)
+  OK   n= 8: LAW1 closed upper 925 <= 2^(2n-4)+1=4097
+  OK   n= 8: LAW3 halving C(2n-4,n-2)=924 == 2*C(2n-5,n-2)=924
+  OK   n= 8: LAW4 identity esu+1=926 == 2*TV=926
+  OK   n= 8: LAW5 halved restatement 925 == banked 925 (LAW3/4 identity)
+  OK   n= 9: LAW1 closed upper 3433 <= 2^(2n-4)+1=16385
+  OK   n= 9: LAW3 halving C(2n-4,n-2)=3432 == 2*C(2n-5,n-2)=3432
+  OK   n= 9: LAW4 identity esu+1=3434 == 2*TV=3434
+  OK   n= 9: LAW5 halved restatement 3433 == banked 3433 (LAW3/4 identity)
+  OK   n=10: LAW1 closed upper 12871 <= 2^(2n-4)+1=65537
+  OK   n=10: LAW3 halving C(2n-4,n-2)=12870 == 2*C(2n-5,n-2)=12870
+  OK   n=10: LAW4 identity esu+1=12872 == 2*TV=12872
+  OK   n=10: LAW5 halved restatement 12871 == banked 12871 (LAW3/4 identity)
+  OK   n=11: LAW1 closed upper 48621 <= 2^(2n-4)+1=262145
+  OK   n=11: LAW3 halving C(2n-4,n-2)=48620 == 2*C(2n-5,n-2)=48620
+  OK   n=11: LAW4 identity esu+1=48622 == 2*TV=48622
+  OK   n=11: LAW5 halved restatement 48621 == banked 48621 (LAW3/4 identity)
+  OK   n=12: LAW1 closed upper 184757 <= 2^(2n-4)+1=1048577
+  OK   n=12: LAW3 halving C(2n-4,n-2)=184756 == 2*C(2n-5,n-2)=184756
+  OK   n=12: LAW4 identity esu+1=184758 == 2*TV=184758
+  OK   n=12: LAW5 halved restatement 184757 == banked 184757 (LAW3/4 identity)
+  OK   n=13: LAW1 closed upper 705433 <= 2^(2n-4)+1=4194305
+  OK   n=13: LAW3 halving C(2n-4,n-2)=705432 == 2*C(2n-5,n-2)=705432
+  OK   n=13: LAW4 identity esu+1=705434 == 2*TV=705434
+  OK   n=13: LAW5 halved restatement 705433 == banked 705433 (LAW3/4 identity)
+  OK   n=14: LAW1 closed upper 2704157 <= 2^(2n-4)+1=16777217
+  OK   n=14: LAW3 halving C(2n-4,n-2)=2704156 == 2*C(2n-5,n-2)=2704156
+  OK   n=14: LAW4 identity esu+1=2704158 == 2*TV=2704158
+  OK   n=14: LAW5 halved restatement 2704157 == banked 2704157 (LAW3/4 identity)
+  OK   n=15: LAW1 closed upper 10400601 <= 2^(2n-4)+1=67108865
+  OK   n=15: LAW3 halving C(2n-4,n-2)=10400600 == 2*C(2n-5,n-2)=10400600
+  OK   n=15: LAW4 identity esu+1=10400602 == 2*TV=10400602
+  OK   n=15: LAW5 halved restatement 10400601 == banked 10400601 (LAW3/4 identity)
+  OK   n=16: LAW1 closed upper 40116601 <= 2^(2n-4)+1=268435457
+  OK   n=16: LAW3 halving C(2n-4,n-2)=40116600 == 2*C(2n-5,n-2)=40116600
+  OK   n=16: LAW4 identity esu+1=40116602 == 2*TV=40116602
+  OK   n=16: LAW5 halved restatement 40116601 == banked 40116601 (LAW3/4 identity)
+
+METHOD B — exact-arithmetic geometric semantics
+  OK   E_4: general position (no 3 collinear)
+  OK   E_4: no 4-subset in convex position (f(4) >= 5)
+  OK   E_5: general position (56 triple determinants nonzero)
+  OK   E_5: no 5-subset in convex position (f(5) >= 9, 56 subsets)
+  OK   E_5: onion consistency — a convex 4-subset present
+  OK   f(4)<=5 forcing sampled: 3000 random GP 5-sets, all contain convex-4 (violations=0)
+  OK   ersz_upper instance n=5: random GP 21-set contains convex-5 (trial 0)
+  OK   ersz_upper instance n=5: random GP 21-set contains convex-5 (trial 1)
+  OK   ersz_upper instance n=5: random GP 21-set contains convex-5 (trial 2)
+  OK   LAW6 sandwich n=3: 3 <= f(3)=3 <= 2^2+1=5
+  OK   LAW6 sandwich n=4: 3 <= f(4)=5 <= 2^4+1=17
+  OK   LAW6 sandwich n=5: 3 <= f(5)>=9 <= 2^6+1=65 (f(5)=9 known)
+  OK   LAW6 sandwich n=6: 3 <= f(6)=17 <= 2^8+1=257
+
+TOTAL: 69 passed, 0 failed
+P18 BATTERY GREEN — dual method (A: identities, B: semantics) both green.

@@ -1,0 +1,2 @@
+PASS tail-complete EXT m=5e6 j=3: leaves>=N, 1/m exact, count 29
+PASS tail-complete EXT m=1e6 j=4 (one more spine depth): leaves>=N, 1/m exact, count 36

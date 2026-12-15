@@ -1,0 +1,3 @@
+[A] ext bank 25 rows: 300 law checks (fresh uv_verify re-derivation + stored-cert route + first_tier per the regen 9-run-tier rule + register-wide palette membership at the true first register tier) -> True
+[B] T20 ring bank 23 rows: 184 law checks (fresh uv_verify re-derivation + T20 ring-split laws h|2N, h!|N, v2 top) -> True
+[EXT] total 484 checks in 0.1s -> GREEN

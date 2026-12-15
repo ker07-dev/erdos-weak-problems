@@ -1,0 +1,38 @@
+[   0.00s] S0: SPF/tau sieve to 1e6
+[   0.97s] S0 GREEN: tau(720720) = 240 (expect 240), tau(2^10) = 11 (expect 11)
+[   0.97s] S1: IGNITION-SCALE LAW — class census tau >= 2k+2, majority crossings, asymptotic anchors
+[   1.82s]   fraction of n <= X with tau(n) >= 2k+2 (the depth-k column class density):
+[   1.82s]   X=        tau>=4       tau>=6       tau>=8       tau>=10      tau>=12      
+[   1.82s]   10        0.300       0.000       0.000       0.000       0.000       
+[   1.82s]   100       0.700       0.360       0.190       0.070       0.050       
+[   1.82s]   1000      0.820       0.525       0.413       0.225       0.203       
+[   1.82s]   10000     0.875       0.613       0.537       0.322       0.307       
+[   1.82s]   100000    0.903       0.670       0.614       0.391       0.380       
+[   1.82s]   1000000   0.921       0.711       0.668       0.443       0.435       
+[   1.82s]   measured majority crossings X_k (fraction crosses 1/2) vs asymptotic anchors 4*exp((2k+2)^(1/log2)):
+[   1.82s]     k=1: measured X_k = 22, asymptotic anchor = 6.473e+03
+[   1.82s]     k=2: measured X_k = 606, asymptotic anchor = 2.302e+06
+[   1.82s]     k=3: measured X_k = 4402, asymptotic anchor = 2.114e+09
+[   1.82s]     k=4: measured X_k = None, asymptotic anchor = 4.345e+12
+[   1.82s]     k=5: measured X_k = None, asymptotic anchor = 1.817e+16
+[   1.82s]   Wigert ceiling at X = 1e+12: max depth ~ 160 (>> 6: no tau-ceiling obstruction)
+[   1.82s]   Wigert ceiling at X = 1e+16: max depth ~ 594 (>> 6: no tau-ceiling obstruction)
+[   1.82s]   S1 GREEN: ignition ladder — class ignition measured in-range, pair ignition banked at 5.8e11 (S107),
+[   1.82s]            triple >= 1 banked-zero at every tested scale: the K_{6,4} blocker is collision geometry, not scarcity
+[   1.82s] S2B: GAP-LAW ORACLE — depth-6 census C <= 60000 (dual-method) + Δ-law verification
+[   1.90s]   depth-6 columns <= 60000: even 4835, odd 4193, total 9028 (banked D6: 4835 / 4193 / 9028)
+[   2.36s]   dual-method row check on 120 sampled columns: mismatches = 0
+[   3.60s]   pair census: common>=4: 245 (banked 245), >=5: 5 (banked 5), >=6: 0 (banked 0)
+[   3.60s]   Δ-LAW ORACLE on 245 pairs: set mismatches = 0, gap≡2mod4 violations = 0,
+[   3.60s]     floor violations = 0, pseudo-depth cap violations = 0
+[   3.60s]     side-filter intensity: mean pass-rate = 0.241; collision horizon min Δ/√C1 = 51.026 (law: > 2)
+[   3.60s]   S2B GREEN: the Δ-law is an oracle (0 mismatches); every colliding pair sits past 2√C1;
+[   3.60s]     the common-row count is capped by the gap's pseudo-depth ⌊τ(core(Δ))/2⌋ — the gap IS a column
+[   3.60s] S2C: SELF-SIMILAR GAP CENSUS — the gap lattice at 60000 == the column lattice
+[   3.61s]   pseudo-depth-6 gaps <= 60000: odd-class 4193, 4-class 4835, total 9028
+[   3.61s]   column census:              odd-class 4193, 4-class 4835, total 9028 — IDENTICAL: the Δ-lattice is the column lattice
+[   3.64s]   class ignition at 1e6: cores n <= 2.5e5 with tau >= 12: 100914 (40.4%); odd gaps <= 1e6: 102721 (20.5%)
+[   3.64s]   measured majority crossing for tau >= 12: X_5 = None (finite-size calibration of the
+[   3.64s]   asymptotic anchor 4*exp(12^(1/log2)) ~ 1.8e16: scarcity of the depth-6 class is OVER long before
+[   3.64s]   the seam; the seam is the collision-geometry (side-filter) — the ignition ladder of LAW S1.
+[   3.64s] SYNTH885 ALL_GREEN: S1 (ignition-scale law) + S2B (gap-law oracle) + S2C (self-similar census) — 3/3 GREEN

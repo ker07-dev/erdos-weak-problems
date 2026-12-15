@@ -1,0 +1,61 @@
+=== window factorizations ===
+  n+1 = 252966 = 2 * 3 * 7 * 19 * 317
+  n+2 = 252967 = 11 * 13 * 29 * 61
+  n+3 = 252968 = 2^3 * 103 * 307
+  n+4 = 252969 = 3 * 37 * 43 * 53
+  n+5 = 252970 = 2 * 5 * 41 * 617
+=== quotient Q5 ===
+  R == 0: True; digits = 152244; bits = 505741
+=== binary block decomposition (depth-free product trees) ===
+  252970 blocks: [(131072, 0), (65536, 131072), (32768, 196608), (16384, 229376), (4096, 245760), (2048, 249856), (1024, 251904), (32, 252928), (8, 252960), (2, 252968)]  (sum widths = 252970)
+  505930 blocks: [(262144, 0), (131072, 262144), (65536, 393216), (32768, 458752), (8192, 491520), (4096, 499712), (2048, 503808), (64, 505856), (8, 505920), (2, 505928)]  (sum widths = 505930)
+=== cascades at all 17 window primes ===
+  Delta_2 = 0  (v in window: 3)
+  Delta_3 = 0  (v in window: 1)
+  Delta_5 = 3  (v in window: 1)
+  Delta_7 = 1  (v in window: 1)
+  Delta_11 = 1  (v in window: 1)
+  Delta_13 = 2  (v in window: 1)
+  Delta_19 = 2  (v in window: 1)
+  Delta_29 = 0  (v in window: 1)
+  Delta_37 = 1  (v in window: 1)
+  Delta_41 = 0  (v in window: 1)
+  Delta_43 = 0  (v in window: 1)
+  Delta_53 = 0  (v in window: 1)
+  Delta_61 = 0  (v in window: 1)
+  Delta_103 = 0  (v in window: 1)
+  Delta_307 = 0  (v in window: 1)
+  Delta_317 = 0  (v in window: 1)
+  Delta_617 = 0  (v in window: 1)
+=== the 5-cascade terms ===
+  q=5: r=0, c = -2, floors: 101186 vs 2*50594
+  q=25: r=20, c = 1, floors: 20237 vs 2*10118
+  q=125: r=95, c = 1, floors: 4047 vs 2*2023
+  q=625: r=470, c = 1, floors: 809 vs 2*404
+  q=3125: r=2970, c = 1, floors: 161 vs 2*80
+  q=15625: r=2970, c = 0, floors: 32 vs 2*16
+  q=78125: r=18595, c = 0, floors: 6 vs 2*3
+  q=390625: r=252970, c = 1, floors: 1 vs 2*0
+=== the 617-cascade ===
+  q=617: r=0, c = -1; 2n/q = 819, (n+5)/q = 410, 2*that = 820
+  q=380689: r=252970, c = 1; 2n/q = 1, (n+5)/q = 0, 2*that = 0
+=== the 317-cascade ===
+  q=317: r=4, c = -1; 2n/q = 1595, (n+5)/q = 798, 2*that = 1596
+  q=100489: r=51992, c = 1; 2n/q = 5, (n+5)/q = 2, 2*that = 4
+=== digit sums ===
+  s2(252970) = 10, s2(505930) = 10
+  s3(252970) = 10, s3(505930) = 10
+  s5(252970) = 18, s5(505930) = 14
+  Delta2 = 0, Delta3 = 0, Delta5 = 3
+=== ternary digit lists ===
+  252970 ternary: [1, 2, 0, 0, 0, 0, 2, 1, 2, 0, 1, 1]
+  505930 ternary: [1, 1, 0, 0, 0, 0, 1, 0, 2, 1, 2, 2]
+  252965 % 3 = 2
+  v2r facts: 252969 = 3 * 84323 (odd both)
+=== full-net tightness (all primes <= 505930) ===
+  primes = 41989, neg = 0, tight <= n+5 = 13445 (32.0%)
+  tight overall = 13445
+=== window-free spot primes (non-window residues >= 5) ===
+  q=23: (n+5) mod q = 16
+  q=17: (n+5) mod q = 10
+  q=31: (n+5) mod q = 10

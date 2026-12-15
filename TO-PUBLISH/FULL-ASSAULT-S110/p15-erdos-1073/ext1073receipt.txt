@@ -1,0 +1,11 @@
+=== EXT: partial A(2*10^5) census (Method A, full window [1, P(u))) ===
+A(2*10^5) = 76   (A(10^5) = 60 + new 16)
+new members in [10^5, 2*10^5): [106507, 107519, 107587, 118523, 123089, 131207, 132823, 134149, 139147, 142069, 142349, 144143, 158177, 174511, 184027, 194107]
+consistency A(2e5) == 60 + new: True
+L1 sharp-window violations on new: 0; L4 master violations: 0
+uniqueness violations: 0; gap-3 violations: 0
+Method B dual (u | n!+1) mismatches on new: 0
+=== EXT: Wilson-square verification, dual method ===
+2209 = 47^2 divides 23!+1: exact=True incremental=True
+375769 = 613^2 divides 229!+1: exact=True incremental=True
+EXT VERDICT: GREEN   (elapsed 0.5s)

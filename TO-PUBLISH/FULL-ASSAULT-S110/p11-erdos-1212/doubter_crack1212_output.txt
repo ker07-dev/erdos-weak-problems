@@ -1,0 +1,10 @@
+[1] LAW C direct: 8000 random (a,M) (M up to 1e12): fails = 0
+[2] LAW A @ NEW moduli [39270, 130, 462, 34, 606, 1994, 18, 98, 100, 286, 78540]: 233 walks — IVT/crossing/antidiag fails = 0, crossed 233/233, kill bites = 64
+[3] LAW B @ banked {210, 2310, 30030} (my generator): 10 walks, 14 crossed hubs, fails = 0
+[4] Odd-M vacuity: ±2-step net is always even (checked True); odd M in 1..399 reachable by a net-(M,M) ±2 walk: 0 (expect 0)
+[5] Kill-bite unit tests: 4226 random crossed hubs with carrier q|M in one coordinate — q shared + gcd>=q, fails = 0
+[6] THEOREM PROBE, even start-sum (hS0 class), 104 moduli (M=4..200 even + {210,420,462,660,840}), box 36, region BFS: witnesses = 0 (any witness = CRACK of the kill)
+    seam probe, ODD start-sum (outside hS0), same moduli: witnesses = 0 (none found: hS0 looks REMOVABLE — hardening lane)
+
+TOTAL FAILURES: 0
+VERDICT: GREEN (doubter probe)

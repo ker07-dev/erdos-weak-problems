@@ -1,0 +1,59 @@
+=== STAGE A: p4-linear deep (drop pairs<300, c<6000, p4<=1e13) ===
+   1/397: no p4-linear witness in stage-A bounds
+   1/457: no p4-linear witness in stage-A bounds
+   1/773: no p4-linear witness in stage-A bounds
+   1/787: no p4-linear witness in stage-A bounds
+   1/1213: no p4-linear witness in stage-A bounds
+   1/1327: no p4-linear witness in stage-A bounds
+   1/1447: no p4-linear witness in stage-A bounds
+   1/1663: no p4-linear witness in stage-A bounds
+   1/1741: no p4-linear witness in stage-A bounds
+   1/1753: no p4-linear witness in stage-A bounds
+   1/1777: no p4-linear witness in stage-A bounds
+   1/1933: no p4-linear witness in stage-A bounds
+[stage A elapsed 5.6s; frontier kills so far: 0]
+
+=== STAGE B: W.alpha deep (residue-class law Dg | t+1, u,v < 50000) ===
+   residue classes in play (odd Dg | t+1): [1, 3, 7, 9, 13, 43, 67, 83, 127, 129, 181, 197, 199, 229, 387, 607, 871, 877, 889, 967]
+   pairs passing the Dg bound: 892117; integral w candidates: 21
+[stage B elapsed 10.3s; frontier kills so far: 0]
+
+=== STAGE C: W.beta deep (u,v < 12000, both drop orientations) ===
+   1/397: no W.beta witness in stage-C bounds
+   1/457: no W.beta witness in stage-C bounds
+   1/773: no W.beta witness in stage-C bounds
+   1/787: no W.beta witness in stage-C bounds
+   1/1213: no W.beta witness in stage-C bounds
+   1/1327: no W.beta witness in stage-C bounds
+FRONTIER KILL 1/1447 [W.beta deep] window=(3, 727, 1447, 151213) drop=(1447, 727)
+   1/1447 = 1/2181 + 1/4341 + 1/453639 + 1/109931851 + 1/218805211
+   dual-method: cert t*A=e4 cross-mult OK; exact Fraction sum == 1/1447 OK; window primes prime + distinct OK
+   1/1663: no W.beta witness in stage-C bounds
+FRONTIER KILL 1/1741 [W.beta deep] window=(11, 179, 1741, 6791) drop=(1741, 179)
+   1/1741 = 1/1969 + 1/19151 + 1/74701 + 1/1215589 + 1/11823131
+   dual-method: cert t*A=e4 cross-mult OK; exact Fraction sum == 1/1741 OK; window primes prime + distinct OK
+   1/1753: no W.beta witness in stage-C bounds
+   1/1777: no W.beta witness in stage-C bounds
+   1/1933: no W.beta witness in stage-C bounds
+[stage C elapsed 19.3s; frontier kills so far: 2]
+
+=== STAGE D: p4-linear deeper (drop pairs<500, c<6000, p4<=1e15) ===
+   1/397: no p4-linear witness in stage-D bounds
+   1/457: no p4-linear witness in stage-D bounds
+   1/773: no p4-linear witness in stage-D bounds
+   1/787: no p4-linear witness in stage-D bounds
+   1/1213: no p4-linear witness in stage-D bounds
+   1/1327: no p4-linear witness in stage-D bounds
+   1/1663: no p4-linear witness in stage-D bounds
+   1/1753: no p4-linear witness in stage-D bounds
+   1/1777: no p4-linear witness in stage-D bounds
+   1/1933: no p4-linear witness in stage-D bounds
+[stage D elapsed 30.6s; frontier kills so far: 2]
+
+==============================================================================
+ENGINE EXTENSION SUMMARY (30.6s)
+   targets (12 open frontier primes): [397, 457, 773, 787, 1213, 1327, 1447, 1663, 1741, 1753, 1777, 1933]
+   NEW FRONTIER KILLS: 2 -> [1447, 1741]
+     1/1447 [W.beta deep] window=(3, 727, 1447, 151213) drop=(1447, 727)
+     1/1741 [W.beta deep] window=(11, 179, 1741, 6791) drop=(1741, 179)
+==============================================================================

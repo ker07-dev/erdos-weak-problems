@@ -1,0 +1,56 @@
+A. LCM LADDER (e291_LN_dvd re-verified, C = 3..40):
+   741 divisibility checks, fails so far: 0
+B. SCALED SELECTION (LAW C at modulus M*L, 2000 trials):
+   2000 trials (529 literal-scan cross-checks), fails so far: 0
+C. CRT PERIOD-AGGREGATION SPLICE (H2, 400 trials):
+   400 splices verified (net, step law, seam steps, hub identity), fails so far: 0
+D. KILL MECHANISM at scaled modulus (300 random net-(M*L,M*L) walks):
+   300 walks; crossings attained 311; anti-diagonal sharing GREEN; ladder divisibility GREEN
+   random-walk census: all-bounded walks 0 (kill bites 0), all-coprime walks 0 (C-rough escape hub present 0), non-divisor-of-M carrier hits at crossed hubs 226
+E. THE THEOREM PROBE (flood fill, ladder-threshold census):
+   M'=   2 C= 5 L=   60 side=20: components=    24 in-region targets=   26 witnesses=12  [LIVE (seam witness present)]
+   M'=   6 C= 5 L=   60 side=24: components=    48 in-region targets=   52 witnesses=2  [census]
+   M'=  12 C= 5 L=   60 side=30: components=    90 in-region targets=   86 witnesses=0  [census]
+   M'=  30 C= 5 L=   60 side=40: components=   220 in-region targets=  196 witnesses=0  [census]
+   M'=  60 C= 5 L=   60 side=52: components=   610 in-region targets=  326 witnesses=0  [KILLED (0 witnesses)]
+   M'= 120 C= 5 L=   60 side=52: components=  1416 in-region targets=  330 witnesses=0  [KILLED (0 witnesses)]
+   M'= 240 C= 5 L=   60 side=40: components=  3786 in-region targets=  196 witnesses=0  [KILLED (0 witnesses)]
+   M'= 420 C= 5 L=   60 side=30: components=  9734 in-region targets=  112 witnesses=0  [KILLED (0 witnesses)]
+   M'= 840 C= 8 L=  840 side=20: components= 20370 in-region targets=   52 witnesses=0  [KILLED (0 witnesses)]
+   M'=  12 C= 4 L=   12 side=40: components=   248 in-region targets=  140 witnesses=0  [KILLED (0 witnesses)]
+   M'= 120 C= 4 L=   12 side=52: components=  2654 in-region targets=  256 witnesses=0  [KILLED (0 witnesses)]
+   M'= 180 C= 6 L=   60 side=30: components=  2132 in-region targets=  110 witnesses=0  [KILLED (0 witnesses)]
+F. JACOBSTHAL CARRIER-WINDOW CENSUS (alien law, scan [1,4096]):
+   C= 3: max consecutive carrier-certified run = 1
+   C= 4: max consecutive carrier-certified run = 2
+   C= 5: max consecutive carrier-certified run = 4
+   C= 6: max consecutive carrier-certified run = 4
+   C= 7: max consecutive carrier-certified run = 8
+   C= 8: max consecutive carrier-certified run = 8
+   C= 9: max consecutive carrier-certified run = 8
+   C=10: max consecutive carrier-certified run = 8
+   C=11: max consecutive carrier-certified run = 10
+   C=12: max consecutive carrier-certified run = 10
+   C=13: max consecutive carrier-certified run = 14
+   C=14: max consecutive carrier-certified run = 14
+   C=15: max consecutive carrier-certified run = 14
+   C=16: max consecutive carrier-certified run = 14
+   C=17: max consecutive carrier-certified run = 16
+   C=18: max consecutive carrier-certified run = 16
+   C=19: max consecutive carrier-certified run = 20
+   C=20: max consecutive carrier-certified run = 20
+G. SEAM DEMO — the S110-blind walk at base modulus M = 2:
+   walk (5,3)->(7,3)->(7,5): steps +-2 OK, net (2,2), start-sum 8 even,
+   all hubs coprime, all hubs certified by carriers {3,5} with 3∤2 and 5∤2 — e1212g_periodic_kill hcar (q | M) UNSATISFIABLE:
+   the S110 kill cannot fire at M=2 — the seam is LIVE at base scale.
+   its aggregate class M' = 2*lcm(1..5) = 120: probe E reports 0 witnesses — seam DEAD at ladder scale (the hybrid's advance).
+T2. TARGETED ALL-CERTIFIED NON-DIVISOR FAMILY (carrier q=3, killed at aggregate scale):
+   M=2 C=5: M'=M*L=120, 121 hubs, ALL certified by q=3 (3∤2 — NON-divisor carrier — carrier class exercised), crossed hubs 2, gcd at every crossed hub >= 3 — KILL BITES
+   M=1 C=4: M'=M*L=12, 13 hubs, ALL certified by q=3 (3∤1 — NON-divisor carrier — carrier class exercised), crossed hubs 1, gcd at every crossed hub >= 3 — KILL BITES
+   M=3 C=6: M'=M*L=180, 181 hubs, ALL certified by q=3 (3∣3 — divisor carrier — carrier class exercised), crossed hubs 1, gcd at every crossed hub >= 3 — KILL BITES
+   M=2 C=8: M'=M*L=1680, 1681 hubs, ALL certified by q=3 (3∤2 — NON-divisor carrier — carrier class exercised), crossed hubs 1, gcd at every crossed hub >= 3 — KILL BITES
+   M=5 C=10: M'=M*L=12600, 12601 hubs, ALL certified by q=3 (3∤5 — NON-divisor carrier — carrier class exercised), crossed hubs 1, gcd at every crossed hub >= 3 — KILL BITES
+   targeted family: 5/5 aggregate-scale walks killed inside the non-divisor seam class
+
+TOTAL FAILURES: 0
+VERDICT: GREEN

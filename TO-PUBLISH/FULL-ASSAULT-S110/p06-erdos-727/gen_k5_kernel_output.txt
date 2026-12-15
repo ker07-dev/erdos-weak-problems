@@ -1,0 +1,3 @@
+generated Erdos727K5.lean: 187681 bytes, theorems = 47, defs = 9, sorry = 0, Q5 digits = 152244, blocks TOP=10 BOT=10
+tight: [2, 3, 29, 41, 43, 53, 61, 103, 307, 317, 617]
+positive: [(5, 3), (7, 1), (11, 1), (13, 2), (19, 2), (37, 1)]

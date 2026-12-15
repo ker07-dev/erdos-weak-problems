@@ -1,0 +1,39 @@
+=== A. floor-sum p-adic check, ALL primes <= 505930 ===
+  [PASS] A prime count below 505930 = 41989 got 41989
+  [PASS] A v_p((505930)!) - 2 v_p((252970)!) >= 0 for EVERY prime p neg=[]
+  [PASS] A tight-all = 13445 and tight<=n+5 = 13445/22278 
+  [PASS] A window factorizations 
+=== B. exact division + kernel literal ===
+  [PASS] B (505930)! = (252970)!^2 * Q5 exactly (R=0) 
+  [PASS] B Q5 digits = 152244, bits = 505741 
+  [PASS] B leading digits match ATTACKER 
+  [PASS] B trailing digits match ATTACKER 
+  [PASS] B Lean witnessQ5 literal == computed Q5 lit digits=152244
+  [PASS] B L = lcm(252966..252970) = 86327008157293556060848440 
+=== C. second witness 347849 exact division ===
+  [PASS] C (695698)! = (347854)!^2 * Q exactly (R=0) 
+=== D. funnel reproduction (174 survivors) + own census <= 1e6 ===
+  [PASS] D 4-stage funnel leaves 174 survivors <= 5e5 got 174
+  [PASS] D full census < 5e5 = exactly [252965, 347849] 
+  [PASS] D MINIMALITY: no k=5 witness below 252965 
+  [PASS] D my census < 1e6 = first four members got [252965, 347849, 681546, 844964]
+=== E. 60-member census <= 1e7, floor-sum certificate ===
+  [PASS] E all 60 members certified by floor-sum (complete window certificate) 
+  [PASS] E first 10 members dual-certified by digit-sum Legendre 
+  [PASS] E my independent bank-filter reproduces exactly the 60-list got 60
+  [PASS] E four consecutive pairs present in census 
+=== F. transported witnesses: own L, own factoring, floor-sum cert ===
+  [PASS] F0 N = seed + t*L matches receipt (137087288953782167024627575685) 
+  [PASS] F0 cofactor law exact + factors multiply back 
+  [PASS] F0 FULL floor-sum certificate: every window prime >= 0 primes=33, tight=8
+  [PASS] F0 slack profile == hunt receipt (byte values) 
+  [PASS] F1 N = seed + t*L matches receipt (230924746820760262462769829965) 
+  [PASS] F1 cofactor law exact + factors multiply back 
+  [PASS] F1 FULL floor-sum certificate: every window prime >= 0 primes=39, tight=5
+  [PASS] F1 slack profile == hunt receipt (byte values) 
+  [PASS] F2 N = seed + t*L matches receipt (937533928370356025647940649149) 
+  [PASS] F2 cofactor law exact + factors multiply back 
+  [PASS] F2 FULL floor-sum certificate: every window prime >= 0 primes=35, tight=8
+  [PASS] F2 slack profile == hunt receipt (byte values) 
+
+===== DOUBTER: ALL GREEN =====

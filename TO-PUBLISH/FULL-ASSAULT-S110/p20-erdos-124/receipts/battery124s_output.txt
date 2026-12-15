@@ -1,0 +1,24 @@
+PASS H1.zero-slack Kakeya dominance: 1/u == sum(1/(s u)) for 17-list + 63-spine (equal, in-template, strictly later)
+PASS H1.box-mass climb monotone toward 7/3 and bounded by 7/3 [DUAL-A]
+PASS H1.box-mass(100) integer cross-multiplied equals Fraction sum [DUAL-B]
+PASS H1.box-mass(100) exact integer identity num == D*sum(1/u)
+PASS H1.achievement-set max gap 0.01190 <= 1/42 (2x smallest term)
+PASS H1.achievement-set interior 1/84-net over [1/84, S17sum-1/84] (Kakeya interval receipt)
+PASS H2.integer spectrum (Fraction method) == {0,1,2} exactly
+PASS H2.integer spectrum (integer D17 cross-multiplied) == {0,1,2} [DUAL]
+PASS H2.support law: all 2^17 subset-sum denominators {2,3,7}-smooth (Z_(2,3,7) units)
+PASS H2.foreign-prime law: 1/5, 1/11, 1/13 unreachable from fixed template
+PASS H2.carrier ceiling: max subset sum <= 7/3 < 3 (a >= 3 excluded)
+PASS H2.two_over_m m=1: 2/m == 1/m + sum(1/(s m)), 9 distinct carriers all >= m
+PASS H2.two_over_m m=5: 2/m == 1/m + sum(1/(s m)), 9 distinct carriers all >= m
+PASS H2.two_over_m m=97: 2/m == 1/m + sum(1/(s m)), 9 distinct carriers all >= m
+PASS H2.two_over_m m=1000: 2/m == 1/m + sum(1/(s m)), 9 distinct carriers all >= m
+PASS H2.two_over_m m=1000000: 2/m == 1/m + sum(1/(s m)), 9 distinct carriers all >= m
+PASS H2.one_over_m depth-2 spine m=5: 1/m == 15 distinct carriers all >= 3m
+PASS H2.one_over_m depth-2 spine m=97: 1/m == 15 distinct carriers all >= 3m
+PASS H2.one_over_m depth-2 spine m=1000: 1/m == 15 distinct carriers all >= 3m
+PASS H2.one_over_m depth-2 spine m=1000000: 1/m == 15 distinct carriers all >= 3m
+PASS H2.Graham witness: 1 + sum(1/s, s in T8) == 2 (9-element carrier subset)
+PASS H2.9-element carrier subset is distinct template members
+
+BATTERY124S GREEN: 0 failures across 26+ checks (S110 D-20 SYNTHESIZER hybrids H1+H2)

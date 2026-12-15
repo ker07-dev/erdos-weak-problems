@@ -1,0 +1,35 @@
+kernel T28 read: 28 entries; first 6: [25, 121, 169, 437, 551, 667]
+kernel W131 read: 131 pairs; first 6: (25, 4
+
+=== C1 CENSUS (dual source: full recompute vs kernel T28) ===
+A(10^4) recomputed (Method A full sweep) = 28
+kernel T28 length = 28; sets identical: True
+counted set < 10^4 == T28: True
+=== C3 EXTENSION ===
+A(10^5) = 60   (new honest datum this volley)
+new members in [10^4, 10^5): 32; sample: [11357, 11983, 12673, 16117, 16343, 19043, 19099, 19879, 21797, 26657, 27343, 28261]
+
+=== L1 SHARP WINDOW + L4 FRONT MASTER + L3 PORTRAIT (all counted u < 10^5) ===
+L1 sharp-window violations: 0; equality cases (n+1)^2 == u: 2
+equality witnesses: [(25, 4), (169, 12)]
+L4 front-master violations ((n+1)^2 < x failed): 0
+L3 portrait violations: 0
+
+=== L2 GAP-3 WITNESS SEPARATION ===
+L2 gap-3 violations: 0
+composite u < 10^5 with >1 witness: 0 (witness-uniqueness census)
+L5 saturation violations (witness at n >= P(u), margin +15): 0
+
+=== DUAL-METHOD cross-check (Method A vs exact Method B) ===
+Method A vs Method B on 21 composite u (incl. all equality cases): 0 mismatches
+
+=== C2 W131 KERNEL TABLE AT 10^6 (both methods, full window) ===
+W131 pairs checked: 131; failures: 0
+(each W131 u has exactly one in-window witness, window = [1, P(u))): verified by full-window scan
+
+=== witness histogram at 10^5 (front layer: effective window) ===
+witness n -> #counted u (first 12): [(4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 3), (12, 1), (15, 1), (16, 6), (18, 19), (22, 1), (23, 2)]
+max witness n at 10^5: 225  (sqrt(10^5) ~ 316); all witnesses satisfy (n+1)^2 < 10^5: True
+
+=== battery verdict ===
+ALL CHECKS: GREEN   (elapsed 0.3s)

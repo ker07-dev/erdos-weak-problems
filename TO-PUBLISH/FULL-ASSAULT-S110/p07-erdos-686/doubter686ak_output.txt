@@ -1,0 +1,35 @@
+PASS D1 Pf == Pl on 30 nodes (k,x) incl. tower nodes
+PASS D2 all-k all-n law, product form, 198 fresh cells: 0 failures []
+PASS D3 all-k law, lcm minimal form, 14x5 fresh cells: 0 failures
+PASS D4 split identity P_(a+b)(x)=P_a(x)P_b(x+a): 14 fixed + 600 random nodes: 0+0 failures
+PASS D5a 4-run k=2 witnesses (factorial path)
+PASS D5b run product == N8 literal
+PASS D5c Pf(8,2521) == prod * Pf(8,1)
+PASS D5d Pf(8,2521) == N8 * Pf(8,1)
+PASS D5e split replay Pf(8,2521) == prod Pf(2,2521+2s)
+PASS D5f N8 == 1102^2 * R, R non-square
+PASS D5g sizes: N8 >= 2^8, 2521 >= 1+8, 22 digits
+PASS D6 N16 literal == P16(12252241)/P16(1) (loop == split cross-path), 99 digits, >= 2^16
+PASS D7 Lambda_a = lcm(1..2^a+1) table + closed recurrence Lambda_{a+1}
+PASS D7b ladder witnesses a=1..6 (sizes, N >= 2^k, m = 1+Lambda_a)
+PASS D8 c-family 126 fresh cells: 0 failures
+D9a first n=1 k-witnesses by m (k=5..8): {5: (6, 77), 6: (8, 429), 7: (9, 1430), 8: (10, 4862)}
+D9b n=1 k=5 witnesses with m<61: [(6, 77), (7, 132), (11, 728), (13, 1428), (14, 1938), (15, 2584), (17, 4389), (19, 7084), (20, 8855), (22, 13455), (23, 16380), (25, 23751), (28, 39556), (29, 46376), (31, 62832), (33, 83657), (35, 109668), (37, 141778), (38, 160433), (41, 228459), (43, 285384), (44, 317814), (46, 391510), (47, 433160), (49, 527085), (51, 636636), (52, 697851), (53, 763686), (55, 910252), (59, 1270752), (60, 1376648)]
+D9c n=1 k=8 witnesses with m<2521: 1860
+PASS D9d 'FIRST k=5/6/7 witness' prose FALSE: true first n=1 witnesses are (6,77),(8,429),(9,1430)
+PASS D9e 'FIRST k=8 WITNESS OF #686 (2521,1)' prose FALSE: true first is (10,4862); many below 2521
+D9f first any-n k=5 witness (m,n,N): (6, 1, 77)
+D9f first any-n k=6 witness (m,n,N): (8, 1, 429)
+D9f first any-n k=7 witness (m,n,N): (9, 1, 1430)
+D9f first any-n k=8 witness (m,n,N): (10, 1, 4862)
+D10 k=5 square census by m-scan (m<=7787): band squares: [], beyond-band: 0
+PASS D10 k=5 square census t<=600, n<=600 by independent m-enumeration: 0 witnesses
+D11 N=4 representations found (k<=8, n<=30, m<1600): []
+PASS D11 N=4 not representable in the bounded box (consistent with 'smallest undetermined N=4')
+D12 product-form squares k<=48: []; lcm-form squares k<=40: []
+PASS D12 construction N non-square: product form k<=48 and lcm form k<=40, none square
+PASS D13 the (61,1)/(421,1)/(841,1) ladder witnesses re-verified (genuine, but NOT first)
+PASS D14 composed k=4 receipts (241,1)/(47,2)/(74,18) re-verified
+
+doubter686ak.py finished in 0.9s
+DOUBTER686AK_ALL_GREEN

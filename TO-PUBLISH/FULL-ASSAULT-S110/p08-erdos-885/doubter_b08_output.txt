@@ -1,0 +1,32 @@
+[   0.0s] P1: brute (s,m)-pair map for ALL C <= 60000
+[   0.1s]   167236 square pairs; 44998 inhabited columns
+[   0.4s]   OK   divisor-param rows == BRUTE rows on ALL C <= 60000 (dual-method, full sweep)
+[   0.4s]   OK   QUARTER WALL 4(s+1)<=C: every row of every 4-div column <= 60000
+[   0.4s]   OK   ODD HALF-WALL 2s+1<=C: every row of every odd column <= 60000
+[   0.4s]   OK   VACUOUS CLASS: zero inhabited C = 2 mod 4 (<= 60000)
+[   0.4s]   OK   MOD-16 LATTICE: 1,4,9->s=0(4); 5,12,13->s=2(4); 3,7,8,11,15->s odd; 0 free
+[   0.4s]   OK   MOD-3 GATE: C=1(3) -> every row = 0(3)
+[   0.4s]   OK   DEPTH-6 CENSUS: 9028 columns (4835 even / 4193 odd) by brute row count
+[   0.4s]   OK   MINIMALITY: min even = 240, min odd = 315, NO depth-6 column < 240
+[   0.4s]   OK   rows(240) = [4,7,11,17,28,59]
+[   0.4s]   OK   rows(315) = [3,13,19,29,51,157]
+[   0.4s]   OK   walls TIGHT: 4*(59+1)==240 and 2*157+1==315 with square cells
+[   3.1s]   OK   K_{6,2}-KERNEL HUNT (own row sets): max common=5; >=4:245; >=5:5; >=6:0
+[   3.2s]   OK   TAU ORACLE |R|=tau(core)//2 + extreme coupling + tau in {2d,2d+1} on ALL C<=60000 (44998 inhabited)
+[   3.2s]   OK   v2r(4n) = 2 + v2r(n) on 1<=n<5000 (own bit reader)
+[   3.2s]   OK   admissible columns C < 20000 (battery D4 domain): own count 14997
+[   3.2s]   OK   2-ADIC COLUMN LAW: v2r != 1 on EVERY admissible column; v2r >= 2 when 4|C (<= 20000)
+[   3.2s]   OK   TERNARY WORDS: 2020_3 = 60, 102200_3 = 315 (own base-3 reader + foldr)
+[   3.2s]   OK   D1 pair census 119950 (s<400, m<800, C<=2e5)
+[   3.2s]   OK   carry census: 12350 rows on C=1(3), C<20000
+[   3.2s] P2: D8 slices — m2-enumeration of ALL columns containing row s1, C <= 1e9
+[   4.6s]   s1=25000  cols=15311 spotdef=True | anchors4=5043 distinct=10435 rich=43236 | K62(d>=thr)=113 maxP=7 maxT=3 trip6=0 maxQ=0 K64HITS=0  [1.5s]
+[   4.6s]   OK   D8 slice s1=25000 INDEPENDENT == receipt (5043, 10435, 43236, 113, 7, 3, 0, 0, 0)
+[   5.8s]   s1=30000  cols=13588 spotdef=True | anchors4=4722 distinct=8859 rich=39860 | K62(d>=thr)=284 maxP=8 maxT=3 trip6=0 maxQ=0 K64HITS=0  [1.2s]
+[   5.8s]   OK   D8 slice s1=30000 INDEPENDENT == receipt (4722, 8859, 39860, 284, 8, 3, 0, 0, 0)
+[   6.8s]   s1=40000  cols=10990 spotdef=True | anchors4=4443 distinct=7660 rich=33545 | K62(d>=thr)=56 maxP=7 maxT=2 trip6=0 maxQ=0 K64HITS=0  [1.0s]
+[   6.8s]   OK   D8 slice s1=40000 INDEPENDENT == receipt (4443, 7660, 33545, 56, 7, 2, 0, 0, 0)
+[   6.8s] P3: g_columns algorithm vs definition (s1<=40, cap 2000)
+[   7.2s]   OK   g_columns algorithm == DEFINITION (all anchors s1<=40, cap 2000)
+[   7.2s] FAILS: NONE
+DOUBTER_VERDICT: GREEN

@@ -1,0 +1,7 @@
+== E-05 EXTENSION: n=16 row (clone-7/shift-5, r=3, c=12) ==
+  M=50 |A|=16 (want 16) axes=[2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15, 20, 21, 25, 28, 30, 35, 40, 42, 45, 49, 50]
+  CRT t = 10346252
+  cert@t GREEN | cert@t+L GREEN | cert@t+2L GREEN | L=403536070000000000000
+  DP minB @t/@t+L/@t+2L = 17/17/17 (want 17/17/17) -> GREEN
+  witness@t+L len=17 exact-division GREEN
+== EXT708_E05_ALL_GREEN ==

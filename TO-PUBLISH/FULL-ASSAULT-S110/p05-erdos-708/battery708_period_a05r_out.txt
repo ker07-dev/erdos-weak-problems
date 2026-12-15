@@ -1,0 +1,62 @@
+== A-05 RETRY (p05 Erdos 708): THE ALL-WINDOW PERIODICITY LAYER ==
+
+== A: THE PERIODICITY OF THE OBSTRUCTION ROWS (triple method) ==
+  n=8 M=18 branch=A t=114050: cert@t GREEN | L=30bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=9 (div) GREEN -> GREEN
+  n=9 M=20 branch=A t=88128: cert@t GREEN | L=34bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=10 (div) GREEN -> GREEN
+  n=10 M=21 branch=A t=114050: cert@t GREEN | L=36bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=11 (div) GREEN -> GREEN
+  n=11 M=24 branch=A t=114050: cert@t GREEN | L=41bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=12 (div) GREEN -> GREEN
+  n=12 M=25 branch=A t=88128: cert@t GREEN | L=45bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=13 (div) GREEN -> GREEN
+  n=13 M=30 branch=A t=529984: cert@t GREEN | L=50bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=14 (div) GREEN -> GREEN
+  n=14 M=30 branch=A t=88128: cert@t GREEN | L=55bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=15 (div) GREEN -> GREEN
+  n=15 M=39 branch=A t=528770: cert@t GREEN | L=56bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=16 (div) GREEN -> GREEN
+  n=20 M=48 branch=A t=1059968: cert@t GREEN | L=76bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=21 (div) GREEN -> GREEN
+  n=30 M=70 branch=A t=45414918: cert@t GREEN | L=113bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=31 (div) GREEN -> GREEN
+  n=50 M=108 branch=A t=6752000: cert@t GREEN | L=195bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L len=51 (div) GREEN -> GREEN
+  n=100 M=234 branch=A t=126267904: cert@t GREEN | L=387bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L n/a GREEN -> GREEN
+  n=500 M=1167 branch=A t=8447832064: cert@t GREEN | L=1961bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L n/a GREEN -> GREEN
+  n=1000 M=2334 branch=A t=331068473344: cert@t GREEN | L=3931bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L n/a GREEN -> GREEN
+  n=2000 M=4285 branch=A t=5371761328128: cert@t GREEN | L=7869bit: cert@t+L GREEN cert@t+2L GREEN | witness@t+L n/a GREEN -> GREEN
+
+== B: THE PERIODIC-VALUE DP (minB constant along the period, M <= 39) ==
+  n=8: DP minB @t/@t+L/@t+2L = 9/9/9 (want 9/9/9) -> GREEN
+  n=9: DP minB @t/@t+L/@t+2L = 10/10/10 (want 10/10/10) -> GREEN
+  n=10: DP minB @t/@t+L/@t+2L = 11/11/11 (want 11/11/11) -> GREEN
+  n=11: DP minB @t/@t+L/@t+2L = 12/12/12 (want 12/12/12) -> GREEN
+  n=12: DP minB @t/@t+L/@t+2L = 13/13/13 (want 13/13/13) -> GREEN
+  n=13: DP minB @t/@t+L/@t+2L = 14/14/14 (want 14/14/14) -> GREEN
+  n=14: DP minB @t/@t+L/@t+2L = 15/15/15 (want 15/15/15) -> GREEN
+  n=15: DP minB @t/@t+L/@t+2L = 16/16/16 (want 16/16/16) -> GREEN
+
+== C: THE THREE BANKED LADDER FAMILIES (kernel period + empirical period) ==
+  A=[10, 12, 15, 20]: minB at t/t+Lk/t+2Lk/t+prodA/t+2prodA = [5, 5, 5, 5, 5] (want all 5; Lk=32248627200000000000) -> GREEN
+  A=[5, 10, 12, 15, 20]: minB at t/t+Lk/t+2Lk/t+prodA/t+2prodA = [6, 6, 6, 6, 6] (want all 6; Lk=161243136000000000000) -> GREEN
+  A=[5, 6, 9, 10, 12, 15]: minB at t/t+Lk/t+2Lk/t+prodA/t+2prodA = [7, 7, 7, 7, 7] (want all 7; Lk=13223952691200000000) -> GREEN
+
+== D: FROZEN LEAN CONSTANTS CROSS-CHECK (Erdos708Period.lean §8) ==
+  L8PER: GREEN
+  L9PER: GREEN
+  t8+L8: GREEN
+  t9+L9: GREEN
+  B8P708: GREEN
+  B9P708: GREEN
+  prodB8%prodA8: GREEN
+  prodB9%prodA9: GREEN
+  cert@t+L both: GREEN
+  DP@t+L: GREEN
+
+== E: REGRESSION (the banked rows, DP oracle) ==
+  DP [5, 10, 12, 15, 20]@50 -> 6 (want 6) GREEN
+  DP [10, 12, 15, 20]@50 -> 5 (want 5) GREEN
+  DP [5, 6, 9, 10, 12, 15]@54 -> 7 (want 7) GREEN
+  DP [3, 5, 6, 9, 10, 12, 15]@54 -> 8 (want 8) GREEN
+  DP [3, 5, 6, 9, 10, 12, 15, 18]@114050 -> 9 (want 9) GREEN
+  DP [3, 5, 6, 9, 10, 12, 15, 18]@787434050 -> 9 (want 9) GREEN
+  DP [3, 5, 6, 9, 10, 12, 15, 18, 20]@88128 -> 10 (want 10) GREEN
+  DP [3, 5, 6, 9, 10, 12, 15, 18, 20]@15746488128 -> 10 (want 10) GREEN
+
+== F: THE SHARPER EMPIRICAL PERIOD prodA (family-level, reported) ==
+  A=[10, 12, 15, 20]: DP@t+3prodA = 5 (want 5) GREEN
+  A=[5, 10, 12, 15, 20]: DP@t+3prodA = 6 (want 6) GREEN
+  A=[5, 6, 9, 10, 12, 15]: DP@t+3prodA = 7 (want 7) GREEN
+
+== BATTERY708_PERIOD_A05R_ALL_GREEN ==

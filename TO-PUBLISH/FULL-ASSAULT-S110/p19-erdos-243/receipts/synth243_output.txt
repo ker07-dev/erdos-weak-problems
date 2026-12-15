@@ -1,0 +1,76 @@
+== A. DOUBTER witnesses = greedy prefix + split chain (METHOD B) ==
+[PASS] witness [2,3,6] sum=1
+[PASS] witness [2,3,7,42] sum=1
+[PASS] witness [2,3,7,43,1806] sum=1
+[PASS] witness [2,3,7,43,1807,3263442] sum=1
+== B. HYBRID LAW 1: split closure + ONE-BELOW profile, k=0..4 ==
+[PASS] split closure k=0 (A) 
+[PASS] split identity k=0 (B) 
+[PASS] increment child = sv(1) k=0 
+[PASS] tight: edge(sv(0)) = sv(1) 
+[PASS] product child = P(1) 
+[PASS] ONE-BELOW: d2 = edge(sv(1)) - 1 
+[PASS] distance profile k=0 = {0,-1} distances=(0,-1)
+[PASS] split closure k=1 (A) 
+[PASS] split identity k=1 (B) 
+[PASS] increment child = sv(2) k=1 
+[PASS] tight: edge(sv(1)) = sv(2) 
+[PASS] product child = P(2) 
+[PASS] ONE-BELOW: d2 = edge(sv(2)) - 1 
+[PASS] distance profile k=1 = {0,-1} distances=(0,-1)
+[PASS] telescope: prefix + 1/P(1) = 1 
+[PASS] split closure k=2 (A) 
+[PASS] split identity k=2 (B) 
+[PASS] increment child = sv(3) k=2 
+[PASS] tight: edge(sv(2)) = sv(3) 
+[PASS] product child = P(3) 
+[PASS] ONE-BELOW: d2 = edge(sv(3)) - 1 
+[PASS] distance profile k=2 = {0,-1} distances=(0,-1)
+[PASS] telescope: prefix + 1/P(2) = 1 
+[PASS] split closure k=3 (A) 
+[PASS] split identity k=3 (B) 
+[PASS] increment child = sv(4) k=3 
+[PASS] tight: edge(sv(3)) = sv(4) 
+[PASS] product child = P(4) 
+[PASS] ONE-BELOW: d2 = edge(sv(4)) - 1 
+[PASS] distance profile k=3 = {0,-1} distances=(0,-1)
+[PASS] telescope: prefix + 1/P(3) = 1 
+[PASS] split closure k=4 (A) 
+[PASS] split identity k=4 (B) 
+[PASS] increment child = sv(5) k=4 
+[PASS] tight: edge(sv(4)) = sv(5) 
+[PASS] product child = P(5) 
+[PASS] ONE-BELOW: d2 = edge(sv(5)) - 1 
+[PASS] distance profile k=4 = {0,-1} distances=(0,-1)
+[PASS] telescope: prefix + 1/P(4) = 1 
+== C. split-child window arithmetic (small deficit n(n-2), surplus 2n-1) ==
+[PASS] n=6: small-child deficit n(n-2) deficit=24
+[PASS] n=6: big-child surplus 2n-1 surplus=11
+[PASS] n=42: small-child deficit n(n-2) deficit=1680
+[PASS] n=42: big-child surplus 2n-1 surplus=83
+[PASS] n=1806: small-child deficit n(n-2) deficit=3258024
+[PASS] n=1806: big-child surplus 2n-1 surplus=3611
+[PASS] n=3263442: small-child deficit n(n-2) deficit=10650047160480
+[PASS] n=3263442: big-child surplus 2n-1 surplus=6526883
+[PASS] n=7: small-child deficit n(n-2) deficit=35
+[PASS] n=7: big-child surplus 2n-1 surplus=13
+[PASS] n=2: small-child deficit n(n-2) deficit=0
+[PASS] n=2: big-child surplus 2n-1 surplus=3
+== D. HYBRID LAW 2: primary-pseudoperfect saturator bridge ==
+[PASS] pp saturator N=2 sum=1 primes=[2]
+[PASS] pp saturator N=6 sum=1 primes=[2, 3]
+[PASS] pp saturator N=42 sum=1 primes=[2, 3, 7]
+[PASS] pp saturator N=1806 sum=1 primes=[2, 3, 7, 43]
+[PASS] pp saturator N=47058 sum=1 primes=[2, 3, 11, 23, 31]
+[PASS] P(4)=3263442 NOT pp (divergence) sum=1958/1807 (prime-set overshoot; 1807=13*139)
+[PASS] compositeness witness 1807 = 13*139 
+== E. tail census: representations of 1/6, 1/42, denominators <= 300 ==
+[PASS] census 1/6: split tail exact (direct, unbounded) split=(7, 42)
+[PASS] census 1/6: non-split tails EXIST (Botts scope) e.g. [(8, 24), (9, 18), (10, 15)] of 12 reps
+    1/6: 12 representations <= 300; split-chain tail (7, 42) (in-window); proper subfamily confirmed (11 non-split in-window)
+[PASS] census 1/42: split tail exact (direct, unbounded) split=(43, 1806)
+[PASS] census 1/42: non-split tails EXIST (Botts scope) e.g. [(49, 294), (51, 238), (54, 189)] of 26 reps
+    1/42: 26 representations <= 300; split-chain tail (43, 1806) (product child 1806 > 300 bound (growth)); proper subfamily confirmed (26 non-split in-window)
+
+VERDICT: GREEN — 66 passed, 0 failed.
+E243SYNTH_HYBRID_GREEN

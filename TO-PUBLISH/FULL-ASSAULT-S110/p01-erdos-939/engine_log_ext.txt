@@ -1,0 +1,16 @@
+== [EXT-1] SQUARE-W WALK WINDOW EXTENDED: n = 65..96, all five lanes (banked window ended at n = 64) ==
+  lane D = 243: fresh rows n = 65..96 accepted: 32/32; square-w hits: []; theorem-forced non-square: 29/32
+  lane D = 729: fresh rows n = 65..96 accepted: 32/32; square-w hits: []; theorem-forced non-square: 29/32
+  lane D = 3125: fresh rows n = 65..96 accepted: 32/32; square-w hits: []; theorem-forced non-square: 0/32
+  lane D = 3888: fresh rows n = 65..96 accepted: 32/32; square-w hits: []; theorem-forced non-square: 25/32
+  lane D = 23328: fresh rows n = 65..96 accepted: 32/32; square-w hits: []; theorem-forced non-square: 25/32
+  EXT-1 TOTAL: 160 fresh rows verified (window now n = 1..96 per lane); square-w hits beyond the inhabitant: []; max coordinate digits: 11443
+
+== [EXT-2] INHABITANT ROW RE-VERIFICATION — lane D = 3125, row (x,z,t) = (5,2,15) ==
+  equation: 5^4 + 3125 * 2^4 = 625 + 50000 = 50625 = 225^2 ... True
+  triple (a,b,c) = (625,50000,50625); r=4-powerful: [True, True, True]; pairwise gcds: (625,625,625) — NOT coprime: rad(D) = [5] divides x = 5 (the infection).
+  2-adic collar (z even): True; 5-collar (D≡3 mod 5? D=3125≡0: n/a); mod-3 profile (x%3,z%3,t%3) = (2,2,0)
+  MAP-LAW round-trip through P = (125,625): (t,y) = (5/2, 225/4) on y^2 = t^4 + 3125; row (x,z,w) = (5,2,225); E<->quartic both directions GREEN.
+  [EXT-2] 12 exact assertions on the inhabitant row: ALL GREEN.
+
+[ENGINE EXTENSION VERDICT] GREEN — window extended n = 1..96 (160 fresh rows), inhabitant row re-verified, 2.3s.

@@ -1,0 +1,46 @@
+== S110/D-01 SYNTHESIZER HYBRID BATTERY: H1 (r=3 dyadic collar) + H2 (r=4 5-adic fixed point) ==
+[ALIEN PARENTS] Walsh arXiv:2404.03970 Thm 1.1 + EC-AAC Conj 3.1 (web-fetched); DM_939.lean (vendored)
+[BOSS CORE] COLLAR LAW + BIRATIONAL LAW + Lutz-Nagell P0 (LAX bank); SQW-L5 infection (Erdos939SqW.lean)
+
+== [A] H1 THE DYADIC COMPONENT COLLAR — lane D=1944, E: y^2 = x^3 - 2239488 ==
+seed P0 = (292, -4760) on-curve: OK (banked Lutz-Nagell non-torsion point)
+s |  n   | v2(xE) v3(xE) v2(yE) v3(yE) | v2(vnum) v3(vnum) | v2(X) v3(X) | X%36 | coprime | ~digits(X)
+ 0 |    1 |    2    0    3    0 |    3    0 |   0   0 |   17 | YES | 3
+ 1 |    2 |    0    0    0    0 |    0    0 |   0   0 |   35 | YES | 13
+ 2 |    4 |   -2    0   -3    0 |    0    0 |   0   0 |    1 | YES | 48
+ 3 |    8 |   -4    0   -6    0 |    0    0 |   0   0 |   35 | YES | 190
+ 4 |   16 |   -6    0   -9    0 |    0    0 |   0   0 |   35 | YES | 760
+ 5 |   32 |   -8    0  -12    0 |    0    0 |   0   0 |   35 | YES | 3041
+ 6 |   64 |  -10    0  -15    0 |    0    0 |   0   0 |    1 | YES | 12161
+ 7 |  128 |  -12    0  -18    0 |    0    0 |   0   0 |    1 | YES | 48642
+ 8 |  256 |  -14    0  -21    0 |    0    0 |   0   0 |    1 | YES | 194565
+H1 VERDICT: dyadic sub-walk n = 2^s, 9 rows (n up to 256): COLLAR 6∤X_n holds at EVERY row; Y-numerator a 2,3-unit at EVERY row; closed forms v2(x_E) = -2(s-1), v2(y_E) = -3(s-1), v3 = 0 verified EXACTLY.
+H1 => with banked Lutz-Nagell non-torsion: INFINITELY MANY pairwise-coprime 3-powerful sum triples on the Nitaj lane (seam point (a) resolved on the dyadic sublattice).
+H1_DYADIC_COLLAR_1944_GREEN
+
+== [B] H2 THE 5-ADIC INFECTED FIXED POINT — lane D=3125, E: Y^2 = X^3 - 12500X ==
+seed P = (125, 625) on-curve: OK (the S109/S110 lane generator, image of row (5,2,225))
+s |  n   | v5(X) v5(Y) | quartic row (x, z, w) | wint | w sq | v5(x) | x%25 | z%2 | 3-profile(x,z)
+ 0 |    1 |    3    4 | (x=5, z=2, w=INT) | YES  | YES  |    1 |    5 | E | (2, 2)
+ 1 |    2 |    2    3 | (x=-395, z=36, w=INT) | YES  | NO   |    1 |    5 | E | (1, 0)
+ 2 |    4 |    2    3 | (x=-763e0+80002, z=39139128, w=INT) | YES  | NO   |    1 |   20 | E | (1, 0)
+ 3 |    8 |    2    3 | (x=898e23+47259, z=1123e23+73200, w=INT) | YES  | NO   |    1 |   20 | E | (1, 0)
+ 4 |   16 |    2    3 | (x=-957e116+01796, z=1168e116+91802, w=INT) | YES  | NO   |    1 |    5 | E | (2, 0)
+ 5 |   32 |    2    3 | (x=1203e491+72246, z=1132e490+18281, w=INT) | YES  | NO   |    1 |   20 | E | (1, 0)
+ 6 |   64 |    2    3 | (x=855e1988+96920, z=851e1987+76961, w=INT) | YES  | NO   |    1 |    5 | E | (2, 0)
+ 7 |  128 |    2    3 | (x=916e7975+41304, z=1196e7975+48455, w=INT) | YES  | NO   |    1 |    5 | E | (2, 0)
+ 8 |  256 |    2    3 | (x=-1324e31927+25289, z=1161e31926+39995, w=INT) | YES  | NO   |    1 |    5 | E | (2, 0)
+H2 VERDICT: v5(X) -> 2, v5(Y) -> 3 is a FIXED POINT of the dyadic duplication on E_3125;
+             the reduced quartic x-member carries v5(x) = 1 at EVERY dyadic row s >= 1:
+             THE DYADIC SUB-WALK IS CHRONICALLY 5-INFECTED (the Boss infection law fires on
+             every row). Route-2 r=4 transfer KILLED by battery receipt (kill-check executed).
+H2_5ADIC_INFECTED_FIXED_POINT_3125_GREEN
+
+== [C] DUAL-METHOD VERDICT ==
+every dyadic row replayed exactly on-curve (cubic X^3+1944Y^3=Z^3 / quartic x^4+3125z^4=w^2);
+chord-tangent duplication == Mordell closed forms at every step (a=0 lane); denominator
+shapes u/d^2, v/d^3 verified; sum relations + pairwise gcds exact.
+DUAL-METHOD VERDICT GREEN (62.6s)
+E939SQW_D01_HYBRID_GREEN
+
+[receipt written: receipts_s110_d01_hybrid.txt]

@@ -1,0 +1,21 @@
+== A-03 RETRY battery: 25-row S110 extension bank, dual-route verification ==
+bank rows verified (route A sympy + route B exists-g certificate): 25/25 -> True
+
+register ground truth harvested from S110_output.txt (15 tiers budgeted, 9 tiers T16-killed):
+  N=   720  B = 641/720 = 0.890278  DEAD (B<1, T2, complete palette)
+  N=  1440  B = 1297/1440 = 0.900694  DEAD (B<1, T2, complete palette)
+  N=  2880  B = 2599/2880 = 0.902431  DEAD (B<1, T2, complete palette)
+  N=  5040  B = 143/140 = 1.021429  ALIVE by budget; dead by banked T10a/T10b pair kills
+  N= 10080  B = 743/720 = 1.031944  ALIVE by budget; dead by banked T10a/T10b pair kills
+  N= 11088  B = 2551/2772 = 0.920274  DEAD (B<1, T2, complete palette)
+  N= 27720  B = 7321/6930 = 1.056421  T16-KILLED x1 cores (M_min vs TC: 3670>2773.4)
+  N= 55440  B = 21493/18480 = 1.163041  T16-KILLED x1 cores (M_min vs TC: 3670>3617.9)
+  N= 65520  B = 4519/4095 = 1.103541  T16-KILLED x2 cores (M_min vs TC: 1351>1221.6; 3725>3168.9)
+  N= 83160  B = 22549/20790 = 1.084608  T16-KILLED x1 cores (M_min vs TC: 3670>2996.7)
+  N=110880  B = 130579/110880 = 1.177661  T16-KILLED x1 cores (M_min vs TC: 13510>12921.1)
+  N=138600  B = 76031/69300 = 1.097128  T16-KILLED x1 cores (M_min vs TC: 3670>3095.7)
+  N=166320  B = 198137/166320 = 1.191300  T16-KILLED x2 cores (M_min vs TC: 13510>13353.2; 3725>3501.6)
+  N=221760  B = 65563/55440 = 1.182594  T16-KILLED x1 cores (M_min vs TC: 13510>13077.4)
+  N=277200  B = 335017/277200 = 1.208575  T16-KILLED x2 cores (M_min vs TC: 3725>3650.5; 9005>8955.5)
+
+== RETRY BATTERY VERDICT: bank 25/25 verified, register complete ==

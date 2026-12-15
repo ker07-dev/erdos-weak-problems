@@ -1,0 +1,287 @@
+PASS census<100 (valuation bounds a<=4,b<=3,c<=2) == 17-list
+PASS census<100 (brute valuation scan) == 17-list  [DUAL]
+PASS census<100 count == 17
+PASS nonmember 11 outside template
+PASS nonmember 13 outside template
+PASS nonmember 24 outside template
+PASS nonmember 32 outside template
+PASS nonmember 54 outside template
+PASS nonmember 72 outside template
+PASS quotients s*q == 252 for all s in T'
+PASS quotient sum == 248
+PASS cblock(0) == 248*63^0 (all divisions exact)
+PASS cblock(1) == 248*63^1 (all divisions exact)
+PASS cblock(2) == 248*63^2 (all divisions exact)
+PASS cblock(3) == 248*63^3 (all divisions exact)
+PASS cblock(4) == 248*63^4 (all divisions exact)
+PASS cblock(5) == 248*63^5 (all divisions exact)
+PASS cblock(6) == 248*63^6 (all divisions exact)
+PASS cblock(7) == 248*63^7 (all divisions exact)
+PASS cblock(8) == 248*63^8 (all divisions exact)
+PASS csum(0) == 252*63^0 (mass conservation)
+PASS csum(1) == 252*63^1 (mass conservation)
+PASS csum(2) == 252*63^2 (mass conservation)
+PASS csum(3) == 252*63^3 (mass conservation)
+PASS csum(4) == 252*63^4 (mass conservation)
+PASS csum(5) == 252*63^5 (mass conservation)
+PASS csum(6) == 252*63^6 (mass conservation)
+PASS csum(7) == 252*63^7 (mass conservation)
+PASS csum(8) == 252*63^8 (mass conservation)
+PASS [j=0,n=1] leaf count == 7j+8
+PASS [j=0,n=1] leaves pairwise distinct
+PASS [j=0,n=1] METHOD 1: rational mass == 1/n exactly
+PASS [j=0,n=1] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=0,n=1] METHOD 2: cross-multiplied mass == D//n
+PASS [j=0,n=1] METHODS AGREE (dual-method lock)
+PASS [j=0,n=1] min leaf == 3n (tail floor)
+PASS [j=0,n=1] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=0,n=1] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=0,n=1] spine term == 4
+PASS [j=0,n=5] leaf count == 7j+8
+PASS [j=0,n=5] leaves pairwise distinct
+PASS [j=0,n=5] METHOD 1: rational mass == 1/n exactly
+PASS [j=0,n=5] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=0,n=5] METHOD 2: cross-multiplied mass == D//n
+PASS [j=0,n=5] METHODS AGREE (dual-method lock)
+PASS [j=0,n=5] min leaf == 3n (tail floor)
+PASS [j=0,n=5] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=0,n=5] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=0,n=5] spine term == 4
+PASS [j=0,n=7] leaf count == 7j+8
+PASS [j=0,n=7] leaves pairwise distinct
+PASS [j=0,n=7] METHOD 1: rational mass == 1/n exactly
+PASS [j=0,n=7] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=0,n=7] METHOD 2: cross-multiplied mass == D//n
+PASS [j=0,n=7] METHODS AGREE (dual-method lock)
+PASS [j=0,n=7] min leaf == 3n (tail floor)
+PASS [j=0,n=7] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=0,n=7] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=0,n=7] spine term == 4
+PASS [j=0,n=63] leaf count == 7j+8
+PASS [j=0,n=63] leaves pairwise distinct
+PASS [j=0,n=63] METHOD 1: rational mass == 1/n exactly
+PASS [j=0,n=63] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=0,n=63] METHOD 2: cross-multiplied mass == D//n
+PASS [j=0,n=63] METHODS AGREE (dual-method lock)
+PASS [j=0,n=63] min leaf == 3n (tail floor)
+PASS [j=0,n=63] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=0,n=63] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=0,n=63] spine term == 4
+PASS [j=0,n=252] leaf count == 7j+8
+PASS [j=0,n=252] leaves pairwise distinct
+PASS [j=0,n=252] METHOD 1: rational mass == 1/n exactly
+PASS [j=0,n=252] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=0,n=252] METHOD 2: cross-multiplied mass == D//n
+PASS [j=0,n=252] METHODS AGREE (dual-method lock)
+PASS [j=0,n=252] min leaf == 3n (tail floor)
+PASS [j=0,n=252] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=0,n=252] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=0,n=252] spine term == 4
+PASS [j=1,n=1] leaf count == 7j+8
+PASS [j=1,n=1] leaves pairwise distinct
+PASS [j=1,n=1] METHOD 1: rational mass == 1/n exactly
+PASS [j=1,n=1] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=1,n=1] METHOD 2: cross-multiplied mass == D//n
+PASS [j=1,n=1] METHODS AGREE (dual-method lock)
+PASS [j=1,n=1] min leaf == 3n (tail floor)
+PASS [j=1,n=1] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=1,n=1] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=1,n=1] spine term == 4
+PASS [j=1,n=5] leaf count == 7j+8
+PASS [j=1,n=5] leaves pairwise distinct
+PASS [j=1,n=5] METHOD 1: rational mass == 1/n exactly
+PASS [j=1,n=5] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=1,n=5] METHOD 2: cross-multiplied mass == D//n
+PASS [j=1,n=5] METHODS AGREE (dual-method lock)
+PASS [j=1,n=5] min leaf == 3n (tail floor)
+PASS [j=1,n=5] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=1,n=5] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=1,n=5] spine term == 4
+PASS [j=1,n=7] leaf count == 7j+8
+PASS [j=1,n=7] leaves pairwise distinct
+PASS [j=1,n=7] METHOD 1: rational mass == 1/n exactly
+PASS [j=1,n=7] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=1,n=7] METHOD 2: cross-multiplied mass == D//n
+PASS [j=1,n=7] METHODS AGREE (dual-method lock)
+PASS [j=1,n=7] min leaf == 3n (tail floor)
+PASS [j=1,n=7] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=1,n=7] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=1,n=7] spine term == 4
+PASS [j=1,n=63] leaf count == 7j+8
+PASS [j=1,n=63] leaves pairwise distinct
+PASS [j=1,n=63] METHOD 1: rational mass == 1/n exactly
+PASS [j=1,n=63] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=1,n=63] METHOD 2: cross-multiplied mass == D//n
+PASS [j=1,n=63] METHODS AGREE (dual-method lock)
+PASS [j=1,n=63] min leaf == 3n (tail floor)
+PASS [j=1,n=63] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=1,n=63] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=1,n=63] spine term == 4
+PASS [j=1,n=252] leaf count == 7j+8
+PASS [j=1,n=252] leaves pairwise distinct
+PASS [j=1,n=252] METHOD 1: rational mass == 1/n exactly
+PASS [j=1,n=252] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=1,n=252] METHOD 2: cross-multiplied mass == D//n
+PASS [j=1,n=252] METHODS AGREE (dual-method lock)
+PASS [j=1,n=252] min leaf == 3n (tail floor)
+PASS [j=1,n=252] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=1,n=252] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=1,n=252] spine term == 4
+PASS [j=2,n=1] leaf count == 7j+8
+PASS [j=2,n=1] leaves pairwise distinct
+PASS [j=2,n=1] METHOD 1: rational mass == 1/n exactly
+PASS [j=2,n=1] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=2,n=1] METHOD 2: cross-multiplied mass == D//n
+PASS [j=2,n=1] METHODS AGREE (dual-method lock)
+PASS [j=2,n=1] min leaf == 3n (tail floor)
+PASS [j=2,n=1] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=2,n=1] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=2,n=1] spine term == 4
+PASS [j=2,n=5] leaf count == 7j+8
+PASS [j=2,n=5] leaves pairwise distinct
+PASS [j=2,n=5] METHOD 1: rational mass == 1/n exactly
+PASS [j=2,n=5] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=2,n=5] METHOD 2: cross-multiplied mass == D//n
+PASS [j=2,n=5] METHODS AGREE (dual-method lock)
+PASS [j=2,n=5] min leaf == 3n (tail floor)
+PASS [j=2,n=5] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=2,n=5] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=2,n=5] spine term == 4
+PASS [j=2,n=7] leaf count == 7j+8
+PASS [j=2,n=7] leaves pairwise distinct
+PASS [j=2,n=7] METHOD 1: rational mass == 1/n exactly
+PASS [j=2,n=7] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=2,n=7] METHOD 2: cross-multiplied mass == D//n
+PASS [j=2,n=7] METHODS AGREE (dual-method lock)
+PASS [j=2,n=7] min leaf == 3n (tail floor)
+PASS [j=2,n=7] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=2,n=7] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=2,n=7] spine term == 4
+PASS [j=2,n=63] leaf count == 7j+8
+PASS [j=2,n=63] leaves pairwise distinct
+PASS [j=2,n=63] METHOD 1: rational mass == 1/n exactly
+PASS [j=2,n=63] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=2,n=63] METHOD 2: cross-multiplied mass == D//n
+PASS [j=2,n=63] METHODS AGREE (dual-method lock)
+PASS [j=2,n=63] min leaf == 3n (tail floor)
+PASS [j=2,n=63] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=2,n=63] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=2,n=63] spine term == 4
+PASS [j=2,n=252] leaf count == 7j+8
+PASS [j=2,n=252] leaves pairwise distinct
+PASS [j=2,n=252] METHOD 1: rational mass == 1/n exactly
+PASS [j=2,n=252] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=2,n=252] METHOD 2: cross-multiplied mass == D//n
+PASS [j=2,n=252] METHODS AGREE (dual-method lock)
+PASS [j=2,n=252] min leaf == 3n (tail floor)
+PASS [j=2,n=252] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=2,n=252] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=2,n=252] spine term == 4
+PASS [j=3,n=1] leaf count == 7j+8
+PASS [j=3,n=1] leaves pairwise distinct
+PASS [j=3,n=1] METHOD 1: rational mass == 1/n exactly
+PASS [j=3,n=1] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=3,n=1] METHOD 2: cross-multiplied mass == D//n
+PASS [j=3,n=1] METHODS AGREE (dual-method lock)
+PASS [j=3,n=1] min leaf == 3n (tail floor)
+PASS [j=3,n=1] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=3,n=1] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=3,n=1] spine term == 4
+PASS [j=3,n=5] leaf count == 7j+8
+PASS [j=3,n=5] leaves pairwise distinct
+PASS [j=3,n=5] METHOD 1: rational mass == 1/n exactly
+PASS [j=3,n=5] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=3,n=5] METHOD 2: cross-multiplied mass == D//n
+PASS [j=3,n=5] METHODS AGREE (dual-method lock)
+PASS [j=3,n=5] min leaf == 3n (tail floor)
+PASS [j=3,n=5] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=3,n=5] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=3,n=5] spine term == 4
+PASS [j=3,n=7] leaf count == 7j+8
+PASS [j=3,n=7] leaves pairwise distinct
+PASS [j=3,n=7] METHOD 1: rational mass == 1/n exactly
+PASS [j=3,n=7] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=3,n=7] METHOD 2: cross-multiplied mass == D//n
+PASS [j=3,n=7] METHODS AGREE (dual-method lock)
+PASS [j=3,n=7] min leaf == 3n (tail floor)
+PASS [j=3,n=7] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=3,n=7] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=3,n=7] spine term == 4
+PASS [j=3,n=63] leaf count == 7j+8
+PASS [j=3,n=63] leaves pairwise distinct
+PASS [j=3,n=63] METHOD 1: rational mass == 1/n exactly
+PASS [j=3,n=63] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=3,n=63] METHOD 2: cross-multiplied mass == D//n
+PASS [j=3,n=63] METHODS AGREE (dual-method lock)
+PASS [j=3,n=63] min leaf == 3n (tail floor)
+PASS [j=3,n=63] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=3,n=63] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=3,n=63] spine term == 4
+PASS [j=3,n=252] leaf count == 7j+8
+PASS [j=3,n=252] leaves pairwise distinct
+PASS [j=3,n=252] METHOD 1: rational mass == 1/n exactly
+PASS [j=3,n=252] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=3,n=252] METHOD 2: cross-multiplied mass == D//n
+PASS [j=3,n=252] METHODS AGREE (dual-method lock)
+PASS [j=3,n=252] min leaf == 3n (tail floor)
+PASS [j=3,n=252] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=3,n=252] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=3,n=252] spine term == 4
+PASS [j=4,n=1] leaf count == 7j+8
+PASS [j=4,n=1] leaves pairwise distinct
+PASS [j=4,n=1] METHOD 1: rational mass == 1/n exactly
+PASS [j=4,n=1] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=4,n=1] METHOD 2: cross-multiplied mass == D//n
+PASS [j=4,n=1] METHODS AGREE (dual-method lock)
+PASS [j=4,n=1] min leaf == 3n (tail floor)
+PASS [j=4,n=1] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=4,n=1] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=4,n=1] spine term == 4
+PASS [j=4,n=5] leaf count == 7j+8
+PASS [j=4,n=5] leaves pairwise distinct
+PASS [j=4,n=5] METHOD 1: rational mass == 1/n exactly
+PASS [j=4,n=5] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=4,n=5] METHOD 2: cross-multiplied mass == D//n
+PASS [j=4,n=5] METHODS AGREE (dual-method lock)
+PASS [j=4,n=5] min leaf == 3n (tail floor)
+PASS [j=4,n=5] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=4,n=5] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=4,n=5] spine term == 4
+PASS [j=4,n=7] leaf count == 7j+8
+PASS [j=4,n=7] leaves pairwise distinct
+PASS [j=4,n=7] METHOD 1: rational mass == 1/n exactly
+PASS [j=4,n=7] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=4,n=7] METHOD 2: cross-multiplied mass == D//n
+PASS [j=4,n=7] METHODS AGREE (dual-method lock)
+PASS [j=4,n=7] min leaf == 3n (tail floor)
+PASS [j=4,n=7] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=4,n=7] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=4,n=7] spine term == 4
+PASS [j=4,n=63] leaf count == 7j+8
+PASS [j=4,n=63] leaves pairwise distinct
+PASS [j=4,n=63] METHOD 1: rational mass == 1/n exactly
+PASS [j=4,n=63] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=4,n=63] METHOD 2: cross-multiplied mass == D//n
+PASS [j=4,n=63] METHODS AGREE (dual-method lock)
+PASS [j=4,n=63] min leaf == 3n (tail floor)
+PASS [j=4,n=63] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=4,n=63] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=4,n=63] spine term == 4
+PASS [j=4,n=252] leaf count == 7j+8
+PASS [j=4,n=252] leaves pairwise distinct
+PASS [j=4,n=252] METHOD 1: rational mass == 1/n exactly
+PASS [j=4,n=252] all cross divisions exact (D%leaf==0, D%n==0)
+PASS [j=4,n=252] METHOD 2: cross-multiplied mass == D//n
+PASS [j=4,n=252] METHODS AGREE (dual-method lock)
+PASS [j=4,n=252] min leaf == 3n (tail floor)
+PASS [j=4,n=252] max leaf == 63^(j+1)*n (spine ceiling)
+PASS [j=4,n=252] per-leaf quotient == 63^(j-i)*(252/s)
+PASS [j=4,n=252] spine term == 4
+PASS tail-complete N=10^6: every leaf >= N
+PASS tail-complete N=10^6: 1/m exact from beyond N
+PASS tail-complete: 7j+8 terms available
+PASS count unbounded (7k+8 outruns any C)
+PASS 63-powers unbounded
+PASS spine ternary carriers: 63*3^d in template for d<3
+
+ALL CHECKS PASS — E124P PARENT LAYER BATTERY GREEN (dual-method)

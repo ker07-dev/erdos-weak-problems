@@ -1,0 +1,8 @@
+X1 — twin census cap 70: windows 2346 (banked cap 60: 1711)
+X1 twin (equal-tower) pairs: 91580 (banked cap 60: 72960)
+X1 classification: under-crest 73629 / at-crest 8972 / over-crest 8979 (banked cap 60: 59089/6933/6938)
+X1 mod-m kill screens on at-crest class: spectrum {3: 315, 5: 969, 7: 1166, 11: 1566, 13: 1061, 17: 1099, 19: 822, 23: 828, 29: 900, 31: 215, 37: 30, 41: 1}; backup-band kills 0; survivors <= 541: 0
+X1 witnesses (famNum == famDen): 0 (expected 0); collision-identity sample (non-twin): 440
+X2 — dyadic class at cap 250: a>=2, |W|>=2 members 0 (scanned 30876); a=1 reference class [(1, 2)] — CLASS EMPTY
+
+ENGINE EXTENSION VERDICT: ALL GREEN — checks ok=516987 fail=0 (1.2s, X1 cap=70, X2 cap=250, twins=91580)

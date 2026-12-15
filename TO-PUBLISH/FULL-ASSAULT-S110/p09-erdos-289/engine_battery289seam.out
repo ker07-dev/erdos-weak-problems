@@ -1,0 +1,9 @@
+windows (a<=c<=60, length>=2): 1711
+PART A (window seam-split, dual method): 1711 windows ALL GREEN
+twin (equal-tower) pairs: 72960
+PART B+C (twin split + classification census): under-crest 59089 / at-crest 6933 / over-crest 6938 (ALL dead except at-crest odd-equation pending) ALL GREEN
+PART D (mod-m screens on at-crest class): spectrum {3: 233, 5: 691, 7: 825, 11: 1262, 13: 845, 17: 962, 19: 771, 23: 534, 29: 681, 31: 126, 37: 2, 41: 1}; survivors of full prime battery <= 113: 0
+PART E (anchor [2,3]+[10,11], seam lens): ALL GREEN — Q=338, target=330, dies at m=3; odd parts 169 vs 165
+PART F: witnesses among twin pairs: 0 (expected 0); collision-identity sample (non-twin): 178 ALL GREEN
+
+SEAM BATTERY VERDICT: ALL GREEN — checks ok=312918 fail=0 (1.9s, CAP=60, twins=72960)

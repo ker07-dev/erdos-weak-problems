@@ -1,0 +1,7 @@
+[SYNTH-282] D-13 SYNTHESIZER battery — hybrid laws H1 (PIN) + H2 (PHANTOM LEDGER)
+provenance: Takenouchi 1921 + Sylvester 1880/E243 telescope — INTERNAL KNOWLEDGE (6 live fetch attempts: mathlib raw 404 x3, GitHub API rate-limited x2, arxiv empty, openai/prim 404)
+CENSUS: 420-band runs = 420, total greedy steps = 1756, deepest = 12 steps at 38/39, max final-denominator digits = 210
+H2 PHANTOM LEDGER: exact identity steps checked = 1756, A_j parity ok, global parity p_j≡p0+j ok, G_j odd ok — all asserted, 0 anomalies
+H2 phantom 2-adic ceiling: max (v2(p_j) − j) = 5 (linear ceiling vs doubly-exponential lcm — collision surface intact)
+H1 PIN LAW: expansions tested = 1003 [{'trivial': 420, 'self': 420, 'dfs-any': 77, 'dfs-alt': 86}], outcomes FULL-MATCH = 461, DEVIATE-BELOW (strict) = 542, DEVIATE-ABOVE anomalies = 0, died-mid-match anomalies = 0
+VERDICT: H1 + H2 confirmed on the full q<=41 census band, 0 anomalies.

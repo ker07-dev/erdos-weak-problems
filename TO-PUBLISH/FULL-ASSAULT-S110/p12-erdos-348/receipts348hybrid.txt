@@ -1,0 +1,17 @@
+{
+ "verdict": "PASS",
+ "laws": [
+  "H1_strict_uniform_impossible",
+  "H2_strict_cover_entropy_floor",
+  "strict_redundancy_entropy_cap",
+  "strict_redundancy_budget",
+  "gap_hole"
+ ],
+ "T1_prefix_kill": 13207,
+ "T1_counting_cap_checks": 9207,
+ "T2_entropy_floor": 20510,
+ "T3_deletion_budget_cap": 12000,
+ "T4_gap_hole": 8000,
+ "total_trials": 62924,
+ "seed": 34812
+}

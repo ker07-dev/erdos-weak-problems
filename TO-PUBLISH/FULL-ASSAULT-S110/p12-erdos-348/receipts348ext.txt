@@ -1,0 +1,15 @@
+{
+ "verdict": "PASS",
+ "extension": "deletion-mask survival at J=6 exhaustive (c<=4) + J in {25,30} random c<=22, dual-method",
+ "counts": {
+  "EXT_A_masks_J6_c0_4": 20854,
+  "EXT_A_checks": 153402,
+  "EXT_B_masks_J25_J30": 80,
+  "EXT_B_checks": 229695,
+  "EXT_C_doubter348_brute_checks_recount": 5491141
+ },
+ "failures": [],
+ "fail_count": 0,
+ "elapsed_s": 2.56,
+ "python": "3.12.16"
+}

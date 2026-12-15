@@ -1,0 +1,57 @@
+# receipts1073synth — D-15 SYNTHESIZER hybrid battery (Erdos #1073 channel closure)
+# engines: census = incremental modular factorial (Method A), spf-terminated (kernel T1);
+#           square stratum = per-prime walk n! mod p^2, n < p (captures every p^2 <= 10^8);
+#           dual Method B: exact math.factorial residues
+
+## H2 — Brown channel scan: n!+1 = m^2, n <= 12 (inside Berndt-Galway 10^9 range)
+   Brown pairs (n, m, m^2): [(4, 5, 25), (5, 11, 121), (7, 71, 5041)]
+   VERDICT H2: GREEN — exactly n in {4,5,7} -> channel squares {25, 121, 5041}
+
+## H1 — square-stratum walk scan: all p < 10^4, all n < p (n! == -1 mod p^2)
+#    window law (kernel T1): every square hit p^2 has witness n < p, so this scan
+#    captures the COMPLETE square stratum of A(x) for every x <= 10^8.
+   square-stratum primes p < 10^4 (each gives one hit p^2 <= 10^8): 7
+   strata list (p, witnesses): [(5, [4]), (11, [5]), (13, [12]), (47, [23]), (71, [7]), (563, [562]), (613, [229])]
+   Wilson squares (witness p-1): [5, 13, 563]
+   off-wall squares (witness n <= p-2): [(11, [5]), (47, [23]), (71, [7]), (613, [229])]
+   gap-3 separation inside multi-witness squares (front Law 3): GREEN
+   Method B dual on Wilson squares ((p-1)! = -1 mod p^2): GREEN
+   Mertens capacity sum(1/p, p<10^3) = 2.198 | SQ(10^6) via walk = 7 | via census below
+   Mertens capacity sum(1/p, p<10^4) = 2.483 | SQ(10^8) via walk = 7
+   square stratum FLAT from 10^6 to 10^8 (no new stratum prime p in [10^3, 10^4)): GREEN
+   VERDICT H1: GREEN — Wilson primes exactly {5,13,563} below 10^4; capacity calibrated
+
+## census — Method A, X = 10^6 (engine1073 pattern, spf termination)
+   A(10^6) recomputed = 131 (kernel W131 = 131)
+   first hits: [25, 121, 169, 437, 551, 667, 721, 1037]
+   max witness at 10^6: n = 918 (front master (n+1)^2 < 10^6: GREEN)
+   multi-witness composites: 0 (kernel C2: zero); gap-3 check: GREEN
+   Method B dual check (u | n!+1, all 131 hits): GREEN
+
+## S3 — channel-resolved census (strata by factorization type: SQ / PP / GM)
+           X    A(X)    SQ    PP     GM    expA   expGM
+        1000       7     3     0      4   0.282   0.201
+       10000      28     5     0     23   0.362   0.340
+      100000      60     5     0     55   0.356   0.348
+     1000000     131     7     0    124   0.353   0.349
+
+## square stratum at 10^6 (u, p, witnesses, Wilson?, Brown?): [(25, 5, [4], True, True), (121, 11, [5], False, True), (169, 13, [12], True, False), (2209, 47, [23], False, False), (5041, 71, [7], False, True), (316969, 563, [562], True, False), (375769, 613, [229], False, False)]
+   every square-hit witness satisfies n < p (kernel T1 window): GREEN
+   every Wilson square has witness exactly p-1 (equality channel): GREEN
+   cross-check census strata (p<10^3) == walk-scan strata (p<10^3): GREEN  [5, 11, 13, 47, 71, 563, 613]
+   OFF-WALL square (new stratum, neither Wilson nor Brown): u = 2209 = 47^2, witness n = 23
+     Method B: 23! + 1 mod 2209 = 0 : GREEN
+   OFF-WALL square (new stratum, neither Wilson nor Brown): u = 375769 = 613^2, witness n = 229
+     Method B: 229! + 1 mod 375769 = 0 : GREEN
+   genuine multi-prime channel GM(10^6) = 124 of A(10^6) = 131 (94.7%)
+
+## SUMMARY (hybrid laws S1/S2/S3 receipts)
+   S2 Brown channel frozen: {25, 121, 5041} (Berndt-Galway: no other n < 10^9)
+   S1 Wilson squares: {25, 169, 316969}; off-wall squares: {2209=47^2, 375769=613^2}
+      complete square stratum SQ(10^6) = 7 (Mertens capacity 2.20), SQ(10^8) = 7 (capacity 2.48)
+   PP prime powers k>=3: 0 at all censuses (convergent capacity sum 1/p^{k-1})
+   S3 split: A(x) = SQ(x) + PP(x) + GM(x); named+square strata = 7/131 = 5.3%% at 10^6;
+      parent ask A(x) <= x^{o(1)} <=> GM(x) <= x^{o(1)} (square stratum Mertens-capped,
+      PP convergent-capped) — the asymptotic law stands or falls on GM alone.
+
+VERDICT: ALL GREEN  (elapsed 3.1 s)

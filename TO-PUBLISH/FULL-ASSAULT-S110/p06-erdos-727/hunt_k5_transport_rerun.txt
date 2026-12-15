@@ -1,0 +1,3 @@
+=== hunt_k5_transport: the k=5 transport FIRING hunt (long run) ===
+  progress: tried=500, hits=0, rejects={'bigprime': 493, 'abort': 0, 'cert': 7}
+=== hunt complete: tried 1000 t-values, hits = 0 (rate 0.000%), rejects={'bigprime': 982, 'abort': 0, 'cert': 18} ===

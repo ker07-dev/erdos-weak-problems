@@ -1,0 +1,7 @@
+LAW C  e1212g_cross_mult : 3000 triple-method trials (ceil / Euclid / literal scan), failures = 0
+LAW A  e1212g_periodic_kill mechanism: 1500 random walks net (M,M), dips allowed — IVT-window completeness GREEN, crossings = 1500/1500, antidiag set-equality GREEN, kill bites = 950, failures = 0
+LAW A-targeted (k = 0 bite): 278 starts on the class with carrier q | M in X — antidiag shares it to Y (q | Y0), gcd >= q, failures = 0
+LAW B  subsumption at M in {210, 2310, 30030}: 120 walks, 122 crossed hubs, kill-bite invariant GREEN, failures = 0
+
+TOTAL FAILURES: 0
+VERDICT: GREEN — the general-modulus column-obstruction layer is dual-verified

@@ -1,0 +1,133 @@
+==============================================================================
+PART I: LAW TP-1 — INTERNAL CRT-PEEL CHARACTERIZATION
+  a/b (b squarefree, w(b)=k>=2) is a sum of DISTINCT semiprime reciprocals
+  over INTERNAL pairs (p,q) of P(b)  <=>  a is a subset sum of the
+  complement board C(b) = { b/(pq) : p<q in P(b) } = the e_{k-2} board.
+  [Boss Theorems A/C/D' + W-complement involution  ⊗  Takenouchi 1921]
+==============================================================================
+squarefree composite b<2000 swept: 911 (by omega: [(2, 563), (3, 302), (4, 46)])
+TP-1 internal representations dual-verified: 5360
+a=1 internal-BLIND for ALL k>=3 composites: 348 confirmed (min complement = product of k-2 smallest primes >= 2); base k=2: 563 (1/(pq) itself)
+internal reduced-F2 coverage: 1873/579118 = 0.32% of coprime numerators a<b
+a=2 killed internally: 194 b's; a=3 killed internally: 143 b's
+D' fresh-q a=1 kills (k>=3 composites): 173; examples:
+  1/30 = 1/62 + 1/93 + 1/155   [D' T=[2, 3, 5] q=31]
+  1/42 = 1/82 + 1/123 + 1/287   [D' T=[2, 3, 7] q=41]
+  1/66 = 1/122 + 1/183 + 1/671   [D' T=[2, 3, 11] q=61]
+  1/70 = 1/118 + 1/295 + 1/413   [D' T=[2, 5, 7] q=59]
+  1/78 = 1/142 + 1/213 + 1/923   [D' T=[2, 3, 13] q=71]
+  1/105 = 1/213 + 1/355 + 1/497   [D' T=[3, 5, 7] q=71]
+composite 1/b OPEN after internal-union-D' (b<2000, k>=3): 175
+  member list: [102, 110, 138, 170, 186, 190, 195, 210, 230, 258, 266, 290, 322, 330, 354, 374, 402, 406, 410, 426, 429, 435, 438, 462, 470, 506, 530, 534, 546, 590, 598, 606, 610, 615, 627, 638, 646, 654, 658, 682, 705, 710, 741, 759, 777, 782, 826, 830, 890, 897, 902, 903, 910, 935, 942, 946, 962, 966, 970, 986]
+
+==============================================================================
+PART II: LAW TP-2 — CRT RESIDUE-CLASS TOWER ON THE W MASTERS
+  DERIVATION (same breath): D = uv-u-v; uv = u+v (mod D), hence
+    D | t(u+v)+uv  <=>  D | (t+1)(u+v)  <=>  Dg | t+1,
+  Dg = D/gcd(D,u+v): the W.alpha kill-classes are CRT residue classes
+  t = -1 (mod Dg) — the alien mod-class tower; only pairs with
+  Dg | t+1 can certify, so the kill surface is DIVISOR-INDEXED and
+  finite per target.
+  [Boss W.alpha/W.beta  ⊗  Bleicher 1976 / Mordell-Sierpinski CRT]
+==============================================================================
+pair table built: 223446 pairs (u,v<5000); pairs with Dg<=2001: 782 (the only alpha-eligible)
+windows scanned (full-C k=4, primes<300): 557845
+TP-2 KILLS among the 44 open residual primes: 31
+  1/401  NEW KILL [TP-2a: window{401,2,3,2011} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/401 = 1/802 + 1/1203 + 1/4022 + 1/6033 + 1/806411
+  1/401  NEW KILL [TP-2b: window{401,5,83,3967} drop(401,5)]
+    1/401 = 1/415 + 1/19835 + 1/33283 + 1/329261 + 1/1590767
+  1/421  NEW KILL [TP-2a: window{421,2,3,2111} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/421 = 1/842 + 1/1263 + 1/4222 + 1/6333 + 1/888731
+  1/487  NEW KILL [TP-2a: window{487,2,3,2441} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/487 = 1/974 + 1/1461 + 1/4882 + 1/7323 + 1/1188767
+  1/547  NEW KILL [TP-2a: window{547,2,3,2741} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/547 = 1/1094 + 1/1641 + 1/5482 + 1/8223 + 1/1499327
+  1/653  NEW KILL [TP-2a: window{653,2,3,3271} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/653 = 1/1306 + 1/1959 + 1/6542 + 1/9813 + 1/2135963
+  1/661  (doubter cross-kill) [TP-2b: window{661,3,223,30011} drop(661,3)]
+    1/661 = 1/669 + 1/90033 + 1/147403 + 1/6692453 + 1/19837271
+  1/673  NEW KILL [TP-2a: window{673,2,3,3371} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/673 = 1/1346 + 1/2019 + 1/6742 + 1/10113 + 1/2268683
+  1/701  NEW KILL [TP-2a: window{701,2,3,3511} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/701 = 1/1402 + 1/2103 + 1/7022 + 1/10533 + 1/2461211
+  1/701  NEW KILL [TP-2b: window{701,3,263,2203} drop(701,3)]
+    1/701 = 1/789 + 1/6609 + 1/184363 + 1/579389 + 1/1544303
+  1/733  NEW KILL [TP-2a: window{733,2,3,3671} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/733 = 1/1466 + 1/2199 + 1/7342 + 1/11013 + 1/2690843
+  1/739  NEW KILL [TP-2a: window{739,2,3,3701} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/739 = 1/1478 + 1/2217 + 1/7402 + 1/11103 + 1/2735039
+  1/797  (doubter cross-kill) [TP-2b: window{797,19,43,50231} drop(797,19)]
+    1/797 = 1/817 + 1/34271 + 1/954389 + 1/2159933 + 1/40034107
+  1/877  NEW KILL [TP-2a: window{877,2,3,4391} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/877 = 1/1754 + 1/2631 + 1/8782 + 1/13173 + 1/3850907
+  1/937  NEW KILL [TP-2a: window{937,2,3,4691} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/937 = 1/1874 + 1/2811 + 1/9382 + 1/14073 + 1/4395467
+  1/947  NEW KILL [TP-2a: window{947,2,5,2213} drop(2,5) Dg=3 t≡-1 mod Dg]
+    1/947 = 1/1894 + 1/4426 + 1/4735 + 1/11065 + 1/2095711
+  1/947  NEW KILL [TP-2b: window{947,5,191,62189} drop(947,5)]
+    1/947 = 1/955 + 1/180877 + 1/310945 + 1/11878099 + 1/58892983
+  1/1087  NEW KILL [TP-2a: window{1087,2,3,5441} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1087 = 1/2174 + 1/3261 + 1/10882 + 1/16323 + 1/5914367
+  1/1087  NEW KILL [TP-2b: window{1087,2,683,2693} drop(1087,2)]
+    1/1087 = 1/1366 + 1/5386 + 1/742421 + 1/1839319 + 1/2927291
+  1/1093  NEW KILL [TP-2a: window{1093,2,3,5471} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1093 = 1/2186 + 1/3279 + 1/10942 + 1/16413 + 1/5979803
+  1/1201  NEW KILL [TP-2a: window{1201,2,3,6011} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1201 = 1/2402 + 1/3603 + 1/12022 + 1/18033 + 1/7219211
+  1/1373  NEW KILL [TP-2a: window{1373,2,3,6871} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1373 = 1/2746 + 1/4119 + 1/13742 + 1/20613 + 1/9433883
+  1/1423  NEW KILL [TP-2a: window{1423,2,3,7121} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1423 = 1/2846 + 1/4269 + 1/14242 + 1/21363 + 1/10133183
+  1/1423  NEW KILL [TP-2b: window{1423,17,89,2087} drop(1423,17)]
+    1/1423 = 1/1513 + 1/35479 + 1/126647 + 1/185743 + 1/2969801
+  1/1453  (doubter cross-kill) [TP-2b: window{1453,17,89,3617} drop(1453,17)]
+    1/1453 = 1/1513 + 1/61489 + 1/129317 + 1/321913 + 1/5255501
+  1/1459  NEW KILL [TP-2b: window{1459,83,4297,19} drop(1459,83)]
+    1/1459 = 1/1577 + 1/27721 + 1/81643 + 1/356651 + 1/6269323
+  1/1523  NEW KILL [TP-2a: window{1523,2,3,7621} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1523 = 1/3046 + 1/4569 + 1/15242 + 1/22863 + 1/11606783
+  1/1523  NEW KILL [TP-2b: window{1523,2,797,17659} drop(1523,2)]
+    1/1523 = 1/1594 + 1/35318 + 1/1213831 + 1/14074223 + 1/26894657
+  1/1567  NEW KILL [TP-2a: window{1567,2,3,7841} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1567 = 1/3134 + 1/4701 + 1/15682 + 1/23523 + 1/12286847
+  1/1613  NEW KILL [TP-2a: window{1613,2,5,3767} drop(2,5) Dg=3 t≡-1 mod Dg]
+    1/1613 = 1/3226 + 1/7534 + 1/8065 + 1/18835 + 1/6076171
+  1/1613  NEW KILL [TP-2b: window{1613,7,257,2389} drop(1613,7)]
+    1/1613 = 1/1799 + 1/16723 + 1/414541 + 1/613973 + 1/3853457
+  1/1621  NEW KILL [TP-2a: window{1621,2,3,8111} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1621 = 1/3242 + 1/4863 + 1/16222 + 1/24333 + 1/13147931
+  1/1657  NEW KILL [TP-2a: window{1657,2,3,8291} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1657 = 1/3314 + 1/4971 + 1/16582 + 1/24873 + 1/13738187
+  1/1699  NEW KILL [TP-2a: window{1699,2,3,8501} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1699 = 1/3398 + 1/5097 + 1/17002 + 1/25503 + 1/14443199
+  1/1699  NEW KILL [TP-2b: window{1699,3,569,194707} drop(1699,3)]
+    1/1699 = 1/1707 + 1/584121 + 1/966731 + 1/110788283 + 1/330807193
+  1/1801  NEW KILL [TP-2a: window{1801,2,3,9011} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1801 = 1/3602 + 1/5403 + 1/18022 + 1/27033 + 1/16228811
+  1/1801  NEW KILL [TP-2b: window{1801,3,643,9323} drop(1801,3)]
+    1/1801 = 1/1929 + 1/27969 + 1/1158043 + 1/5994689 + 1/16790723
+  1/1873  NEW KILL [TP-2a: window{1873,2,3,9371} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1873 = 1/3746 + 1/5619 + 1/18742 + 1/28113 + 1/17551883
+  1/1873  NEW KILL [TP-2b: window{1873,2,1087,6829} drop(1873,2)]
+    1/1873 = 1/2174 + 1/13658 + 1/2035951 + 1/7423123 + 1/12790717
+  1/1901  NEW KILL [TP-2a: window{1901,2,3,9511} drop(2,3) Dg=1 t≡-1 mod Dg]
+    1/1901 = 1/3802 + 1/5703 + 1/19022 + 1/28533 + 1/18080411
+  1/1901  NEW KILL [TP-2b: window{1901,3,643,49199} drop(1901,3)]
+    1/1901 = 1/1929 + 1/147597 + 1/1222343 + 1/31634957 + 1/93527299
+  1/1999  (doubter cross-kill) [TP-2b: window{1999,2,1061,17579} drop(1999,2)]
+    1/1999 = 1/2122 + 1/35158 + 1/2120939 + 1/18651319 + 1/35140421
+still-open after TP-2 (44 minus doubter's 4): 13
+  member list: [2, 397, 457, 773, 787, 1213, 1327, 1447, 1663, 1741, 1753, 1777, 1933]
+
+==============================================================================
+PART III: SUMMARY (elapsed 4.4s)
+  TP-1: 5360 internal CRT-peel representations dual-verified;
+        a=1 internal-blind law confirmed on all 348 k>=3
+        composites; internal∪D' leaves 175 open composite 1/b.
+  TP-2: 31/44 of the residual-44 killed by the
+        residue-class tower (27 new);
+        remaining prime cell: 13 members.
+  All witnesses: Fraction-exact + integer-certificate + distinctness +
+  trial-division semiprime audit. GREEN.
+==============================================================================

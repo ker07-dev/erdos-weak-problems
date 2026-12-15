@@ -1,0 +1,45 @@
+=== T1: full-net dual-method at n = 252965 (k = 5) ===
+  [PASS] T1 dual-method agreement (A == B), all primes 
+  [PASS] T1 zero negative slacks neg=0
+  [PASS] T1 tight counts tight_all=13445, tight<=n+5=13445/22278 = 60.4% (family: 59.6/60.2/60.0)
+  [PASS] T1 eleven tight window primes [2, 3, 29, 41, 43, 53, 61, 103, 307, 317, 617]
+  [PASS] T1 Delta_2 = Delta_3 = 0 (Kummer boundary) 
+  [T1 runtime 0.1s]
+=== T2: the big-int quotient certificate ===
+  [PASS] T2 exact divisibility (505930)! = (252970)!^2 * Q5 
+  [PASS] T2 Q5 has 152244 digits digits=152244, bits=505741
+  [PASS] T2 kernel literal byte-exact vs computed Q5 literal digits=152244
+  leading digits: 1333352676403619145767104922556615569254...
+  trailing digits: ...5960328338232045958125662312925701326625
+  [T2 runtime 5.2s]
+=== T3a: k=5 census over the deployed k=4 census bank (n <= 10^7) ===
+  [PASS] T3a k=4 bank loaded bank=998, n_done=10000000
+  [PASS] T3a every k=5 bank member dual-certified (method B) 
+  [PASS] T3a 252965 is the bank's smallest k=5 member 
+  k=5 witnesses <= 10^7 (60): [252965, 347849, 681546, 844964, 1371365, 1532387, 1576680, 1742144, 2144465, 2615493, 2630048, 2975132, 3354010, 3386976, 3457610, 3648835, 3648836, 3724872, 3776055, 3784382, 3953074, 3953075, 4085739, 4112341, 4153175, 4957669, 5272529, 5380716, 5484113, 5665642, 6090028, 6188700, 6212750, 6274052, 6609783, 7138093, 7141713, 7141714, 7193965, 7625143, 7627720, 7791038, 7797502, 7979084, 8015886, 8046827, 8305980, 8330681, 8372248, 8465524, 8574444, 8924849, 9154564, 9162673, 9262053, 9493622, 9557962, 9557963, 9596499, 9785966]
+  [T3a runtime 0.1s]
+=== T3b: independent funnel census over ALL n <= 5*10^5 (minimality) ===
+  [PASS] T3b funnel leaves 174 survivors below 5*10^5 survivors=174
+  [PASS] T3b exactly two witnesses below 5*10^5 [252965, 347849]
+  [PASS] T3b minimality of 252965 (no witness below it) 
+  [PASS] T3b bank census consistent with funnel census (<= 5*10^5) 
+  [T3b runtime 2.5s]
+=== T4: master identity sweep at k=5 ===
+  [PASS] T4 c_q(n) = floor((2r-10)/q) on 3000 random (n,q) bad=0
+=== T5: the window-free law ===
+  [PASS] T5 all non-window q in [10, 10^5): c_q >= 0 bad=0
+  [PASS] T5 Monte-Carlo non-window primes at the witness 
+=== T6: digit laws (K17/K19) at the witness ===
+  [PASS] T6 Delta_2 = 2 s2(252970) - s2(505930) - 10 = 0 = full cascade 
+  [PASS] T6 Delta_3 = (2 s3(252970) - s3(505930) - 10)/2 = 0 = full cascade 
+  [PASS] T6 Delta_5 = (2 s5(252970) - s5(505930) - 10)/4 = 3 = full cascade s5: 18 / 14
+=== T7: the T-LAW transport at k=5 ===
+  L = lcm(252966..252970) = 86327008157293556060848440  (~87 bits)
+  [PASS] T7a L-core AP invariance (t=0..20, all q | L) q|L: 19 values
+  [PASS] T7b(i) D-lattice T-LAW decomposition Delta_p(N)=Delta_p(n0)+NEW_p(N) (n0=20, t=7, p<=100) 
+  [PASS] T7b(ii) L-lattice drift law (t=3,5): Delta_p(N)-Delta_p(n0) = sum above L-core 
+  [PASS] T7c cofactor law N+i = (n0+i)*(1 + tL/(n0+i)) (t=1,3,7) 
+  --- T7d: the transport FIRING hunt (both k=5 seeds, time-capped) ---
+  [PASS] T7d hunt completed without crash tried 240 t-values on 2 seeds, hits = 0 (rate 0.00% vs raw class density 0.00040%)
+
+===== BATTERY727K5_ALL_GREEN =====

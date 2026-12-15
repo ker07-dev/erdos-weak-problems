@@ -1,0 +1,102 @@
+==============================================================================
+B-10 DOUBTER INDEPENDENT AUDIT — ERDOS #306 — S110 W-DROP WINDOW LAW
+==============================================================================
+
+=== PART A: THEOREM W identity — exact random-prime Fraction checks ===
+PART A: identity sum(5 kept pairs) == A/N exact on 3000/3000 random prime quadruples (algebra: [p1p2 + (p1+p2)(p3+p4)]/(p1p2p3p4); theorem content = A | N only)
+
+=== PART B: 1/337 frontier breach — exact verification ===
+1/337 = 1/377+1/4381+1/17173+1/38309+1/445177 exact: True
+independent (p1,p2,p3,p4)=(29,337,13,1321) full verify: True, dens=[377, 4381, 17173, 38309, 445177]
+cert 337*498017 == 167831729: True; A==498017: True; N==167831729: True
+all four parameters prime: [True, True, True, True]
+
+=== PART C: claimed Lean instances t in {13,37,61,73,97,2,337} — own search (B=500) ===
+1/13: WITNESS (p1,p2,p3,p4)=(2,3,13,71) cert-verified, max den 923: 1/26 + 1/39 + 1/142 + 1/213 + 1/923
+1/37: WITNESS (p1,p2,p3,p4)=(2,3,37,191) cert-verified, max den 7067: 1/74 + 1/111 + 1/382 + 1/573 + 1/7067
+1/61: WITNESS (p1,p2,p3,p4)=(2,3,61,311) cert-verified, max den 18971: 1/122 + 1/183 + 1/622 + 1/933 + 1/18971
+1/73: WITNESS (p1,p2,p3,p4)=(17,73,11,23) cert-verified, max den 1679: 1/187 + 1/253 + 1/391 + 1/803 + 1/1679
+1/97: WITNESS (p1,p2,p3,p4)=(2,3,97,491) cert-verified, max den 47627: 1/194 + 1/291 + 1/982 + 1/1473 + 1/47627
+1/2: NO witness with p1,p2,p3 <= 500, p4 <= 1e7 (own bound)
+1/337: WITNESS (p1,p2,p3,p4)=(29,337,13,1321) cert-verified, max den 445177: 1/377 + 1/4381 + 1/17173 + 1/38309 + 1/445177
+
+F2-banked cross-checks (lane-306-F2 battery receipts):
+1/13: F2 witness verify=True, claimed dens sum exact: True
+1/73: F2 witness verify=True, claimed dens sum exact: True
+
+=== PART D: spot-kill of first 30 of 164 residual primes (own search, exact verify) ===
+NO-KILL 1/2 (bound: p1,p2,p3<=500)
+KILL 1/13: (p1,p2,p3,p4)=(2,3,13,71) max den 923
+KILL 1/37: (p1,p2,p3,p4)=(2,3,37,191) max den 7067
+KILL 1/53: (p1,p2,p3,p4)=(2,3,53,271) max den 14363
+KILL 1/61: (p1,p2,p3,p4)=(2,3,61,311) max den 18971
+KILL 1/67: (p1,p2,p3,p4)=(17,67,5,1559) max den 104453
+KILL 1/73: (p1,p2,p3,p4)=(17,73,11,23) max den 1679
+KILL 1/89: (p1,p2,p3,p4)=(2,5,89,211) max den 18779
+KILL 1/97: (p1,p2,p3,p4)=(2,3,97,491) max den 47627
+KILL 1/109: (p1,p2,p3,p4)=(2,7,109,199) max den 21691
+KILL 1/113: (p1,p2,p3,p4)=(2,3,113,571) max den 64523
+KILL 1/127: (p1,p2,p3,p4)=(2,3,127,641) max den 81407
+KILL 1/151: (p1,p2,p3,p4)=(2,3,151,761) max den 114911
+KILL 1/157: (p1,p2,p3,p4)=(3,41,89,157) max den 13973
+KILL 1/173: (p1,p2,p3,p4)=(2,31,173,199) max den 34427
+KILL 1/181: (p1,p2,p3,p4)=(2,3,181,911) max den 164891
+KILL 1/193: (p1,p2,p3,p4)=(2,3,193,971) max den 187403
+KILL 1/229: (p1,p2,p3,p4)=(2,3,229,1151) max den 263579
+KILL 1/233: (p1,p2,p3,p4)=(2,3,233,1171) max den 272843
+KILL 1/241: (p1,p2,p3,p4)=(2,13,241,331) max den 79771
+KILL 1/257: (p1,p2,p3,p4)=(2,3,257,1291) max den 331787
+KILL 1/277: (p1,p2,p3,p4)=(3,71,149,277) max den 41273
+KILL 1/283: (p1,p2,p3,p4)=(5,19,97,283) max den 27451
+KILL 1/293: (p1,p2,p3,p4)=(2,3,293,1471) max den 431003
+KILL 1/307: (p1,p2,p3,p4)=(2,13,307,421) max den 129247
+KILL 1/313: (p1,p2,p3,p4)=(2,3,313,1571) max den 491723
+KILL 1/317: (p1,p2,p3,p4)=(2,5,317,743) max den 235531
+KILL 1/337: (p1,p2,p3,p4)=(29,337,13,1321) max den 445177
+KILL 1/349: (p1,p2,p3,p4)=(2,7,349,631) max den 220219
+KILL 1/353: (p1,p2,p3,p4)=(2,5,353,827) max den 291931
+PART D: own W-search kills 29/30 of the residual primes tested
+
+=== PART E: 35-prime honest frontier — own bounded search (p1,p2,p3 <= 500) ===
+FRONTIER KILL 1/337: (p1,p2,p3,p4)=(29,337,13,1321) max den 445177
+FRONTIER no-kill 1/397 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/457 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/577 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/613 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/661 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/761 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/773 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/787 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/797 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/907 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/941 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/977 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/997 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1013 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1021 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1153 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1181 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1193 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1213 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1237 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1321 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1327 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1361 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1447 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1453 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1459 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1663 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1669 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1741 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1753 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1777 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1933 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1993 (bound p1,p2,p3<=500)
+FRONTIER no-kill 1/1999 (bound p1,p2,p3<=500)
+PART E: own bounded W-search kills 1/35 of the honest frontier
+
+=== SUMMARY ===
+THEOREM W algebra: exact identity (3000/3000) — content is A|N integrality only
+1/337 breach: decomposition exact=True, parametrization+cert exact=True
+instance kills by own search: see PART C lines
+spot-kill: 29/30 residual primes; frontier: 1/35 (bound p1,p2,p3<=500, p4<=1e7)

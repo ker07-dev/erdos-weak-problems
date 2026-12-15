@@ -1,0 +1,12 @@
+EXT-1. FRESH LADDER-SCALE MODULUS KILLS (flood fill):
+   M'=    2 C= 5 L=   60 side=20: components=     24 in-region targets=   26 witnesses=12  [LIVE (control witness present)] (control)
+   M'= 2520 C= 9 L= 2520 side=22: components= 179490 in-region targets=   62 witnesses=0  [KILLED (0 witnesses)] (FRESH ladder scale)
+   M'= 5040 C= 9 L= 2520 side=20: components= 708728 in-region targets=   52 witnesses=0  [KILLED (0 witnesses)] (FRESH ladder scale)
+EXT-2. FRESH NON-DIVISOR CARRIER WALK TESTS (targeted all-certified):
+   M=7 C=6 carrier q=3 (q∤7 — NON-divisor): M'=M*L=   420,   421 hubs ALL certified by q, crossed hubs 1, gcd at every crossed hub >= 3 — KILL BITES
+   M=4 C=10 carrier q=5 (q∤4 — NON-divisor): M'=M*L= 10080, 10081 hubs ALL certified by q, crossed hubs 1, gcd at every crossed hub >= 5 — KILL BITES
+
+EXT-1 fresh ladder-scale kills: 2/2 at M' in {2520, 5040} (0 witnesses each), control LIVE at M'=2
+EXT-2 fresh non-divisor walks: 2/2 killed (carrier q=3 @ M=7, q=5 @ M=4)
+TOTAL FAILURES: 0
+VERDICT: GREEN (extension)

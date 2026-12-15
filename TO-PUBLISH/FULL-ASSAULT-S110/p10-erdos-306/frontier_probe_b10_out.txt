@@ -1,0 +1,37 @@
+FRONTIER KILL 1/337: (p1,p2,p3,p4)=(29, 337, 13, 1321) max den 445177
+FRONTIER no-kill 1/397 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER no-kill 1/457 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/577: (p1,p2,p3,p4)=(11, 577, 67, 307) max den 177139
+FRONTIER KILL 1/613: (p1,p2,p3,p4)=(53, 613, 13, 1789) max den 1096657
+FRONTIER KILL 1/661: (p1,p2,p3,p4)=(3, 661, 223, 30011) max den 19837271
+FRONTIER KILL 1/761: (p1,p2,p3,p4)=(31, 761, 37, 149) max den 113389
+FRONTIER no-kill 1/773 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER no-kill 1/787 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/797: (p1,p2,p3,p4)=(19, 797, 43, 50231) max den 40034107
+FRONTIER KILL 1/907: (p1,p2,p3,p4)=(41, 907, 37, 127) max den 115189
+FRONTIER KILL 1/941: (p1,p2,p3,p4)=(5, 941, 191, 20599) max den 19383659
+FRONTIER KILL 1/977: (p1,p2,p3,p4)=(5, 977, 233, 1277) max den 1247629
+FRONTIER KILL 1/997: (p1,p2,p3,p4)=(3, 251, 509, 997) max den 250247
+FRONTIER KILL 1/1013: (p1,p2,p3,p4)=(5, 1013, 311, 599) max den 606787
+FRONTIER KILL 1/1021: (p1,p2,p3,p4)=(3, 257, 521, 1021) max den 262397
+FRONTIER no-kill 1/1153 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/1181: (p1,p2,p3,p4)=(3, 1181, 563, 1327) max den 1567187
+FRONTIER KILL 1/1193: (p1,p2,p3,p4)=(11, 1193, 191, 271) max den 323303
+FRONTIER no-kill 1/1213 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER no-kill 1/1237 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/1321: (p1,p2,p3,p4)=(2, 1321, 1087, 1693) max den 2236453
+FRONTIER no-kill 1/1327 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/1361: (p1,p2,p3,p4)=(3, 1361, 457, 89633) max den 121990513
+FRONTIER no-kill 1/1447 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/1453: (p1,p2,p3,p4)=(17, 1453, 89, 3617) max den 5255501
+FRONTIER no-kill 1/1459 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER no-kill 1/1663 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/1669: (p1,p2,p3,p4)=(3, 1669, 863, 1579) max den 2635351
+FRONTIER no-kill 1/1741 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER no-kill 1/1753 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER no-kill 1/1777 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER no-kill 1/1933 (probe bound p1<=60, p2,p3<=2000, p4<=1e9)
+FRONTIER KILL 1/1993: (p1,p2,p3,p4)=(2, 1993, 1303, 4261) max den 8492173
+FRONTIER KILL 1/1999: (p1,p2,p3,p4)=(2, 1999, 1061, 17579) max den 35140421
+
+frontier probe: 20/35 killed (bound p1<=60, p2,p3<=2000, p4<=1e9)

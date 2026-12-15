@@ -1,0 +1,17 @@
+== E243 ENGINE EXTENSION: depth-6 sweep + k=5 split chain ==
+EXTENSION A: depth-6 families swept: 4096 (4*4^5 = 4096), failures: 0
+depth-6 saturating prefixes: 6; all Sylvester prefixes: True
+EXTENSION B: split-chain instance k=5 (n = P(5) = 10650056950806):
+  [PASS] split closure k=5 (A)
+  [PASS] split identity k=5 (B)
+  [PASS] increment child = sv(6)
+  [PASS] tight: edge(sv(5)) = sv(6)
+  [PASS] product child = P(6)
+  [PASS] ONE-BELOW: d2 = edge(sv(6)) - 1
+  [PASS] distance profile k=5 = {0,-1}
+  [PASS] unit witness {sv(0..5), P(5)} = 1
+EXTENSION C: canonical saturates every depth k<=8: True; telescope: True
+sv(6) = 10650056950807, sv(7) = 113423713055421844361000443 (exact)
+EXTENSION CHECKS: 32793
+EXTENSION VERDICT: GREEN — depth-6 sweep + k=5 split chain hold
+E243_ENGINE_EXTENSION_GREEN

@@ -1,0 +1,13 @@
+{
+ "verdict": "PASS",
+ "counts": {
+  "U_trials": 900,
+  "R_trials": 8562,
+  "R_max_c": 12,
+  "C_trials": 121,
+  "S_trials": 6
+ },
+ "failures": [],
+ "elapsed_s": 48.98,
+ "python": "3.12.16"
+}

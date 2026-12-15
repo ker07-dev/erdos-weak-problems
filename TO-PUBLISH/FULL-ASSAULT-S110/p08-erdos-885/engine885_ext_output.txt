@@ -1,0 +1,7 @@
+[   0.00s] EXT1: one more s1 slice — s1 = 50000, C <= 1e9, every anchor s0 < 50000
+[   2.32s]   s1=50000 s0 covered [0,50000) partial=False | anchors>=4col=3864 distinct-cols=6320 rich=27626 | K62pairs(d>=6)=44 maxP=7 | maxT=4 triples>=6=0 | maxQ=0 K64HITS=0
+[   2.32s]   EXT1 GREEN: beyond-band frontier 40000 -> 50000; NO K_{6,4}, NO 6-row triple
+[   2.32s] EXT2: gap-lattice spot-check — Delta-law oracle on the re-derived depth-6 census
+[   4.91s]   pairs>=4: 245 | Delta-law set mismatches: 0 | vacuous Delta: 0 | horizon violations (Delta <= 2*sqrt(C1)): 0 | pseudo-depth cap violations: 0
+[   4.91s]   EXT2 GREEN: the gap lattice IS the column lattice; every colliding pair past 2*sqrt(C1); the pseudo-depth cap holds — the gap IS a column
+[   4.91s] ENGINE885EXT ALL_GREEN: 2/2 extensions green, 4.9s

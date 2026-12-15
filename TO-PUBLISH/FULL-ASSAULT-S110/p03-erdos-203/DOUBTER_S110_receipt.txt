@@ -1,0 +1,42 @@
+=== [A] PALETTE/GCD-FACTOR LAW + boundary tiers (exact) ===
+N=     1: |palette|=  0  COMPLETE                   []
+         boundary N=1: G=1, palette EMPTY  [degenerate tier OK]
+N=     2: |palette|=  0  COMPLETE                   []
+         boundary N=2: G=1, palette EMPTY  [degenerate tier OK]
+N=     3: |palette|=  0  COMPLETE                   []
+N=     6: |palette|=  1  COMPLETE                   [7]
+N=    12: |palette|=  3  COMPLETE                   [5, 7, 13]
+N=    60: |palette|=  6  COMPLETE                   [5, 7, 11, 13, 31, 61]
+N=   120: |palette|=  8  COMPLETE                   [5, 7, 11, 13, 31, 41, 61, 241]
+N=   360: |palette|= 12  COMPLETE                   [5, 7, 11, 13, 19, 31, 37, 41, 61, 73, 181, 241]
+N=  2520: |palette|= 23  COMPLETE                   23 primes, max=2521
+N=  5040: |palette|= 31  COMPLETE                   31 primes, max=13441
+N= 10080: |palette|= 33  COMPLETE                   33 primes, max=20161
+
+=== [B] T16 KILL TIERS -- direct big-int budget arithmetic ===
+N=27720: M_min=  3670  TC=19414/7  KILLED=YES  kill_factor=12845/9707 (1.323272)  claimed=12845/9707 -> MATCH
+N=83160: M_min=  3670  TC=8990/3  KILLED=YES  kill_factor=1101/899 (1.224694)  claimed=1101/899 -> MATCH
+N=55440: M_min= 13510  TC=12458  KILLED=YES  kill_factor=6755/6229 (1.084444)  claimed=6755/6229 -> MATCH
+
+=== [C] COMPLETE palettes + large-prime caps, six banked kill tiers ===
+N= 27720: |palette|= 42  claimed 42  CERTIFIED-COMPLETE
+          max palette prime (large-prime cap) = 55441; beyond-1e6 primes = []
+N= 83160: |palette|= 57  claimed 57  CERTIFIED-COMPLETE
+          max palette prime (large-prime cap) = 55441; beyond-1e6 primes = []
+N= 55440: |palette|= 55  claimed 55  CERTIFIED-COMPLETE
+          max palette prime (large-prime cap) = 332641; beyond-1e6 primes = []
+N= 65520: |palette|= 56  (no S110 claim on file)  CERTIFIED-COMPLETE
+          max palette prime (large-prime cap) = 131041; beyond-1e6 primes = []
+N=110880: |palette|= 60  (no S110 claim on file)  CERTIFIED-COMPLETE
+          max palette prime (large-prime cap) = 332641; beyond-1e6 primes = []
+N=138600: |palette|= 62  (no S110 claim on file)  CERTIFIED-COMPLETE
+          max palette prime (large-prime cap) = 110251; beyond-1e6 primes = []
+
+=== [D] order-law cross-check (lcm(ord2,ord3) | N <=> p | G) ===
+N=     6: order-route [7]  ==  gcd-route [7]  -> LAW HOLDS
+N=    12: order-route [5, 7, 13]  ==  gcd-route [5, 7, 13]  -> LAW HOLDS
+N=    60: order-route [5, 7, 11, 13, 31, 61]  ==  gcd-route [5, 7, 11, 13, 31, 61]  -> LAW HOLDS
+N=  2520: order-route [5, 7, 11, 13, 19, 29, 31, 37, 41, 43, 61, 71, 73, 127, 181, 211, 241, 281, 337, 421, 631, 1009, 2521]  ==  gcd-route [5, 7, 11, 13, 19, 29, 31, 37, 41, 43, 61, 71, 73, 127, 181, 211, 241, 281, 337, 421, 631, 1009, 2521]  -> LAW HOLDS
+N= 27720: order-route [5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 61, 67, 71, 73, 89, 127, 181, 199, 211, 241, 281, 331, 337, 397, 421, 463, 617, 631, 661, 991, 1009, 1321, 2311, 2521, 2971, 3697, 4621, 7393, 9241]  ==  gcd-route [5, 7, 11, 13, 19, 23, 29, 31, 37, 41, 43, 61, 67, 71, 73, 89, 127, 181, 199, 211, 241, 281, 331, 337, 397, 421, 463, 617, 631, 661, 991, 1009, 1321, 2311, 2521, 2971, 3697, 4621, 7393, 9241]  -> LAW HOLDS
+
+ALL DOUBTER CHECKS PASSED. Core 203 seam arithmetic is exact; S110 wave artifacts remain ABSENT (see DOUBTER.md).

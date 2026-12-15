@@ -1,0 +1,43 @@
+========================================================================
+ENGINE EXT — FRESH PRIME WINDOW [20000, 30000): stack census (unswept by any S110 battery)
+========================================================================
+primes swept: 983 (banked pi(30000) - pi(20000) = 3245 - 2262 = 983)
+[GREEN] X7 prime count matches banked pi-values (sieve cross-check) npr=983
+E1 violations 0; T2 mirror violations 0; E2 pairing violations 0; dichotomy violations 0
+[GREEN] X1 E1 law clean in fresh window 
+[GREEN] X2 T2 mirror clean in fresh window 
+[GREEN] X3 E2 pairing + midpoint dichotomy clean 
+     family-event histogram F (fresh window): {0: 187, 1: 371, 2: 268, 3: 118, 4: 30, 5: 6, 6: 3}
+     max M = 11 at p = 27901 (value 20268)
+     top-M registers (M >= 4):
+       M=11 at p=27901 on value 20268
+       M=10 at p=25301 on value 1
+       M=10 at p=24781 on value 19651
+       M=9 at p=29921 on value 2112
+       M=9 at p=29873 on value 1
+       M=9 at p=29207 on value 1
+       M=9 at p=28649 on value 10351
+       M=9 at p=27647 on value 5451
+       M=9 at p=27091 on value 1
+       M=9 at p=26951 on value 18819
+       M=9 at p=26693 on value 5607
+       M=9 at p=26263 on value 5569
+     stack frontier (F >= 4):
+       p=27091: F=6 (D_n=11) A+=3 A−=1 B=1 c=0 c'=1
+       p=29207: F=6 (D_n=11) A+=2 A−=0 B=3 c=0 c'=1
+       p=29873: F=6 (D_n=12) A+=1 A−=0 B=5 c=0 c'=0
+       p=20117: F=5 (D_n=10) A+=1 A−=1 B=3 c=0 c'=0
+       p=21139: F=5 (D_n=9) A+=1 A−=1 B=2 c=0 c'=1
+       p=25301: F=5 (D_n=10) A+=3 A−=0 B=2 c=0 c'=0
+       p=26171: F=5 (D_n=9) A+=1 A−=1 B=2 c=1 c'=0
+       p=26863: F=5 (D_n=9) A+=1 A−=2 B=1 c=0 c'=1
+       p=29881: F=5 (D_n=10) A+=1 A−=2 B=2 c=0 c'=0
+       p=20123: F=4 (D_n=7) A+=1 A−=1 B=1 c=1 c'=0
+[GREEN] X6 stack frontier F >= 4 present in fresh window (the D-ladder data layer) max F in window = 6
+
+== in-window giant re-verification: p = 27901 (banked k=10 rung) ==
+       27901: A+=0 A−=0 B=1 c=0 c'=0 mult(1)=3 mult(−1)=2 M=11 T2viol=0
+[GREEN] X4 giant 27901 register reproduced (banked A±=0, B=1, c=c'=0, mult(1)=3, mult(−1)=2) 
+[GREEN] X5 giant 27901 M = 11 (banked k=10 witness) M=11
+
+ENGINE1056_EXT_FRESHWINDOW_ALL_GREEN — 7 checks, wall 3.9 s

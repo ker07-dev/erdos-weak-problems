@@ -1,0 +1,15 @@
+q=43: runs= 42 maxsteps=12
+q=45: runs= 44 maxsteps=7
+q=47: runs= 46 maxsteps=9
+q=49: runs= 48 maxsteps=8
+q=51: runs= 50 maxsteps=10
+q=53: runs= 52 maxsteps=10
+q=55: runs= 54 maxsteps=8
+q=57: runs= 56 maxsteps=8
+q=59: runs= 58 maxsteps=10
+q=61: runs= 60 maxsteps=10
+BAND STRETCH q odd 43..61: runs=510, all terminated, dual-method 510/510 identical; law checks total=16477
+  L1=2471 L2=2471 L2o=1363 L2e=1108 L3=1454 L3i=1454 L3f=197 L5=0 L7=507 L8=2471 L9=2471 L10=510
+  deepest stretch trajectory: 12 steps at 2/43
+LEDGER DEEP FUZZ: 5000 random runs (odd q<=2e6, reduced), 51440 steps, 51440 ledger step-checks (5 assertions each), all S110 laws at every step: PASS
+VERDICT: extension GREEN — band stretch + ledger deep fuzz, 0 anomalies.

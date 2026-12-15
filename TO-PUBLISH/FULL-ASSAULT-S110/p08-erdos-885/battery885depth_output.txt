@@ -1,0 +1,21 @@
+[   0.00s] battery885depth.py — S110/p08 round-2 receipts (dual-method)
+[   0.00s] D1: the walls (quarter/half/vacuous) + the mod-16 lattice, brute + quotient
+[   0.04s]   D1 GREEN: 119950 brute pairs; mod-16 quotient classes exact; walls tight at 12 extreme pairs
+[   0.04s] D2: THE DEPTH ORACLE — param vs brute vs tau/core counting
+[   0.58s]   D2 GREEN: param == brute on C <= 20000 (complete) and C <= 5000 (full-sweep); |R(C)| == tau(core)/2 on C <= 100000 (complete)
+[   0.58s] D3: the depth-6 witnesses 240 / 315 + MINIMALITY certificates
+[   0.58s]   D3 GREEN: 240 (rows 4..59, tau(60) = 12) and 315 (rows 3..157) are THE minimal depth-6 columns of their classes; every depth-6 column C >= 240
+[   0.58s] D4: minted laws — v2r(4n) = 2 + v2r n; v2r != 1 on admissible; carry; ternary words
+[   0.66s]   D4 GREEN: v2r(4n) law on 4999 n's (dual: factorization); v2r != 1 on 14997 admissible C; carry law on 12350 rows; 2020_3 = 60, 102200_3 = 315
+[   0.66s] D5: frontier coupling — max row at the extreme pair; tau = 2d or 2d+1
+[   1.00s]   D5 GREEN: max row = core-1 / (C-1)/2 exact on 74998 inhabited columns (C <= 1e5); tau(core) in {2d, 2d+1} everywhere — the depth/tau coupling certified
+[   1.00s] D6: THE DEPTH-6 FRONTIER CENSUS (column side, C <= 60000) + K_{6,2} kernel hunt
+[   3.49s]   D6 GREEN: 9028 depth-6 columns C <= 60000 (even 4835, odd 4193); min 240/315; pairwise common-row max = 5; pairs with common >= 4: 245, >= 5: 5, >= 6: 0
+[   3.87s] D7: dual-method cross-checks (sympy)
+[   5.43s]   D7 GREEN: 16 engine/sympy agreements (incl. the 11-chain top N = 6940454976)
+[   5.43s] D8: THE BEYOND-BAND STRIKE — exhaustive second-row slices at C <= 1e9, s1 in {25000, 30000, 40000}
+[   7.16s]   s1=25000  s0 covered [0,25000) partial=False | anchors>=4col=5043 distinct-cols=10435 rich=43236 | K62pairs(d>=6)=113 maxP=7 | maxT=3 triples>=6=0 | maxQ=0 K64HITS=0
+[   8.97s]   s1=30000  s0 covered [0,30000) partial=False | anchors>=4col=4722 distinct-cols=8859 rich=39860 | K62pairs(d>=6)=284 maxP=8 | maxT=3 triples>=6=0 | maxQ=0 K64HITS=0
+[  11.00s]   s1=40000  s0 covered [0,40000) partial=False | anchors>=4col=4443 distinct-cols=7660 rich=33545 | K62pairs(d>=6)=56 maxP=7 | maxT=2 triples>=6=0 | maxQ=0 K64HITS=0
+[  11.00s]   D8 GREEN: the banked 20000-edge pushed to 40000 — no K_{6,4}, no 6-row triple; kill-point persists at double the previous beyond-band frontier
+[  11.00s] BATTERY885DEPTH ALL_GREEN: 8/8 tests green, 11.0s

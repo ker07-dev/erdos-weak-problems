@@ -1,0 +1,43 @@
+=== RECEIPT: kernel file ===
+464 Erdos374_D3_Families.lean
+921de0231a52aa56e39a98322adcab94147738e784e787aa485af890ed5c44f7  Erdos374_D3_Families.lean
+--- sorry/axiom scan (must be empty) ---
+113:No `sorry`. No custom axioms.
+447:#print axioms tail_law
+448:#print axioms tail_law2
+449:#print axioms d3_family_2ssq
+450:#print axioms d3_family_6ssq
+451:#print axioms d3_family_5ssq
+452:#print axioms d3_family_30ssq
+453:#print axioms d3_family_35ssq
+454:#print axioms d3_family_70ssq
+455:#print axioms d3_family_7ssq
+456:#print axioms d4_family_3ssq
+457:#print axioms d4_family_15ssq
+458:#print axioms d3_growth_floor
+459:#print axioms d4_growth_floor
+460:#print axioms erdos374_d3_arsenal_bridge
+461:#print axioms erdos374_d3_families_main
+462:#print axioms erdos374_d3_complete
+--- theorem census ---
+21
+--- repo copy synced ---
+921de0231a52aa56e39a98322adcab94147738e784e787aa485af890ed5c44f7  /home/z/my-project/erdos-weak-problems/problem374-factorial-square/Erdos374_D3_Families.lean
+--- B-17 doubter pass (post-repair re-audit) ---
+battery374_families.py re-run: 21/21 PASS, exit 0, output byte-identical to
+battery374_families_output.txt (19 ms).
+doubter374_engine.py (independent engine, zero shared code): ALL_GREEN —
+D3 census == kernel 38-table and D4 census == kernel 96-table (exact set
+equality, <= 250); D2 == squares exactly <= 1000; all 69 seven-channel D3
+family members <= 1000 have F = 3 EXACTLY (big-int certificates); 3s2
+exactness exception = 243 = 3*9^2 only (F = 3), 15s2 none; floors
+|D3∩[1,n]| >= floor(sqrt(n/2))-1 and |D4∩[1,n]| >= floor(sqrt(n/3))-1 hold
+for ALL n <= 1000; |D3∩[1,1000]| = 84, |D4∩[1,1000]| = 427.
+Repair applied (docstring/informal layer only, theorem statements untouched):
+Theorem K's D4-floor "likewise via 3s2" derivation was FALSE at s = 9
+(243 ∈ D3, ∉ D4) — ATTACKER.md Theorem K + honest scope corrected, Lean
+d4_growth_floor docstring re-labeled witness-side; pre-repair sha was
+7b088997b1e4c60331702832aec8252cb83f0b28bd7936228a1c1a25cad55c01.
+=== RECEIPT: battery ===
+ERDOS374_D3_FAMILIES_BATTERY_GREEN
+BATTERY_WALLTIME=0.01s

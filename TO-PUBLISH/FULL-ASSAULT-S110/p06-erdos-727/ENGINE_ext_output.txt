@@ -1,0 +1,13 @@
+=== C1: METHOD C exact-quotient valuation sweep at n = 252965 ===
+  Q5: 152244 digits, 505741 bits; primes = 41989
+  [PASS] C1 v_p(Q5) == cascade delta for ALL 41989 primes (method C) bad=0
+  [PASS] C1 v_p(Q5) >= 0 everywhere (Q5 is an integer: no negative valuations) 
+  [PASS] C1 v_p(Q5) == Legendre floor-sum delta for ALL primes (C == A == B) 
+  [PASS] C1 tight set sizes: |v_p=0| == 13445, |v_p>0| == 28544 
+  [PASS] C1 witness window-prime valuations from the integer itself {2: 0, 3: 0, 5: 3, 7: 1, 11: 1, 13: 2, 19: 2, 29: 0, 37: 1, 41: 0, 43: 0, 53: 0, 61: 0, 103: 0, 307: 0, 317: 0, 617: 0}
+=== C2: METHOD C at the second witness 347849 (window primes) ===
+  [PASS] C2 v_p(Q2) == cascade == floor-sum >= 0 at all window primes of 347849 {2: 2, 3: 0, 5: 1, 7: 1, 11: 1, 13: 0, 17: 1, 19: 2, 23: 1, 31: 1, 83: 0, 127: 0, 199: 0, 229: 0, 773: 0, 787: 0}
+=== C3: census-bank spread spot-check (7 of the 60, triple method) ===
+  [PASS] C3 spread sample (indices 0,10,20,30,40,50,59) triple-method certified n = [252965, 2630048, 3953074, 6090028, 7627720, 8574444, 9785966]
+
+===== ENGINE_EXT_ALL_GREEN =====

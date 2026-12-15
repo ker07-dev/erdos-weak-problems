@@ -1,0 +1,95 @@
+== S110 #939 square-w filter — DOUBTER independent battery (B-01) ==
+window n = 1..120 per lane (n=1 INCLUDED — the generator row class the S109 window excluded)
+digit cap 30000
+
+---------- lane D = 243, generator P = (54, 324) on Y^2 = X^3 -972X ----------
+  P on E over Q: True
+  #E(F_p) brute-force: [20, 26, 20, 24, 26, 32, 40, 34]
+  ord of P mod p:     [10, 26, 10, 12, 13, 32, 20, 34]
+  G1 = gcd(#E(F_p)) = 2   [S109 G-line]
+  G2 = gcd(ord_p(P)) = 1   [CORRECTED G-line — sharper torsion bound]
+  divisors <= 12 checked: [1, 2]
+  VERDICT (A): mP != O for every such divisor — P NON-TORSION over Q: True
+    n=1: (x,z,w)=(3,1,18) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=2: (x,z,w)=(-3,2,63) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=3: (x,z,w)=(-11,1,122) gcd(z,w)=1 gcd(x,w)=1 collar-ok=True w-square=False
+  rows accepted (exact x^4+243z^4=w^2), n walked 1..120: 120
+  square-w c-seam hits (w a perfect square): 0
+  max w digits: 3135
+  VERDICT (B): finite window n=1..120 — EVIDENCE, labeled; NOT a proof of absence at infinity
+
+---------- lane D = 729, generator P = (162, 1944) on Y^2 = X^3 -2916X ----------
+  P on E over Q: True
+  #E(F_p) brute-force: [20, 20, 20, 24, 40, 32, 36, 52]
+  ord of P mod p:     [10, 10, 10, 6, 20, 16, 6, 26]
+  G1 = gcd(#E(F_p)) = 4   [S109 G-line]
+  G2 = gcd(ord_p(P)) = 2   [CORRECTED G-line — sharper torsion bound]
+  divisors <= 12 checked: [1, 2, 4]
+  VERDICT (A): mP != O for every such divisor — P NON-TORSION over Q: True
+    n=1: (x,z,w)=(6,1,45) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=2: (x,z,w)=(21,20,10809) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=3: (x,z,w)=(-1702,517,7776485) gcd(z,w)=1 gcd(x,w)=1 collar-ok=True w-square=False
+  rows accepted (exact x^4+729z^4=w^2), n walked 1..120: 120
+  square-w c-seam hits (w a perfect square): 0
+  max w digits: 11115
+  VERDICT (B): finite window n=1..120 — EVIDENCE, labeled; NOT a proof of absence at infinity
+
+---------- lane D = 3125, generator P = (125, 625) on Y^2 = X^3 -12500X ----------
+  P on E over Q: True
+  #E(F_p) brute-force: [10, 26, 20, 24, 40, 32, 26, 52]
+  ord of P mod p:     [10, 26, 5, 24, 10, 16, 26, 13]
+  G1 = gcd(#E(F_p)) = 2   [S109 G-line]
+  G2 = gcd(ord_p(P)) = 1   [CORRECTED G-line — sharper torsion bound]
+  divisors <= 12 checked: [1, 2]
+  VERDICT (A): mP != O for every such divisor — P NON-TORSION over Q: True
+    n=1: (x,z,w)=(5,2,225) gcd(z,w)=1 gcd(x,w)=5 collar-ok=True w-square=True
+    n=2: (x,z,w)=(-395,36,172025) gcd(z,w)=1 gcd(x,w)=5 collar-ok=True w-square=False
+    n=3: (x,z,w)=(98395,11834,12450744225) gcd(z,w)=1 gcd(x,w)=5 collar-ok=True w-square=False
+  rows accepted (exact x^4+3125z^4=w^2), n walked 1..120: 120
+  square-w c-seam hits (w a perfect square): 1
+  max w digits: 14034
+    HIT n=1: x=5 z=2 w=225
+      a=x^4=625  b=3125z^4=50000  c=w^2=50625
+      a+b=c EXACT: True | 4-powerful: a=True b=True c=True
+      collar: gcd(z,w)=1 gcd(x,w)=5 | pairwise-coprime(a,b): False
+  VERDICT (B): finite window n=1..120 — EVIDENCE, labeled; NOT a proof of absence at infinity
+
+---------- lane D = 3888, generator P = (144, 864) on Y^2 = X^3 -15552X ----------
+  P on E over Q: True
+  #E(F_p) brute-force: [20, 26, 20, 24, 26, 32, 40, 34]
+  ord of P mod p:     [5, 13, 5, 6, 13, 16, 10, 17]
+  G1 = gcd(#E(F_p)) = 2   [S109 G-line]
+  G2 = gcd(ord_p(P)) = 1   [CORRECTED G-line — sharper torsion bound]
+  divisors <= 12 checked: [1, 2]
+  VERDICT (A): mP != O for every such divisor — P NON-TORSION over Q: True
+    n=1: (x,z,w)=(3,1,63) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=2: (x,z,w)=(-141,14,23337) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=3: (x,z,w)=(7199,671,58941127) gcd(z,w)=1 gcd(x,w)=1 collar-ok=True w-square=False
+  rows accepted (exact x^4+3888z^4=w^2), n walked 1..120: 120
+  square-w c-seam hits (w a perfect square): 0
+  max w digits: 12538
+  VERDICT (B): finite window n=1..120 — EVIDENCE, labeled; NOT a proof of absence at infinity
+
+---------- lane D = 23328, generator P = (324, 1944) on Y^2 = X^3 -93312X ----------
+  P on E over Q: True
+  #E(F_p) brute-force: [10, 16, 20, 24, 34, 32, 50, 32]
+  ord of P mod p:     [5, 4, 5, 3, 17, 16, 25, 4]
+  G1 = gcd(#E(F_p)) = 2   [S109 G-line]
+  G2 = gcd(ord_p(P)) = 1   [CORRECTED G-line — sharper torsion bound]
+  divisors <= 12 checked: [1, 2]
+  VERDICT (A): mP != O for every such divisor — P NON-TORSION over Q: True
+    n=1: (x,z,w)=(3,1,153) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=2: (x,z,w)=(-861,34,762057) gcd(z,w)=1 gcd(x,w)=3 collar-ok=True w-square=False
+    n=3: (x,z,w)=(250559,27071,128334245777) gcd(z,w)=1 gcd(x,w)=1 collar-ok=True w-square=False
+  rows accepted (exact x^4+23328z^4=w^2), n walked 1..120: 120
+  square-w c-seam hits (w a perfect square): 0
+  max w digits: 17880
+  VERDICT (B): finite window n=1..120 — EVIDENCE, labeled; NOT a proof of absence at infinity
+
+== SUMMARY ==
+  G1_line (gcd #E(F_p))  = [2, 4, 2, 2, 2]
+  G2_line (gcd ord_p(P)) = [1, 2, 1, 1, 1]   <- the corrected G-line
+  total c-seam hits over all lanes: 1
+  INHABITANT (lane 3125, n=1): 5^4 + 3125*2^4 = 15^4 — a,b,c all 4-powerful;
+  NOT pairwise coprime (5 | D and 5 | x — exactly the collar-law obstruction).
+[elapsed 4.2s] DONE S110 B-01 battery

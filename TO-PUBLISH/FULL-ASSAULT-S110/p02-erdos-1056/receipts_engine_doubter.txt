@@ -1,0 +1,56 @@
+== B-02 DOUBTER battery: independent event-class verification ==
+scope: ALL primes < 5000 (p >= 5 band) + named witnesses [11, 17, 23, 71, 109, 599, 673, 3011, 27901, 52163, 2374649]
+giants primality: 11:PRIME, 17:PRIME, 23:PRIME, 71:PRIME, 109:PRIME, 599:PRIME, 673:PRIME, 3011:PRIME, 27901:PRIME, 52163:PRIME, 2374649:PRIME
+
+== sweep verification core (670 primes: all p >= 5 below 5000 + giants) ==
+CHK-1  0-band law mult(1)=3+2A+ +B+ +B- +c : mismatches 0 (must be 0)
+CHK-2  law mult(-1)=1+2A- +B+ +B- +c'       : mismatches 0 (must be 0)
+CHK-3  CLAIMED mult(1)=2+c+2A+ +B  (1-band) : mismatches 0 (must be 0)
+CHK-4  CLAIMED mult(-1)=1+c'+2A- +B         : mismatches 0 (must be 0)
+CHK-5  Wilson pairing identity (all j)      : violations 0 (must be 0)
+CHK-6  mirror lookups of classified events   : violations 0 (must be 0)
+CHK-7  class projection vs direct extras    : +1 0, -1 0 (must be 0)
+forced floor / midpoint dichotomy / band    : 0 / 0 / 0 (must be 0)
+
+== boundary: the minimal band p = 5 ==
+p=5: val table j! mod 5 = [1, 1, 2, 1, 4]; forced {0,1,3} distinct: True; midpoint m=2, 2! = 2 (sqrt(-1), neither +-1): c=c'=0: True
+p=5: mult(1) 0-band = 3 (=3), 1-band = 2 (=2), mult(-1) = 1 (=1)
+p=5: all four laws hold: True
+p=3 excluded: forced triple collapses (p-2 = 1), floor 3 fails at p=3 — the p >= 5 band is exact
+
+== the register duality read-outs, adjudicated on ground truth ==
+p=17: classes A+=1 A-=0 B+=0 B-=0 c=0 c'=0 | mult(1): 0-band 5, 1-band 4; mult(-1) 1 | max residue visit (1-band) 4
+p=23: classes A+=0 A-=0 B+=2 B-=0 c=1 c'=0 | mult(1): 0-band 6, 1-band 5; mult(-1) 3 | max residue visit (1-band) 5
+p=71: classes A+=0 A-=3 B+=0 B-=0 c=1 c'=0 | mult(1): 0-band 4, 1-band 3; mult(-1) 7 | max residue visit (1-band) 7
+p=3011: classes A+=4 A-=0 B+=0 B-=0 c=0 c'=1 | mult(1): 0-band 11, 1-band 10; mult(-1) 2 | max residue visit (1-band) 10
+p=52163: classes A+=4 A-=0 B+=1 B-=0 c=1 c'=0 | mult(1): 0-band 13, 1-band 12; mult(-1) 2 | max residue visit (1-band) 12
+p=2374649: classes A+=0 A-=5 B+=1 B-=2 c=0 c'=0 | mult(1): 0-band 6, 1-band 5; mult(-1) 14 | max residue visit (1-band) 14
+read-out p=17: claimed 'A+ + spine' -> CONFIRMED (ground truth A+=1 A-=0 B=0 c=0 c'=0 mult(1)1b=4 mult(-1)=1)
+read-out p=23: claimed 'c + 2B' -> CONFIRMED (ground truth A+=0 A-=0 B=2 c=1 c'=0 mult(1)1b=5 mult(-1)=3)
+read-out p=71: claimed '3A-' -> CONFIRMED (ground truth A+=0 A-=3 B=0 c=1 c'=0 mult(1)1b=3 mult(-1)=7)
+read-out p=3011: claimed '4A+' -> CONFIRMED (ground truth A+=4 A-=0 B=0 c=0 c'=1 mult(1)1b=10 mult(-1)=2)
+read-out p=52163: claimed '4A+ + B + c' -> CONFIRMED (ground truth A+=4 A-=0 B=1 c=1 c'=0 mult(1)1b=12 mult(-1)=2)
+read-out p=2374649: claimed '5A- + 3B' -> CONFIRMED (ground truth A+=0 A-=5 B=3 c=0 c'=0 mult(1)1b=5 mult(-1)=14)
+
+== k-witness table cross-check (smallest-witness table, THE_LIST S030) ==
+p=11: banked max-visit count 3, observed 3 -> OK
+p=17: banked max-visit count 4, observed 4 -> OK
+p=23: banked max-visit count 5, observed 5 -> OK
+p=109: banked max-visit count 6, observed 6 -> OK
+p=71: banked max-visit count 7, observed 7 -> OK
+p=673: banked max-visit count 8, observed 8 -> OK
+p=599: banked max-visit count 9, observed 9 -> OK
+p=3011: banked max-visit count 10, observed 10 -> OK
+p=27901: banked max-visit count 11, observed 11 -> OK
+p=52163: banked max-visit count 12, observed 12 -> OK
+2374649: banked k=13 witness (one value visited 14 times): observed max visit = 14, realized on the -1 channel: mult(-1) = 14 = 1 + 2*5 + 3 (the 5A- + 3B read-out); mult(1) 1-band = 5 -> OK
+k-table cross-check overall: ALL OK
+
+== DOUBTER VERDICT (mathematical floor only; the ATTACKER artifacts are ABSENT) ==
+independent laws (CHK-1..7): ALL GREEN on 670 primes
+six register duality read-outs: ALL CONFIRMED
+k-witness table: REPRODUCED
+PCL/EMM status: un-mounted (no register-channel definitions rebuilt here; nothing fabricated)
+B02_DOUBTER_INDEPENDENT_GREEN_ATTACKER_ARTIFACTS_ABSENT
+[elapsed 2.9s] DONE B-02 doubter battery
+receipt written: /home/z/my-project/TO-PUBLISH/FULL-ASSAULT-S110/p02-erdos-1056/receipts_eventclass_doubter.txt

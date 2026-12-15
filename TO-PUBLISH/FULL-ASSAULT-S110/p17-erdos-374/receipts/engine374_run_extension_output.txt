@@ -1,0 +1,10 @@
+[PASS] EXT1_pell_chain_x2_minus_6s2_eq_minus2_10_members — s = [1, 9, 89, 881, 8721, 86329, 854569, 8459361, 83739041, 828931049]
+[PASS] EXT2_exhaustive_scan_1e6_doubled_horizon — E3-source s-values = [1, 9, 89, 881, 8721, 86329, 854569] (battery horizon 5e5 stopped at 86329)
+[PASS] EXT3_reduced_identity_6m1m_eq_3sx_squared — verified for s ∈ [1, 9, 89, 881, 8721, 86329, 854569]; m=3s² up to 3·854569² ≈ 2.19e12
+[PASS] EXT4_parity_square_certificate_3!_m2!_m!_m243 — cross-check vs big-int battery cert
+[PASS] EXT4_parity_square_certificate_3!_m2!_m!_m23763 — cross-check vs big-int battery cert
+[PASS] EXT4_parity_square_certificate_3!_m2!_m!_m2328483 — NEW MEMBER s=881: F(m) ≤ 3, m non-square (isqrt 1525) → family D₃ 4th, 2328× beyond doubter window
+[PASS] EXT5_SSL_laws_m2328483 — SSL-1 top-band pinning (81076 primes in (m/2,m], max 2328479 ≤ m-2); SSL-2 odd-band parity rung clean
+
+=== ENGINE EXTENSION BATTERY: 7/7 PASS ===
+ERDOS374_ENGINE_EXTENSION_GREEN

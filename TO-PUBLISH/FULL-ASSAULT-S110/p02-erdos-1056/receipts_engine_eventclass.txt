@@ -1,0 +1,136 @@
+== S110 A-02 ERDOS-1056 event-class reconstruction battery ==
+
+== (R1) witness-band registers (chain domain [1, p-1]) ==
+p=5: A+=0 A-=0 B=0 c=0 c'=0 | mult(1)=2 mult(-1)=1 | 1-hits [1, 3] | -1-hits [4] | E1 OK
+p=7: A+=0 A-=0 B=0 c=0 c'=1 | mult(1)=2 mult(-1)=2 | 1-hits [1, 5] | -1-hits [3, 6] | E1 OK
+p=11: A+=0 A-=0 B=0 c=0 c'=1 | mult(1)=2 mult(-1)=2 | 1-hits [1, 9] | -1-hits [5, 10] | E1 OK
+p=13: A+=0 A-=0 B=0 c=0 c'=0 | mult(1)=2 mult(-1)=1 | 1-hits [1, 11] | -1-hits [12] | E1 OK
+p=17: A+=1 A-=0 B=0 c=0 c'=0 | mult(1)=4 mult(-1)=1 | 1-hits [1, 5, 11, 15] | -1-hits [16] | E1 OK
+p=19: A+=0 A-=0 B=0 c=0 c'=1 | mult(1)=2 mult(-1)=2 | 1-hits [1, 17] | -1-hits [9, 18] | E1 OK
+p=23: A+=0 A-=0 B=2 c=1 c'=0 | mult(1)=5 mult(-1)=3 | 1-hits [1, 4, 8, 11, 21] | -1-hits [14, 18, 22] | E1 OK
+p=37: A+=0 A-=0 B=0 c=0 c'=0 | mult(1)=2 mult(-1)=1 | 1-hits [1, 35] | -1-hits [36] | E1 OK
+p=71: A+=0 A-=3 B=0 c=1 c'=0 | mult(1)=3 mult(-1)=7 | 1-hits [1, 35, 69] | -1-hits [7, 9, 19, 51, 61, 63, 70] | E1 OK
+band hit lists match banked/hand-derived expectations: True
+
+== (R2) universal sweep, all primes 5 <= p < 20000 (dual method) ==
+primes checked: 2260
+E1 mult(1)  identity mismatches: 0
+E1 mult(-1) identity mismatches: 0
+mirror-law violations (v_j*v_(p-1-j) = (-1)^(j+1), all j): 0
+E2 pairing violations (even +1 hits = even -1 hits = B): 0
+E2 midpoint-dichotomy violations (c + c' = [p=3 mod 4]): 0
+midpoint events: c=1 count 582, c'=1 count 553
+
+== (R7) banked census reproduction (S109 tables) ==
+extras histogram == banked: True
+mult(1) histogram == banked (S109 minus index-0): True
+p=1(4) extras == banked: True
+p=3(4) extras == banked: True
+midpoint c=1 count == banked 582: True
+
+== (R3) banked witness M cross-check ==
+p=11: M banked 3, computed 3 -> OK
+p=17: M banked 4, computed 4 -> OK
+p=23: M banked 5, computed 5 -> OK
+p=109: M banked 6, computed 6 -> OK
+p=71: M banked 7, computed 7 -> OK
+p=673: M banked 8, computed 8 -> OK
+p=599: M banked 9, computed 9 -> OK
+p=3011: M banked 10, computed 10 -> OK
+p=27901: M banked 11, computed 11 -> OK
+p=52163: M banked 12, computed 12 -> OK
+p=2374649: M banked 14, computed 14 -> OK
+
+== (R4) giant registers (109, 599, 673, 3011, 27901, 52163, 2374649) ==
+p=109: A+=0 A-=0 B=1 c=0 c'=0 | mult(1)=3 mult(-1)=2 | extras=1 | E1 OK
+   1-hits:  [1, 22, 107]
+   -1-hits: [86, 108]
+p=599: A+=0 A-=1 B=0 c=0 c'=1 | mult(1)=2 mult(-1)=4 | extras=0 | E1 OK
+   1-hits:  [1, 597]
+   -1-hits: [271, 299, 327, 598]
+p=673: A+=0 A-=1 B=1 c=0 c'=0 | mult(1)=3 mult(-1)=4 | extras=1 | E1 OK
+   1-hits:  [1, 228, 671]
+   -1-hits: [311, 361, 444, 672]
+p=3011: A+=4 A-=0 B=0 c=0 c'=1 | mult(1)=10 mult(-1)=2 | extras=8 | E1 OK
+   1-hits:  [1, 611, 723, 749, 805, 2205, 2261, 2287, 2399, 3009]
+   -1-hits: [1505, 3010]
+p=27901: A+=0 A-=0 B=1 c=0 c'=0 | mult(1)=3 mult(-1)=2 | extras=1 | E1 OK
+p=52163: A+=4 A-=0 B=1 c=1 c'=0 | mult(1)=12 mult(-1)=2 | extras=9 | E1 OK
+p=2374649: A+=0 A-=5 B=3 c=0 c'=0 | mult(1)=5 mult(-1)=14 | extras=3 | E1 OK
+
+== (R5) family occupation receipts (LAW E4) ==
+F8 n=4: p=23 (>= n+3=7) v_4=1, v_(p-1-4)=22 -> B-event {n, mu n} OCCUPIED
+F8 n=6: p=719 (>= n+3=9) v_6=1, v_(p-1-6)=718 -> B-event {n, mu n} OCCUPIED
+F8 n=8: p=23 (>= n+3=11) v_8=1, v_(p-1-8)=22 -> B-event {n, mu n} OCCUPIED
+F8 n=8: p=1753 (>= n+3=11) v_8=1, v_(p-1-8)=1752 -> B-event {n, mu n} OCCUPIED
+F8 n=10: p=29 (>= n+3=13) v_10=1, v_(p-1-10)=28 -> B-event {n, mu n} OCCUPIED
+F8 n=10: p=125131 (>= n+3=13) v_10=1, v_(p-1-10)=125130 -> B-event {n, mu n} OCCUPIED
+F8 n=12: p=479001599 (>= n+3=15) v_12=1, v_(p-1-12)=479001598 -> B-event {n, mu n} OCCUPIED
+F8 n=14: p=87178291199 (>= n+3=17) v_14=1, v_(p-1-14)=87178291198 -> B-event {n, mu n} OCCUPIED
+F8 n=16: p=3041 (>= n+3=19) v_16=1, v_(p-1-16)=3040 -> B-event {n, mu n} OCCUPIED
+F8 n=16: p=6880233439 (>= n+3=19) v_16=1, v_(p-1-16)=6880233438 -> B-event {n, mu n} OCCUPIED
+F9 n=7: p=5039 (>= n+3=10) v_7=1, v_(p-1-7)=1 -> A+ pair {n, mu n} OCCUPIED
+F9 n=13: p=1733 (>= n+3=16) v_13=1, v_(p-1-13)=1 -> A+ pair {n, mu n} OCCUPIED
+F9 n=13: p=3593203 (>= n+3=16) v_13=1, v_(p-1-13)=1 -> A+ pair {n, mu n} OCCUPIED
+F9 n=19: p=653 (>= n+3=22) v_19=1, v_(p-1-19)=1 -> A+ pair {n, mu n} OCCUPIED
+F9 n=19: p=2383907 (>= n+3=22) v_19=1, v_(p-1-19)=1 -> A+ pair {n, mu n} OCCUPIED
+F9 n=19: p=78143369 (>= n+3=22) v_19=1, v_(p-1-19)=1 -> A+ pair {n, mu n} OCCUPIED
+F10 n=5: p=11 = 2n+1 midpoint degenerate: -1 class [5, 10] (A-=0, c'=1)
+F10 n=5: p=11 = 2n+1 midpoint degenerate: -1 class [5, 10] (A-=0, c'=1)
+F10 n=7: p=71 (>= n+3=10) v_7=-1, v_(p-1-7)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=7: p=71 (>= n+3=10) v_7=-1, v_(p-1-7)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=9: p=19 = 2n+1 midpoint degenerate: -1 class [9, 18] (A-=0, c'=1)
+F10 n=9: p=71 (>= n+3=12) v_9=-1, v_(p-1-9)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=9: p=269 (>= n+3=12) v_9=-1, v_(p-1-9)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=11: p=39916801 (>= n+3=14) v_11=-1, v_(p-1-11)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=13: p=83 (>= n+3=16) v_13=-1, v_(p-1-13)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=13: p=75024347 (>= n+3=16) v_13=-1, v_(p-1-13)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=15: p=59 (>= n+3=18) v_15=-1, v_(p-1-15)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=15: p=479 (>= n+3=18) v_15=-1, v_(p-1-15)=-1 -> A- pair {n, mu n} OCCUPIED
+F10 n=15: p=46271341 (>= n+3=18) v_15=-1, v_(p-1-15)=-1 -> A- pair {n, mu n} OCCUPIED
+F10e n=4: p=5 = n+1 Wilson-dual degenerate (n = p-1 IS the anchor) — skipped
+F10e n=4: p=5 = n+1 Wilson-dual degenerate (n = p-1 IS the anchor) — skipped
+F10e n=6: p=7 = n+1 Wilson-dual degenerate (n = p-1 IS the anchor) — skipped
+F10e n=6: p=103 (>= n+3=9) v_6=-1, v_(p-1-6)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=8: p=61 (>= n+3=11) v_8=-1, v_(p-1-8)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=8: p=661 (>= n+3=11) v_8=-1, v_(p-1-8)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=10: p=11 = n+1 Wilson-dual degenerate (n = p-1 IS the anchor) — skipped
+F10e n=10: p=329891 (>= n+3=13) v_10=-1, v_(p-1-10)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=12: p=13 = n+1 Wilson-dual degenerate (n = p-1 IS the anchor) — skipped
+F10e n=12: p=13 = n+1 Wilson-dual degenerate (n = p-1 IS the anchor) — skipped
+F10e n=12: p=2834329 (>= n+3=15) v_12=-1, v_(p-1-12)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=14: p=23 (>= n+3=17) v_14=-1, v_(p-1-14)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=14: p=3790360487 (>= n+3=17) v_14=-1, v_(p-1-14)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=16: p=17 = n+1 Wilson-dual degenerate (n = p-1 IS the anchor) — skipped
+F10e n=16: p=61 (>= n+3=19) v_16=-1, v_(p-1-16)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=16: p=137 (>= n+3=19) v_16=-1, v_(p-1-16)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=16: p=139 (>= n+3=19) v_16=-1, v_(p-1-16)=1 -> B-event {n, mu n} OCCUPIED
+F10e n=16: p=1059511 (>= n+3=19) v_16=-1, v_(p-1-16)=1 -> B-event {n, mu n} OCCUPIED
+
+== (R6) Lean-literal receipts (FI_EventClass*.lean ground values) ==
+p=5: hitList [1, 3] ; hitList(-1) [4] ; A+=0 A-=0 B=0 c=0 c'=0
+p=7: hitList [1, 5] ; hitList(-1) [3, 6] ; A+=0 A-=0 B=0 c=0 c'=1
+p=11: hitList [1, 9] ; hitList(-1) [5, 10] ; A+=0 A-=0 B=0 c=0 c'=1
+p=13: hitList [1, 11] ; hitList(-1) [12] ; A+=0 A-=0 B=0 c=0 c'=0
+p=17: hitList [1, 5, 11, 15] ; hitList(-1) [16] ; A+=1 A-=0 B=0 c=0 c'=0
+p=19: hitList [1, 17] ; hitList(-1) [9, 18] ; A+=0 A-=0 B=0 c=0 c'=1
+p=23: hitList [1, 4, 8, 11, 21] ; hitList(-1) [14, 18, 22] ; A+=0 A-=0 B=2 c=1 c'=0
+p=37: hitList [1, 35] ; hitList(-1) [36] ; A+=0 A-=0 B=0 c=0 c'=0
+p=71: hitList [1, 35, 69] ; hitList(-1) [7, 9, 19, 51, 61, 63, 70] ; A+=0 A-=3 B=0 c=1 c'=0
+3011 carriers: v_1=1 v_611=1 v_723=1 v_749=1 v_805=1 v_2205=1 v_2261=1 v_2287=1 v_2399=1 v_3009=1
+3011 spine: v_1 = 1, v_3009 = 1
+F10e Lean literals: factmod 103 6 = 102, factmod 103 96 = 1
+F10e Lean literals: factmod 61 8 = 60, factmod 61 52 = 1
+F10e Lean literals: factmod 661 8 = 660, factmod 661 652 = 1
+F8 Lean literals: factmod 23 4 = 1, factmod 23 18 = 22, factmod 23 8 = 1, factmod 23 14 = 22
+F9 Lean literals: factmod 17 5 = 1, factmod 17 11 = 1
+F10/A- Lean literals (71): v_7=70 v_9=70 v_19=70 v_51=70 v_61=70 v_63=70
+midpoint Lean literal: factmod 19 9 = 18
+611 ternary digits LSB-first: [2, 2, 1, 1, 1, 2]
+723 = 3*241: True ; 2205 = 3*735: True
+611 = 13*47: True
+
+== S110 A-02 VERDICT ==
+E1/E2/mirror ALL GREEN over 2260 primes: True
+PCL/EMM: UN-MOUNTED (definitions not rebuilt; S109 verdict stands)
+BATTERY1056_EVENTCLASS_ALL_GREEN

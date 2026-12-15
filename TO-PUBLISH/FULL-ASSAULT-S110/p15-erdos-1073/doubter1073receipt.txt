@@ -1,0 +1,23 @@
+[I]  n-driven exact-factorial scan: 60 composite u with witness
+[II] prime-power intersection scan: 60 composite u with witness
+[XCHK] Method I == Method II (full witness lists): True
+[II] saturation: witnesses at n >= P(u) (unpruned scan to 360): 0
+[CENSUS] A(10^3)=7  A(10^4)=28  A(10^5)=60  (doubter-computed)
+[CENSUS] first 12 members: [25, 121, 169, 437, 551, 667, 721, 1037, 1159, 1273, 1349, 1403]
+[CENSUS] new in [10^4,10^5): 32; first 12: [11357, 11983, 12673, 16117, 16343, 19043, 19099, 19879, 21797, 26657, 27343, 28261]
+[CENSUS] max witness n at 10^5: 225; u's with that witness: [81469]
+[L1] sharp-window violations: 0; equality cases (n+1)^2==u: [(25, 4), (169, 12)]
+[L2] gap-3 violations: 0; composite u<10^5 with >1 in-window witness: 0
+[L3] portrait violations: 0; [L4] front-master violations: 0
+[TIGHT] 4!+1=25; (4+1)^2=25; 25 | 4!+1: True
+[TIGHT] 12!+1=479001601; (12+1)^2=169; 169 | 12!+1: True; cofactor=2834329  (.lean docstring claims 2834321)
+[TIGHT] Wilson squares: 4! mod 25 = 24; 12! mod 169 = 168
+[TIGHT] Wilson prime 563: 563^2=316969; 563^2 | 562!+1: True
+[BRUTE] u<3000 all n<=u+40: window-law violations: 0; agrees with Method II: True
+[RATIO] multi-witness u in [2,2500): 224; sample: [(7, [3, 6]), (11, [5, 10]), (19, [9, 18]), (23, [14, 18, 22]), (29, [18, 28]), (43, [21, 42]), (47, [23, 46]), (59, [15, 40, 43, 58])]
+[RATIO] ratio-law (u | Q-1) violations: 0/734 pairs; gap<3 among them: 3
+[KERNEL] T28: 28 entries; my A(10^4)==T28 set: True; ordered: True
+[KERNEL] W131: 131 pairs; exact-factorial full-window failures: 0
+[KERNEL] Wilson squares in W131: (25,4): True; (169,12): True; (316969,562): True
+[HIST] n=9:3 n=16:6 n=18:19 n=23:2  (receipt claims 3,6,19,2)
+[VERDICT] DOUBTER independent audit: ALL GREEN   (elapsed 2.2s)

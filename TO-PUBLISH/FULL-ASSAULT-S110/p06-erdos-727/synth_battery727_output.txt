@@ -1,0 +1,56 @@
+=== synth_battery727: the two S110 hybrid laws, battery receipts ===
+-- firing seed=252965 t=1588: N ~ 1.37e+29, sqrt(2N) ~ 5.236e+14
+   pair i=1: x has 17 prime factors, e_i has 5; Pell D = 18354818144585918626758111751612621471644379145 (47 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=2: x has 18 prime factors, e_i has 6; Pell D = 18354673028567896436464935138370679632322315610 (47 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=3: x has 17 prime factors, e_i has 2; Pell D = 73418111657083327249155585441419027414382508035 (47 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=4: x has 18 prime factors, e_i has 3; Pell D = 18354382801694697542134211444675320259999797830 (47 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=5: x has 18 prime factors, e_i has 3; Pell D = 18354237690839466414442947586538727074840484447 (47 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+-- firing seed=252965 t=2675: N ~ 2.31e+29, sqrt(2N) ~ 6.796e+14
+   pair i=1: x has 17 prime factors, e_i has 8; Pell D = 8333292869433383497997951571167902425474206595 (46 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=2: x has 18 prime factors, e_i has 5; Pell D = 8333226985137026054234168290851419734204238310 (46 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=3: x has 17 prime factors, e_i has 6; Pell D = 33332644406488010427528792273215176494350793810 (47 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=4: x has 18 prime factors, e_i has 3; Pell D = 8333095218888300801345990285158836880926754330 (46 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=5: x has 18 prime factors, e_i has 4; Pell D = 8333029336935908283273684773132915085896617341 (46 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+-- firing seed=347849 t=2209: N ~ 9.38e+29, sqrt(2N) ~ 1.369e+15
+   pair i=1: x has 16 prime factors, e_i has 5; Pell D = 67111690013950924946937638197852810720274262 (44 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=2: x has 18 prime factors, e_i has 4; Pell D = 3653837670384834731320866335800194117140123 (43 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=3: x has 17 prime factors, e_i has 7; Pell D = 18641921747007769813379810006530550941519 (41 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=4: x has 18 prime factors, e_i has 4; Pell D = 671105324318581930202626080567822949182381 (42 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+   pair i=5: x has 18 prime factors, e_i has 4; Pell D = 298267318123627389738993822940000637479802 (42 digits) -- (2x+1)^2 - D(2b)^2 = 1 EXACT
+[PASS] S1a: 15/15 Pell identities exact on the three firings (Størmer normalization)
+[PASS] S1b: all 15 Pell discriminants squarefree > 1 (the generation's Pell dictionary)
+   transport Pell dictionary (15 entries): [18641921747007769813379810006530550941519, 298267318123627389738993822940000637479802, 671105324318581930202626080567822949182381, 3653837670384834731320866335800194117140123, 67111690013950924946937638197852810720274262, 8333029336935908283273684773132915085896617341, 8333095218888300801345990285158836880926754330, 8333226985137026054234168290851419734204238310, 8333292869433383497997951571167902425474206595, 18354237690839466414442947586538727074840484447, 18354382801694697542134211444675320259999797830, 18354673028567896436464935138370679632322315610, 18354818144585918626758111751612621471644379145, 33332644406488010427528792273215176494350793810, 73418111657083327249155585441419027414382508035]
+-- u-law samples (ln e_i / ln sqrt(2N)), seed 252965:
+   t=    1: u_i = ['1.5652', '1.5652', '1.5652', '1.5652', '1.5652']  -> in (1.6, 2]: True
+   t=    5: u_i = ['1.5765', '1.5765', '1.5765', '1.5765', '1.5765']  -> in (1.6, 2]: True
+   t=   10: u_i = ['1.5812', '1.5812', '1.5812', '1.5812', '1.5812']  -> in (1.6, 2]: True
+   t=   50: u_i = ['1.5916', '1.5916', '1.5916', '1.5916', '1.5916']  -> in (1.6, 2]: True
+   t=  100: u_i = ['1.5960', '1.5960', '1.5960', '1.5960', '1.5960']  -> in (1.6, 2]: True
+   t=  500: u_i = ['1.6057', '1.6057', '1.6057', '1.6057', '1.6057']  -> in (1.6, 2]: True
+   t= 1588: u_i = ['1.6125', '1.6125', '1.6125', '1.6125', '1.6125']  -> in (1.6, 2]: True
+   t= 2675: u_i = ['1.6154', '1.6154', '1.6154', '1.6154', '1.6154']  -> in (1.6, 2]: True
+   t= 3000: u_i = ['1.6161', '1.6161', '1.6161', '1.6161', '1.6161']  -> in (1.6, 2]: True
+[PASS] S2a: u-law u_i in (1.5, 2] at all sampled t (shallow Dickman regime; envelope -> (1.6, 2])
+   rho(2) = 1 - ln 2 = 0.306853 (the per-form density FLOOR, an alien-constant now in the campaign ledger)
+-- single-large-prime sweep, seed 252965, t <= 300:
+   swept t=300, bigprime-rejects=cofactor-smooth-passes=5, aborts=0, rejects carrying exactly one >sqrt(2N) prime = 789
+[PASS] S2b: e_i < 2N for every t, i (cofactor size half, unconditionally)
+[PASS] S2c: NEVER two primes > sqrt(2N) in one cofactor (single-large-prime law)
+   single-prime ledger (t, form i, digits of p, log p / log sqrt(2N)) first 12:
+      (1, 1, 14, 1.002)
+      (1, 4, 15, 1.096)
+      (1, 5, 14, 1.017)
+      (2, 1, 16, 1.145)
+      (2, 3, 21, 1.57)
+      (2, 5, 14, 1.047)
+      (3, 1, 17, 1.217)
+      (3, 2, 22, 1.573)
+      (4, 2, 22, 1.575)
+      (4, 5, 19, 1.365)
+      (5, 2, 22, 1.576)
+      (5, 4, 19, 1.364)
+[PASS] S2d: single-prime ledger populated (the reject class IS the one-prime class)
+-- Dickman calibration: per-firing model rho^5 ~ 0.0385, observed firing rate 3/6000 = 0.00050
+   correlation constant C = observed/model = 0.0130 (~1/77)
+[PASS] S2e: Dickman calibration computed, C in (0, 1) and positive (Route 1 constant)
+=== SYNTH727 ALL_GREEN (7 checks) ===
